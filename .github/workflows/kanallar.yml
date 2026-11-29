@@ -1,0 +1,39 @@
+name: Kanal listelerini guncelle
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # her gun 06:00 (Turkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kanallar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Listeleri olustur
+        run: python kanallar/guncelle.py
+
+      - name: Degisiklik varsa kaydet
+        if: always()
+        run: |
+          git add kanallar/tv.m3u kanallar/radyo.m3u
+          if git diff --cached --quiet; then
+            echo "Listelerde degisiklik yok."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Kanal listelerini guncelle"
+          git push
