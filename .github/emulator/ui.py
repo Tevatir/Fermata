@@ -35,8 +35,31 @@ def nodes():
     return list(root.iter("node"))
 
 
+SYSTEM_DIALOG = ("isn't responding", "yanıt vermiyor", "keeps stopping")
+
+
+def dismiss_system_dialogs(all_nodes):
+    """Close emulator ANR dialogs ("... isn't responding") by tapping Wait."""
+    labels = " ".join((n.get("text") or "") for n in all_nodes).lower()
+    if not any(t in labels for t in SYSTEM_DIALOG):
+        return False
+    for n in all_nodes:
+        if (n.get("text") or "").strip().lower() in ("wait", "bekle"):
+            m = re.findall(r"\d+", n.get("bounds") or "")
+            if len(m) == 4:
+                x1, y1, x2, y2 = map(int, m)
+                adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+                print("system dialog dismissed")
+                time.sleep(2)
+                return True
+    return False
+
+
 def find(texts):
-    for n in nodes():
+    all_nodes = nodes()
+    if dismiss_system_dialogs(all_nodes):
+        all_nodes = nodes()
+    for n in all_nodes:
         label = (n.get("text") or "") + " " + (n.get("content-desc") or "")
         for t in texts:
             if t.lower() in label.lower():
@@ -49,7 +72,11 @@ def find(texts):
 
 def main():
     cmd, args = sys.argv[1], sys.argv[2:]
+    if cmd == "dismiss":
+        dismiss_system_dialogs(nodes())
+        return 0
     if cmd == "shot":
+        dismiss_system_dialogs(nodes())
         png = adb("exec-out", "screencap", "-p", binary=True)
         with open(f"{OUT}/{args[0]}.png", "wb") as f:
             f.write(png)

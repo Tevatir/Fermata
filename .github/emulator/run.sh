@@ -6,9 +6,21 @@ UI="python3 .github/emulator/ui.py"
 mkdir -p test-sonuclari
 exec > >(tee test-sonuclari/log.txt) 2>&1
 
+wait_boot() {
+  for _ in $(seq 1 60); do
+    [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && return 0
+    sleep 3
+  done
+}
+
 echo "== Dil: Turkce"
-adb shell cmd locale set-system-locales tr-TR || adb shell "settings put system system_locales tr-TR"
-sleep 3
+adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+adb shell "setprop persist.sys.locale tr-TR; setprop ctl.restart zygote"
+sleep 10; adb wait-for-device; wait_boot
+echo "Dil: $(adb shell getprop persist.sys.locale)"
+echo "== Emulatorun sakinlesmesini bekle"
+sleep 45
+$UI dismiss
 
 echo "== Kurulum: $APK ($PKG)"
 adb install -r -g "$APK" || { echo "KURULUM BASARISIZ"; exit 0; }
@@ -29,7 +41,8 @@ sleep 2
 $UI shot 03-ana-ekran
 
 echo "== TV bolumu"
-$UI tap "TV" || { adb shell input keyevent KEYCODE_MENU; sleep 2; $UI shot 03b-menu; $UI tap "TV"; }
+# Alt menudeki 4. simge (TV); metin bulunamazsa koordinatla dokun
+$UI tap "TV" "Televizyon" || adb shell input tap 756 2280
 sleep 10
 $UI shot 04-tv-kaynaklar
 
@@ -45,7 +58,7 @@ if $UI tap "Türk TV"; then
 fi
 
 echo "== Turk Radyolari"
-$UI tap "TV"; sleep 5
+$UI tap "TV" "Televizyon" || adb shell input tap 756 2280; sleep 5
 if $UI tap "Türk Radyo"; then
   sleep 8
   $UI shot 08-radyo-gruplar
