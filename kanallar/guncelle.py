@@ -115,6 +115,35 @@ def m3u_attr(value):
     return (value or "").replace('"', "'").replace("\n", " ").strip()
 
 
+# Radyo turleri: (grup adi, etiketlerde/isimde aranacak kelimeler). Ilk eslesen kullanilir.
+RADIO_GENRES = [
+    ("Haber", ("news", "haber", "talk", "gündem")),
+    ("Spor", ("sport", "spor")),
+    ("Dini", ("relig", "islam", "dini", "kuran", "quran", "ilahi", "tasavvuf")),
+    ("Çocuk", ("child", "kids", "çocuk", "cocuk")),
+    ("Türk Halk Müziği", ("halk", "folk", "türkü", "turku", "thm", "bozlak")),
+    ("Türk Sanat Müziği", ("sanat", "tsm", "classical turkish", "fasıl", "fasil")),
+    ("Arabesk / Damar", ("arabesk", "damar", "fantezi")),
+    ("Rock / Metal", ("rock", "metal")),
+    ("Caz / Blues", ("jazz", "caz", "blues", "soul")),
+    ("Klasik", ("classical", "klasik", "opera")),
+    ("Rap / Hip-Hop", ("rap", "hip hop", "hiphop", "hip-hop")),
+    ("Elektronik / Dans", ("dance", "electro", "house", "techno", "trance", "edm", "club")),
+    ("Slow / Aşk", ("slow", "love", "romantic", "aşk")),
+    ("Nostalji", ("80s", "90s", "70s", "oldies", "nostalji", "retro")),
+    ("Pop", ("pop", "hits", "top 40", "top40")),
+]
+POPULAR_COUNT = 50
+
+
+def radio_group(station):
+    text = " ".join([(station.get("tags") or ""), (station.get("name") or "")]).lower()
+    for group, words in RADIO_GENRES:
+        if any(w in text for w in words):
+            return group
+    return "Diğer"
+
+
 def build_radio():
     query = ("/json/stations/bycountrycodeexact/TR"
              "?hidebroken=true&order=clickcount&reverse=true&limit=5000")
@@ -129,24 +158,37 @@ def build_radio():
     if stations is None:
         raise RuntimeError(f"Radio Browser'a ulasilamadi: {last_err}")
 
-    seen, lines, count = set(), ["#EXTM3U"], 0
+    # Istasyonlar dinlenme sayisina gore sirali gelir.
+    seen, picked = set(), []
     for s in stations:
         url = (s.get("url_resolved") or s.get("url") or "").strip()
         name = m3u_attr(s.get("name"))
         if not url or not name or url in seen:
             continue
         seen.add(url)
-        group = m3u_attr(s.get("state")) or "Diğer"
-        logo = m3u_attr(s.get("favicon"))
+        picked.append((name, url, m3u_attr(s.get("favicon")), radio_group(s)))
+    if not picked:
+        raise RuntimeError("Hic radyo istasyonu alinamadi")
+
+    def entry(name, url, logo, group):
         attrs = f'tvg-name="{name}" group-title="{group}"'
         if logo:
             attrs += f' tvg-logo="{logo}"'
-        lines.append(f"#EXTINF:-1 {attrs},{name}")
-        lines.append(url)
-        count += 1
-    if count == 0:
-        raise RuntimeError("Hic radyo istasyonu alinamadi")
-    print(f"Radyo: {count} istasyon")
+        return [f"#EXTINF:-1 {attrs},{name}", url]
+
+    lines = ["#EXTM3U"]
+    # En cok dinlenenler en ustte ayri bir grup olarak da yer alir.
+    for name, url, logo, _ in picked[:POPULAR_COUNT]:
+        lines += entry(name, url, logo, "En Çok Dinlenenler")
+    groups = {}
+    for name, url, logo, group in picked:
+        groups.setdefault(group, []).append(entry(name, url, logo, group))
+    order = [g for g, _ in RADIO_GENRES] + ["Diğer"]
+    for group in order:
+        for e in groups.get(group, []):
+            lines += e
+    print(f"Radyo: {len(picked)} istasyon; " +
+          ", ".join(f"{g}: {len(groups[g])}" for g in order if g in groups))
     return "\n".join(lines) + "\n"
 
 
