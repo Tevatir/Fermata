@@ -120,7 +120,7 @@ public class MirrorServiceFS extends CarAppService {
 				scrollY = scrollStartY;
 				if (!md.motionEvent(time, time, ACTION_DOWN, scrollX, scrollY)) return;
 				scrollDownTime = time;
-				scheduleScrollUp(500);
+				scheduleScrollUp(150);
 			}
 			scrollX -= distanceX;
 			scrollY -= distanceY;
