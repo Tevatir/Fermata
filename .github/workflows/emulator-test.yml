@@ -1,0 +1,89 @@
+name: Emulatorde test
+
+# Son basarili master derlemesinin APK'sini sanal bir Android telefona kurar,
+# uygulamayi acar, izin sihirbazini ve TV/radyo listelerini dolasir, ekran
+# goruntulerini ve hata kayitlarini 'test-sonuclari' dalina kaydeder.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build APK"]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: emulator-test
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Son master APK'sini bul
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="${{ github.event.workflow_run.id }}"
+          if [ -z "$id" ]; then
+            id=$(gh run list -R "$GITHUB_REPOSITORY" -w "Build APK" -b master -s success -L 1 --json databaseId -q '.[0].databaseId')
+          fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+          path: apk
+
+      - name: APK bilgisi
+        id: apk
+        run: |
+          apk=$(find apk -name '*.apk' | head -1)
+          aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          pkg=$("$aapt2" dump packagename "$apk")
+          echo "apk=$apk" >> "$GITHUB_OUTPUT"
+          echo "pkg=$pkg" >> "$GITHUB_OUTPUT"
+          echo "APK: $apk  paket: $pkg"
+
+      - name: KVM'i ac
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emulatorde calistir
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/emulator/run.sh "${{ steps.apk.outputs.apk }}" "${{ steps.apk.outputs.pkg }}"
+
+      - name: Sonuclari kaydet
+        if: always()
+        run: |
+          [ -d test-sonuclari ] || exit 0
+          sha=$(git rev-parse --short HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          cp -r test-sonuclari /tmp/sonuc
+          git checkout --orphan test-sonuclari
+          git rm -rfq .
+          rm -rf ./*  .github 2>/dev/null || true
+          cp -r /tmp/sonuc/. .
+          echo "Test: $(date -u) - master $sha - run ${{ steps.run.outputs.id }}" > README.md
+          git add -A
+          git commit -qm "Emulator test sonuclari ($sha)"
+          git push -f origin test-sonuclari

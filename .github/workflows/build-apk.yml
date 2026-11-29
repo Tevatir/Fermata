@@ -2,9 +2,13 @@ name: Build APK
 
 on:
   push:
+    branches-ignore:
+      - 'test-sonuclari'
     paths-ignore:
       - 'kanallar/**'
       - '.github/workflows/kanallar.yml'
+      - '.github/workflows/emulator-test.yml'
+      - '.github/emulator/**'
   pull_request:
   workflow_dispatch:
 
