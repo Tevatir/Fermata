@@ -50,6 +50,18 @@ public class TvM3uFileSystemProvider extends M3uFileSystemProvider {
 		});
 	}
 
+	/**
+	 * Loads a built-in (preset) TV source without asking the user for settings.
+	 */
+	public FutureSupplier<TvM3uFile> loadPreset(String name, String url) {
+		BasicPreferenceStore ps = new BasicPreferenceStore();
+		try (PreferenceStore.Edit e = ps.editPreferenceStore()) {
+			e.setStringPref(NAME, name);
+			e.setStringPref(URL, url);
+		}
+		return load(ps, TvM3uFileSystem.getInstance()).cast();
+	}
+
 	public FutureSupplier<Boolean> edit(MainActivityDelegate a, TvM3uFile f) {
 		BasicPreferenceStore ps = new BasicPreferenceStore();
 		String url = f.getUrl();

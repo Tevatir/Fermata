@@ -2,6 +2,9 @@ name: Build APK
 
 on:
   push:
+    paths-ignore:
+      - 'kanallar/**'
+      - '.github/workflows/kanallar.yml'
   pull_request:
   workflow_dispatch:
 
