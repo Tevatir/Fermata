@@ -55,6 +55,11 @@ def dismiss_system_dialogs(all_nodes):
     return False
 
 
+def norm(t):
+    # Turkce buyuk harfler: "İ".lower() -> "i" + birlesik nokta; "I" -> "ı" sayilmaz
+    return t.replace("İ", "i").replace("I", "ı").lower().replace("\u0307", "")
+
+
 def find(texts):
     all_nodes = nodes()
     if dismiss_system_dialogs(all_nodes):
@@ -62,7 +67,7 @@ def find(texts):
     for n in all_nodes:
         label = (n.get("text") or "") + " " + (n.get("content-desc") or "")
         for t in texts:
-            if t.lower() in label.lower():
+            if norm(t) in norm(label) or t.lower() in label.lower():
                 m = re.findall(r"\d+", n.get("bounds") or "")
                 if len(m) == 4:
                     x1, y1, x2, y2 = map(int, m)
