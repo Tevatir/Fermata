@@ -120,18 +120,22 @@ jobs:
            [ -z "$APP_ID_SFX" ] || ARGS+=("-PAPP_ID_SFX=$APP_ID_SFX")
            ./gradlew fermata:packageAutoReleaseUniversalApk -PABI=arm64-v8a "${ARGS[@]}"
           mv $out/*.apk dist/arm64/
-          ./gradlew fermata:packageAutoReleaseUniversalApk -PABI=armeabi-v7a "${ARGS[@]}"
-          mv $out/*.apk dist/arm/
+          # Tek APK: sadece 64 bit (Fold 6 ve 2017 sonrasi tum telefonlar)
+          if [ "${{ github.repository_owner }}" != "Tevatir" ]; then
+            ./gradlew fermata:packageAutoReleaseUniversalApk -PABI=armeabi-v7a "${ARGS[@]}"
+            mv $out/*.apk dist/arm/
+          fi
 
       - name: Upload arm64 APK
         uses: actions/upload-artifact@v4
         with:
-          name: fermata-auto-${{ env.APP_VERSION }}${{ env.ARTIFACT_SFX }}-arm64
+          name: ${{ github.repository_owner == 'Tevatir' && format('APK-{0}{1}', env.APP_VERSION, env.ARTIFACT_SFX) || format('fermata-auto-{0}{1}-arm64', env.APP_VERSION, env.ARTIFACT_SFX) }}
           path: dist/arm64/*.apk
           retention-days: 30
           if-no-files-found: error
 
       - name: Upload arm APK
+        if: github.repository_owner != 'Tevatir'
         uses: actions/upload-artifact@v4
         with:
           name: fermata-auto-${{ env.APP_VERSION }}${{ env.ARTIFACT_SFX }}-arm

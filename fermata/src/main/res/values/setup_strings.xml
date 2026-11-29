@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="setup_open">Open settings</string>
+    <string name="setup_enable">Enable</string>
+    <string name="setup_not_now">Not now</string>
+    <string name="setup_restricted">Restricted settings</string>
+    <string name="setup_accessibility_title">Step 1/5: Touch control</string>
+    <string name="setup_accessibility_text">To control the phone from the car screen, enable the app\'s accessibility service.\n\nIn the list, tap \"Installed apps\", select this app and turn it on.\n\nIf the switch is greyed out (restricted setting), tap \"Restricted settings\", then in the app info page tap the ⋮ menu → \"Allow restricted settings\" and try again.</string>
+    <string name="setup_write_settings_title">Step 2/5: Screen brightness</string>
+    <string name="setup_write_settings_text">While mirroring, the phone screen is dimmed and restored afterwards. Allow \"Modify system settings\" for this app.</string>
+    <string name="setup_overlay_title">Step 3/5: Work over the lock screen</string>
+    <string name="setup_overlay_text">To keep mirroring while the phone is locked, allow \"Display over other apps\" for this app.</string>
+    <string name="setup_battery_title">Step 4/5: Battery</string>
+    <string name="setup_battery_text">So that Android does not stop mirroring in the background, allow the app to run without battery restrictions.</string>
+    <string name="setup_voice_title">Step 5/5: Voice commands</string>
+    <string name="setup_voice_text">Enable voice commands? The microphone permission will be requested next.</string>
+</resources>

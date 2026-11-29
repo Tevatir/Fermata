@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_open">Ayarları aç</string>
+    <string name="setup_enable">Aç</string>
+    <string name="setup_not_now">Şimdi değil</string>
+    <string name="setup_restricted">Kısıtlanmış ayar</string>
+    <string name="setup_accessibility_title">Adım 1/5: Dokunmatik kontrol</string>
+    <string name="setup_accessibility_text">Telefonu araç ekranından kontrol edebilmek için uygulamanın erişilebilirlik hizmetini açman gerekiyor.\n\nAçılan listede \"Yüklü uygulamalar\"a dokun, bu uygulamayı seç ve aç.\n\nAnahtar gri ve basılamıyorsa (kısıtlanmış ayar): \"Kısıtlanmış ayar\" düğmesine dokun, açılan uygulama bilgisi sayfasında sağ üstteki ⋮ menüsünden \"Kısıtlanmış ayarlara izin ver\"i seç ve tekrar dene.</string>
+    <string name="setup_write_settings_title">Adım 2/5: Ekran parlaklığı</string>
+    <string name="setup_write_settings_text">Yansıtma sırasında telefon ekranı karartılır, bitince eski haline döner. Bunun için bu uygulamaya \"Sistem ayarlarını değiştirme\" izni ver.</string>
+    <string name="setup_overlay_title">Adım 3/5: Kilit ekranı üzerinde çalışma</string>
+    <string name="setup_overlay_text">Telefon kilitliyken de yansıtmanın sürmesi için bu uygulamaya \"Diğer uygulamaların üzerinde göster\" izni ver.</string>
+    <string name="setup_battery_title">Adım 4/5: Pil</string>
+    <string name="setup_battery_text">Android\'in yansıtmayı arka planda kapatmaması için uygulamanın pil kısıtlaması olmadan çalışmasına izin ver.</string>
+    <string name="setup_voice_title">Adım 5/5: Sesli komutlar</string>
+    <string name="setup_voice_text">Sesli komutlar açılsın mı? Ardından mikrofon izni istenecek.</string>
+</resources>
