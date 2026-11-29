@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Turkce sesli komutlar.
+    Turkcede fiil sona geldigi icin komutlar "[yer] [ne] [eylem]" sirasiyla taninir:
+      "televizyonda TRT Haber'i ac", "radyoda Kral FM cal", "YouTube'da kedi videolari ara"
+    Konum kelimeleri ekleri de kabul eder: televizyonda, radyoda, favorilerde, YouTube'da ...
+    "radyo" kelimesi TV bolumunu acar, cunku radyolar TV bolumunde listelenir.
+-->
+<!DOCTYPE resources [
+    <!ENTITY action_find "bul|ara">
+    <!ENTITY action_open "aç|göster">
+    <!ENTITY action_pause "duraklat|beklet|ara ver">
+    <!ENTITY action_stop "durdur|dur|kapat">
+    <!ENTITY action_play "oynat|çal|başlat|izle|dinle">
+    <!ENTITY sfx "(?:[\'’]?\\p{L}*)">
+    <!ENTITY location_folders "klasör&sfx;">
+    <!ENTITY location_favorites "favori&sfx;">
+    <!ENTITY location_playlists "(?:çalma|oynatma) ?liste&sfx;">
+    <!ENTITY location_tv "(?:tv|tivi|televizyon|radyo)&sfx;">
+    <!ENTITY location_youtube "(?:youtube|yutup|yutub|yu tüp)&sfx;">
+    <!ENTITY location_browser "(?:tarayıcı|internet|web)&sfx;">
+    <!ENTITY time_unit_second "saniye">
+    <!ENTITY time_unit_minute "dakika">
+    <!ENTITY time_unit_hour "saat">
+    <!ENTITY obj_sfx "(?:[\'’](?:[yn]?[iıuü]|[yn]?[ae]|[dt][ae]n?))?">
+    ]>
+
+<resources>
+    <string name="vcmd_action_find">&action_find;</string>
+    <string name="vcmd_action_open">&action_open;</string>
+    <string name="vcmd_action_pause">&action_pause;</string>
+    <string name="vcmd_action_stop">&action_stop;</string>
+    <string name="vcmd_action_play">&action_play;|devam( et)?|oynatmaya devam et</string>
+    <string name="vcmd_action_play_favorites">(favorileri(mi)? (&action_play;))|((&action_play;) favorileri(mi)?)</string>
+    <string name="vcmd_action_sub_on">altyazı(yı|ları)? (aç|göster)</string>
+    <string name="vcmd_action_sub_off">altyazı(yı|ları)? (kapat|gizle)</string>
+    <string name="vcmd_action_sub_change">altyazı(yı|ları)? değiştir</string>
+    <string name="vcmd_action_audio_change">(ses|dil|ses dilini|ses kanalını|sesi) değiştir</string>
+    <string name="vcmd_location_folders">&location_folders;</string>
+    <string name="vcmd_location_favorites">&location_favorites;</string>
+    <string name="vcmd_location_playlists">&location_playlists;</string>
+    <string name="vcmd_location_tv">&location_tv;</string>
+    <string name="vcmd_location_youtube">&location_youtube;</string>
+    <string name="vcmd_location_browser">&location_browser;</string>
+    <string name="vcmd_time_unit_second">&time_unit_second;</string>
+    <string name="vcmd_time_unit_minute">&time_unit_minute;</string>
+    <string name="vcmd_time_unit_hour">&time_unit_hour;</string>
+    <string name="vcmd_nums">sıfır bir iki üç dört beş altı yedi sekiz dokuz</string>
+
+    <string name="vcmd_cur_track">((şu an(da)? )?(çalan|oynatılan|açık olan) (ne|şarkı|parça|kanal)( ne)?)|ne çalıyor|şimdi ne çalıyor</string>
+    <string name="vcmd_ff">(?=.*ileri)(?:ileri (?:sar|al) )?(?&lt;N&gt;\\d+|\\p{L}+) ?(?&lt;U&gt;(&time_unit_second;)|(&time_unit_minute;)|(&time_unit_hour;))(?: ileri(?: sar| al)?)?</string>
+    <string name="vcmd_rw">(?=.*geri)(?:geri (?:sar|al) )?(?&lt;N&gt;\\d+|\\p{L}+) ?(?&lt;U&gt;(&time_unit_second;)|(&time_unit_minute;)|(&time_unit_hour;))(?: geri(?: sar| al)?)?</string>
+    <string name="vcmd_find_play_open">(?:(?&lt;L&gt;\\b(?:&location_folders;|&location_favorites;|&location_playlists;|&location_tv;|&location_youtube;|&location_browser;)) )?(?&lt;Q&gt;.+?)&obj_sfx;(?: (?&lt;A&gt;&action_find;|&action_open;|&action_play;))?</string>
+    <string name="vcmd_chat">(sohbet|chat( ?gpt)?)(?&lt;Q&gt;.*)</string>
+</resources>
