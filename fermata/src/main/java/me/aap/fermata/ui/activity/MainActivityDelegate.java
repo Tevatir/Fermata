@@ -389,6 +389,7 @@ public class MainActivityDelegate extends ActivityDelegate
 	public void onActivityResume() {
 		super.onActivityResume();
 		checkMirroringMode(true);
+		PermissionSetup.check(this);
 		if (AUTO && getAppActivity().isCarActivity())
 			getMediaServiceBinder().getMediaSessionCallback().onCarScreenShown();
 		for (FermataAddon addon : AddonManager.get().getAddons()) {
