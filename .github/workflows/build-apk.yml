@@ -105,7 +105,16 @@ jobs:
 
       - name: Create keystore and local.properties
         run: |
-          [ -z "${{ secrets.CI_KEYSTORE }}" ] && exit 0
+          if [ -z "${{ secrets.CI_KEYSTORE }}" ]; then
+            # Sabit imza: her build ayni anahtarla imzalanir, APK eskisinin uzerine kurulur.
+            cat > local.properties <<EOF
+          storeFile=$(pwd)/.github/signing/tevatir.jks
+          keyAlias=tevatir
+          keyPassword=tevatir123
+          storePassword=tevatir123
+          EOF
+            exit 0
+          fi
           echo "${{ secrets.CI_KEYSTORE }}" | base64 -d > keystore.jks
 
           cat > local.properties <<EOF
