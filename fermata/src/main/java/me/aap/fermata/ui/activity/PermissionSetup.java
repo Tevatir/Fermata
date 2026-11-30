@@ -203,7 +203,8 @@ final class PermissionSetup {
 			running = false;
 		}
 		if (!running) {
-			message(a, ctx, R.string.setup_aa_no_shizuku);
+			// No Shizuku app: use the built-in wireless debugging client
+			WirelessAdb.start(a, ctx);
 			return;
 		}
 		if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
@@ -273,6 +274,11 @@ final class PermissionSetup {
 				}
 			});
 		}, "ShizukuReinstall").start();
+	}
+
+	static void skip(MainActivityDelegate a) {
+		skipped.add(Step.ANDROID_AUTO);
+		check(a);
 	}
 
 	private static void message(MainActivityDelegate a, Context ctx, int text) {
