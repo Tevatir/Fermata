@@ -15,10 +15,20 @@
     <string name="setup_voice_title">Step 6/6: Voice commands</string>
     <string name="setup_voice_text">Enable voice commands? The microphone permission will be requested next.</string>
     <string name="setup_aa_title">Step 1/6: Show in Android Auto</string>
-    <string name="setup_aa_text">Android Auto hides screen mirroring (FS Fermata Mirror) for apps not installed from Play Store. With Shizuku the app reinstalls itself with Play Store as the installer; settings and permissions are kept.\n\nMake sure Shizuku is running, tap \"Register with Shizuku\" and allow the Shizuku request. The app will close and be reinstalled in a few seconds; then open it again.</string>
-    <string name="setup_aa_button">Register with Shizuku</string>
+    <string name="setup_aa_text">Android Auto hides screen mirroring (FS Fermata Mirror) for apps not installed from Play Store. The app reinstalls itself with Play Store as the installer; settings and permissions are kept. This is needed only once.\n\nNo extra app is needed: it connects over wireless debugging by itself (Shizuku is used if running).</string>
+    <string name="setup_aa_button">Register</string>
     <string name="setup_aa_no_shizuku">Shizuku is not running. Open the Shizuku app, start it, then come back.</string>
     <string name="setup_aa_working">Registering in Android Auto… If the app closes, open it again.</string>
     <string name="setup_aa_done">Done. Reconnect the phone to the car.</string>
     <string name="setup_aa_failed">Registration failed:\n\n%1$s</string>
+    <string name="adb_pair_help">1. Tap \"Start\" to open Developer options.\n2. Turn on \"Wireless debugging\" (Wi-Fi must be connected) and tap on it.\n3. Tap \"Pair device with pairing code\".\n4. Keep that dialog open, pull down the notifications, tap \"Pairing code\" in the Fermata notification and enter the code.\n\nThe app does the rest; it will close and be reinstalled. Just open it again.</string>
+    <string name="adb_pair_start">Start</string>
+    <string name="adb_dev_options">Developer options are disabled. Tap \"Build number\" 7 times in the screen that opens, then come back and tap \"Register\" again.</string>
+    <string name="adb_searching">Waiting for pairing: Wireless debugging → \"Pair device with pairing code\".</string>
+    <string name="adb_enter_code">Ready. Tap \"Pairing code\" and enter the 6-digit code.</string>
+    <string name="adb_code_hint">Pairing code</string>
+    <string name="adb_pairing">Pairing…</string>
+    <string name="adb_pair_failed">Pairing failed. Check the code and try again (keep the code dialog open).</string>
+    <string name="adb_connecting">Paired. Connecting…</string>
+    <string name="adb_connect_failed">Connection failed (is Wireless debugging on?): %1$s</string>
 </resources>

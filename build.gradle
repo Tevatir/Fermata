@@ -51,6 +51,10 @@ allprojects {
         google()
         mavenCentral()
         gradlePluginPortal()
+        maven {
+            url "https://jitpack.io"
+            content { includeGroupByRegex "com\\.github\\.MuntashirAkon.*" }
+        }
     }
 }
 
