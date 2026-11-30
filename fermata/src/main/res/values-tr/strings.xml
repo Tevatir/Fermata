@@ -380,4 +380,15 @@
     <string name="err_failed_install_module">Modül yüklenemiyor: %1$s</string>
     <string name="err_failed_to_download">İndirilemiyor: %1$s</string>
     <string name="err_no_audio_record_perm">Ses kayıt izni verilmedi</string>
+    <string name="action_prev_folder">Önceki klasörü oynat</string>
+    <string name="action_next_folder">Sonraki klasörü oynat</string>
+    <string name="nothing_to_resume">Devam ettirilecek bir şey yok</string>
+    <string name="resume_previous_app">Önceki medya uygulamasına devret</string>
+    <string name="resume_previous_app_sub">Devam ettirilecek bir şey yokken oynatma istenirse (ör. video izledikten sonra Android Auto\'nun \"Müziği otomatik başlat\" özelliğiyle), Fermata\'dan önce çalan uygulamayı oynat. Bildirim erişimi gerekir</string>
+    <string name="resume_previous_app_on_leave">Araçta Fermata\'dan çıkarken devret</string>
+    <string name="resume_previous_app_on_leave_sub">Fermata\'nın araç ekranı oynatılacak bir şey kalmadan kapatılırsa (ör. video izledikten sonra), Fermata\'nın devraldığı uygulamayı, zaten çalmıyorsa, devam ettir. Yukarıdaki devretme seçeneği gerekir</string>
+    <string name="notification_access">Bildirim erişimi</string>
+    <string name="notification_access_sub">Devretme özelliğinin diğer uygulamaların medya oturumlarını görüp kontrol etmesini sağlar. Sadece ana anahtar gerekir: Fermata hiçbir bildirimi okumaz, bu yüzden tüm bildirim türlerini kapalı bırak (gri görünmeleri gerekir). Anahtarın kendisi griyse, Fermata\'nın Uygulama bilgisi sayfasında (⋮ menüsü) kısıtlanmış ayarlara izin ver veya adb ile izin ver</string>
+    <string name="restart">Yeniden başlat</string>
+    <string name="err_failed_start_service">Hizmet başlatılamadı: %s</string>
 </resources>

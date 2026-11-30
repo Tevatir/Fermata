@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poi_file_or_url">POI veritabanı dosyası veya URL</string>
+    <string name="locale">tr</string>
+    <string name="speed_unit">kilometre</string>
+    <string name="distance_unit">metre</string>
+    <string name="speed_limit_i">Hız sınırı ${speed_limit} ${speed_unit}</string>
+    <string name="speed_limit_a">${distance} ${distance_unit} sonra hız sınırı ${speed_limit} ${speed_unit}</string>
+    <string name="speed_limit_w">Hızın ${speed} ${speed_unit}, izin verilen en yüksek hız olan ${speed_limit} ${speed_unit} sınırını aşıyor!</string>
+</resources>
