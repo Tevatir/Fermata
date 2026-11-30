@@ -231,7 +231,7 @@ final class PermissionSetup {
 	}
 
 	@SuppressWarnings("deprecation")
-	private static void startInstaller(Context ctx, Context app, java.io.File apk) {
+	static void startInstaller(Context ctx, Context app, java.io.File apk) {
 		try {
 			Uri uri = androidx.core.content.FileProvider.getUriForFile(app,
 					app.getPackageName() + ".FileProvider", apk);

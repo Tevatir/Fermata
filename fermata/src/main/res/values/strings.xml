@@ -397,4 +397,9 @@
     <string name="err_failed_to_download">Failed to download %1$s</string>
     <string name="err_no_audio_record_perm">Audio recording permission is not granted</string>
     <string name="err_failed_start_service">Failed to start service: %s</string>
+    <string name="update_title">New version available</string>
+    <string name="update_text">Version %1$s is ready. Update now? Your settings will be kept.</string>
+    <string name="update_now">Update</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_failed">Update failed: %1$s</string>
 </resources>

@@ -24,6 +24,8 @@ jobs:
   build:
     name: Build Fermata Auto APKs
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -159,3 +161,13 @@ jobs:
           path: dist/arm/*.apk
           retention-days: 30
           if-no-files-found: error
+
+      - name: Publish update release
+        if: github.repository_owner == 'Tevatir' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/arm64/*.apk dist/tevatir.apk
+          gh release delete son -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create son dist/tevatir.apk -R "$GITHUB_REPOSITORY" \
+            --title "$APP_VERSION" --notes "Otomatik guncelleme: $APP_VERSION" --latest
