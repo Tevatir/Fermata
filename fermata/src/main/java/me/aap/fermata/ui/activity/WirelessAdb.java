@@ -245,12 +245,15 @@ public final class WirelessAdb {
 	}
 
 	private static String shell(AbsAdbConnectionManager m, String cmd) throws Exception {
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		try (AdbStream s = m.openStream("shell:" + cmd); InputStream in = s.openInputStream()) {
-			ByteArrayOutputStream out = new ByteArrayOutputStream();
 			byte[] buf = new byte[4096];
 			for (int n; (n = in.read(buf)) != -1; ) out.write(buf, 0, n);
-			return out.toString("UTF-8");
+		} catch (java.io.IOException ex) {
+			// libadb reports the end of a finished shell command as "Stream closed".
+			if (!String.valueOf(ex.getMessage()).startsWith("Stream closed")) throw ex;
 		}
+		return out.toString("UTF-8");
 	}
 
 	private static void notify(Context app, String text, boolean askCode) {
