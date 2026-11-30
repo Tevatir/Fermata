@@ -65,6 +65,7 @@ public final class WirelessAdb {
 	private static final String KEY_CODE = "code";
 	private static final String TMP_APK = "/data/local/tmp/fermata-aa.apk";
 	private static final String TMP_LOG = "/data/local/tmp/fermata-aa.log";
+	private static final String TMP_SH = "/data/local/tmp/fermata-aa.sh";
 	private static AdbMdns pairingMdns;
 	private static volatile String pairingHost;
 	private static volatile int pairingPort = -1;
@@ -215,27 +216,47 @@ public final class WirelessAdb {
 		busy = true;
 		notify(app, app.getString(R.string.setup_aa_working), false);
 		String src = app.getApplicationInfo().sourceDir;
-		// The installation runs detached from this connection, because Android stops this app
-		// when it is replaced, and that would also end the adb shell.
-		String cmd = "rm -f " + TMP_LOG + "; cp '" + src + "' " + TMP_APK + " && chmod 644 " + TMP_APK +
-				" && (nohup sh -c 'pm install -r -i com.android.vending --user 0 " + TMP_APK + " > " +
-				TMP_LOG + " 2>&1; rm -f " + TMP_APK + "' > /dev/null 2>&1 &); echo started";
-		String result;
+		// The script runs detached (own session, no terminal), because Android stops this app
+		// when it is replaced. Play Protect verification of adb installs is switched off only
+		// for this installation and restored afterwards.
+		String script = "L=" + TMP_LOG + "\n" +
+				"echo 'Adim 1/2: dosya hazirlaniyor' > $L\n" +
+				"cp '" + src + "' " + TMP_APK + " && chmod 644 " + TMP_APK +
+				" || { echo 'Error: kopyalanamadi' >> $L; exit 1; }\n" +
+				"V=$(settings get global verifier_verify_adb_installs)\n" +
+				"settings put global verifier_verify_adb_installs 0\n" +
+				"echo 'Adim 2/2: kuruluyor' >> $L\n" +
+				"pm install -r -i com.android.vending --user 0 " + TMP_APK + " >> $L 2>&1\n" +
+				"if [ \"$V\" = null ]; then settings delete global verifier_verify_adb_installs; " +
+				"else settings put global verifier_verify_adb_installs \"$V\"; fi\n" +
+				"rm -f " + TMP_APK + "\n" +
+				"echo 'Bitti' >> $L\n";
+		String b64 = android.util.Base64.encodeToString(script.getBytes(), android.util.Base64.NO_WRAP);
+		String result = "";
 		try {
 			Manager m = Manager.get(app);
-			String out = shell(m, cmd);
+			shell(m, "echo " + b64 + " | base64 -d > " + TMP_SH + " && rm -f " + TMP_LOG, 20);
+			String out = shell(m, "setsid sh " + TMP_SH + " < /dev/null > /dev/null 2>&1 & echo started", 20);
 			if (!out.contains("started")) throw new IllegalStateException(out);
-			result = "";
-			for (int i = 0; i < 90; i++) {
+			String last = "";
+			for (int i = 0; i < 180; i++) {
 				Thread.sleep(1000);
-				result = shell(m, "cat " + TMP_LOG + " 2>/dev/null");
-				if (result.contains("Success") || result.contains("Failure") || result.contains("Error")) break;
+				result = shell(m, "cat " + TMP_LOG + " 2>/dev/null", 10);
+				String[] lines = result.trim().split("\n");
+				String line = lines[lines.length - 1].trim();
+				if (!line.isEmpty() && !line.equals(last)) {
+					last = line;
+					notify(app, app.getString(R.string.setup_aa_working) + "\n" + line, false);
+				}
+				if (result.contains("Success") || result.contains("Failure") ||
+						result.contains("Error") || result.contains("Bitti")) break;
 			}
 		} catch (Throwable ex) {
 			Log.e(ex, "Installation via wireless debugging failed");
-			result = String.valueOf(ex.getMessage());
+			result = result + "\n" + ex;
 		}
 		busy = false;
+		Log.i("Wireless ADB install result: ", result);
 		// Normally this process is stopped by the installation before reaching this point.
 		if (result.contains("Success")) {
 			notify(app, app.getString(R.string.setup_aa_done), false);
@@ -244,16 +265,33 @@ public final class WirelessAdb {
 		}
 	}
 
-	private static String shell(AbsAdbConnectionManager m, String cmd) throws Exception {
+	/** Runs a command over the adb "exec" service (no terminal) with a time limit. */
+	private static String shell(AbsAdbConnectionManager m, String cmd, int timeoutSec) throws Exception {
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		try (AdbStream s = m.openStream("shell:" + cmd); InputStream in = s.openInputStream()) {
-			byte[] buf = new byte[4096];
-			for (int n; (n = in.read(buf)) != -1; ) out.write(buf, 0, n);
-		} catch (java.io.IOException ex) {
-			// libadb reports the end of a finished shell command as "Stream closed".
-			if (!String.valueOf(ex.getMessage()).startsWith("Stream closed")) throw ex;
+		Exception[] err = new Exception[1];
+		Thread t = new Thread(() -> {
+			try (AdbStream s = m.openStream("exec:" + cmd); InputStream in = s.openInputStream()) {
+				byte[] buf = new byte[4096];
+				for (int n; (n = in.read(buf)) != -1; ) {
+					synchronized (out) {
+						out.write(buf, 0, n);
+					}
+				}
+			} catch (java.io.IOException ex) {
+				// libadb reports the end of a finished command as "Stream closed".
+				if (!String.valueOf(ex.getMessage()).startsWith("Stream closed")) err[0] = ex;
+			} catch (Exception ex) {
+				err[0] = ex;
+			}
+		}, "WirelessAdbExec");
+		t.start();
+		t.join(timeoutSec * 1000L);
+		if (err[0] != null) throw err[0];
+		synchronized (out) {
+			String r = out.toString("UTF-8");
+			if (t.isAlive() && r.isEmpty()) throw new IllegalStateException("Zaman asimi: " + cmd);
+			return r;
 		}
-		return out.toString("UTF-8");
 	}
 
 	private static void notify(Context app, String text, boolean askCode) {
