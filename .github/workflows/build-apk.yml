@@ -24,6 +24,8 @@ jobs:
   build:
     name: Build Fermata Auto APKs
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -105,7 +107,16 @@ jobs:
 
       - name: Create keystore and local.properties
         run: |
-          [ -z "${{ secrets.CI_KEYSTORE }}" ] && exit 0
+          if [ -z "${{ secrets.CI_KEYSTORE }}" ]; then
+            # Sabit imza: her build ayni anahtarla imzalanir, APK eskisinin uzerine kurulur.
+            cat > local.properties <<EOF
+          storeFile=$(pwd)/.github/signing/tevatir.jks
+          keyAlias=tevatir
+          keyPassword=tevatir123
+          storePassword=tevatir123
+          EOF
+            exit 0
+          fi
           echo "${{ secrets.CI_KEYSTORE }}" | base64 -d > keystore.jks
 
           cat > local.properties <<EOF
@@ -150,3 +161,13 @@ jobs:
           path: dist/arm/*.apk
           retention-days: 30
           if-no-files-found: error
+
+      - name: Publish update release
+        if: github.repository_owner == 'Tevatir' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/arm64/*.apk dist/tevatir.apk
+          gh release delete son -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create son dist/tevatir.apk -R "$GITHUB_REPOSITORY" \
+            --title "$APP_VERSION" --notes "Otomatik guncelleme: $APP_VERSION" --latest

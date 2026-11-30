@@ -391,4 +391,9 @@
     <string name="notification_access_sub">Devretme özelliğinin diğer uygulamaların medya oturumlarını görüp kontrol etmesini sağlar. Sadece ana anahtar gerekir: Fermata hiçbir bildirimi okumaz, bu yüzden tüm bildirim türlerini kapalı bırak (gri görünmeleri gerekir). Anahtarın kendisi griyse, Fermata\'nın Uygulama bilgisi sayfasında (⋮ menüsü) kısıtlanmış ayarlara izin ver veya adb ile izin ver</string>
     <string name="restart">Yeniden başlat</string>
     <string name="err_failed_start_service">Hizmet başlatılamadı: %s</string>
+    <string name="update_title">Yeni sürüm var</string>
+    <string name="update_text">%1$s sürümü hazır. Şimdi güncellensin mi? Ayarların korunur.</string>
+    <string name="update_now">Güncelle</string>
+    <string name="update_downloading">Güncelleme indiriliyor…</string>
+    <string name="update_failed">Güncelleme başarısız: %1$s</string>
 </resources>
