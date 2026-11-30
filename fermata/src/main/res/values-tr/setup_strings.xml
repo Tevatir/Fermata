@@ -4,14 +4,21 @@
     <string name="setup_enable">Aç</string>
     <string name="setup_not_now">Şimdi değil</string>
     <string name="setup_restricted">Kısıtlanmış ayar</string>
-    <string name="setup_accessibility_title">Adım 1/5: Dokunmatik kontrol</string>
+    <string name="setup_accessibility_title">Adım 2/6: Dokunmatik kontrol</string>
     <string name="setup_accessibility_text">Telefonu araç ekranından kontrol edebilmek için uygulamanın erişilebilirlik hizmetini açman gerekiyor.\n\nAçılan listede \"Yüklü uygulamalar\"a dokun, bu uygulamayı seç ve aç.\n\nAnahtar gri ve basılamıyorsa (kısıtlanmış ayar): \"Kısıtlanmış ayar\" düğmesine dokun, açılan uygulama bilgisi sayfasında sağ üstteki ⋮ menüsünden \"Kısıtlanmış ayarlara izin ver\"i seç ve tekrar dene.</string>
-    <string name="setup_write_settings_title">Adım 2/5: Ekran parlaklığı</string>
+    <string name="setup_write_settings_title">Adım 3/6: Ekran parlaklığı</string>
     <string name="setup_write_settings_text">Yansıtma sırasında telefon ekranı karartılır, bitince eski haline döner. Bunun için bu uygulamaya \"Sistem ayarlarını değiştirme\" izni ver.</string>
-    <string name="setup_overlay_title">Adım 3/5: Kilit ekranı üzerinde çalışma</string>
+    <string name="setup_overlay_title">Adım 4/6: Kilit ekranı üzerinde çalışma</string>
     <string name="setup_overlay_text">Telefon kilitliyken de yansıtmanın sürmesi için bu uygulamaya \"Diğer uygulamaların üzerinde göster\" izni ver.</string>
-    <string name="setup_battery_title">Adım 4/5: Pil</string>
+    <string name="setup_battery_title">Adım 5/6: Pil</string>
     <string name="setup_battery_text">Android\'in yansıtmayı arka planda kapatmaması için uygulamanın pil kısıtlaması olmadan çalışmasına izin ver.</string>
-    <string name="setup_voice_title">Adım 5/5: Sesli komutlar</string>
+    <string name="setup_voice_title">Adım 6/6: Sesli komutlar</string>
     <string name="setup_voice_text">Sesli komutlar açılsın mı? Ardından mikrofon izni istenecek.</string>
+    <string name="setup_aa_title">Adım 1/6: Android Auto\'da görünme</string>
+    <string name="setup_aa_text">Android Auto, Play Store dışından kurulan uygulamalarda ekran yansıtmayı (FS Fermata Mirror) gizler. Shizuku ile uygulama kendini Play Store\'dan kurulmuş gibi yeniden kaydeder; ayarların ve izinlerin silinmez.\n\nÖnce Shizuku uygulamasını açıp çalıştırdığından emin ol, sonra \"Shizuku ile kaydet\"e dokun ve Shizuku izin isteğine \"İzin ver\" de. Uygulama birkaç saniye içinde kapanıp yeniden kurulacak; sonra tekrar aç.</string>
+    <string name="setup_aa_button">Shizuku ile kaydet</string>
+    <string name="setup_aa_no_shizuku">Shizuku çalışmıyor. Shizuku uygulamasını aç, \"Başlat\" (Kablosuz hata ayıklama ile) seçeneğiyle çalıştır, sonra bu uygulamaya geri dön.</string>
+    <string name="setup_aa_working">Android Auto\'ya kaydediliyor… Uygulama kapanırsa tekrar aç.</string>
+    <string name="setup_aa_done">Kaydedildi. Telefonu araca yeniden bağla.</string>
+    <string name="setup_aa_failed">Kayıt başarısız oldu:\n\n%1$s</string>
 </resources>

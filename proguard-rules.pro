@@ -14,3 +14,6 @@
 
 -keepnames class androidx.media3.exoplayer.ExoPlayerImpl { *; }
 -keepnames class androidx.media3.exoplayer.ExoPlayerImplInternal { *; }
+
+# Shizuku: newProcess is called by reflection (PermissionSetup)
+-keep class rikka.shizuku.Shizuku { *; }

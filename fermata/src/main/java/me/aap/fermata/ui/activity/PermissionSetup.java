@@ -7,9 +7,16 @@ import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.widget.Toast;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.lang.reflect.Method;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -17,6 +24,7 @@ import java.util.Set;
 import me.aap.fermata.R;
 import me.aap.utils.app.App;
 import me.aap.utils.log.Log;
+import rikka.shizuku.Shizuku;
 
 /**
  * First-run permission wizard for the Android Auto build.
@@ -35,7 +43,11 @@ final class PermissionSetup {
 	private static final Set<Step> skipped = new HashSet<>();
 	private static AlertDialog shown;
 
+	private static final String PLAY_STORE = "com.android.vending";
+	private static final int SHIZUKU_REQUEST = 7301;
+
 	private enum Step {
+		ANDROID_AUTO(R.string.setup_aa_title, R.string.setup_aa_text),
 		ACCESSIBILITY(R.string.setup_accessibility_title, R.string.setup_accessibility_text),
 		WRITE_SETTINGS(R.string.setup_write_settings_title, R.string.setup_write_settings_text),
 		OVERLAY(R.string.setup_overlay_title, R.string.setup_overlay_text),
@@ -67,7 +79,8 @@ final class PermissionSetup {
 					.setTitle(step.title)
 					.setMessage(step.text)
 					.setCancelable(false)
-					.setPositiveButton(step == Step.VOICE ? R.string.setup_enable : R.string.setup_open,
+					.setPositiveButton(step == Step.VOICE ? R.string.setup_enable :
+									step == Step.ANDROID_AUTO ? R.string.setup_aa_button : R.string.setup_open,
 							(d, w) -> perform(a, ctx, step))
 					.setNegativeButton(R.string.setup_not_now, (d, w) -> {
 						skipped.add(step);
@@ -92,6 +105,8 @@ final class PermissionSetup {
 
 	private static boolean isDone(MainActivityDelegate a, Context ctx, Step s) {
 		switch (s) {
+			case ANDROID_AUTO:
+				return isInstalledByPlayStore(ctx);
 			case ACCESSIBILITY:
 				return isAccessibilityEnabled(ctx);
 			case WRITE_SETTINGS:
@@ -110,6 +125,9 @@ final class PermissionSetup {
 
 	private static void perform(MainActivityDelegate a, Context ctx, Step s) {
 		switch (s) {
+			case ANDROID_AUTO:
+				registerWithShizuku(a, ctx);
+				break;
 			case ACCESSIBILITY:
 				open(ctx, new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
 				break;
@@ -155,5 +173,119 @@ final class PermissionSetup {
 			if (cn.equals(n)) return true;
 		}
 		return false;
+	}
+
+	/**
+	 * Android Auto hides projection apps (the mirror screens) that were not installed from
+	 * Google Play. Shizuku lets us reinstall this same APK with Play Store as the installer.
+	 */
+	private static boolean isInstalledByPlayStore(Context ctx) {
+		try {
+			PackageManager pm = ctx.getPackageManager();
+			String installer;
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+				installer = pm.getInstallSourceInfo(ctx.getPackageName()).getInstallingPackageName();
+			} else {
+				installer = pm.getInstallerPackageName(ctx.getPackageName());
+			}
+			return PLAY_STORE.equals(installer);
+		} catch (Exception ex) {
+			Log.e(ex, "Failed to get installer package");
+			return true;
+		}
+	}
+
+	private static void registerWithShizuku(MainActivityDelegate a, Context ctx) {
+		boolean running;
+		try {
+			running = Shizuku.pingBinder();
+		} catch (Throwable ex) {
+			running = false;
+		}
+		if (!running) {
+			message(a, ctx, R.string.setup_aa_no_shizuku);
+			return;
+		}
+		if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
+			reinstall(a, ctx);
+			return;
+		}
+		Shizuku.addRequestPermissionResultListener(new Shizuku.OnRequestPermissionResultListener() {
+			@Override
+			public void onRequestPermissionResult(int requestCode, int grantResult) {
+				if (requestCode != SHIZUKU_REQUEST) return;
+				Shizuku.removeRequestPermissionResultListener(this);
+				App.get().getHandler().post(() -> {
+					if (grantResult == PackageManager.PERMISSION_GRANTED) reinstall(a, ctx);
+					else check(a);
+				});
+			}
+		});
+		Shizuku.requestPermission(SHIZUKU_REQUEST);
+	}
+
+	private static void reinstall(MainActivityDelegate a, Context ctx) {
+		Toast.makeText(ctx, R.string.setup_aa_working, Toast.LENGTH_LONG).show();
+		String src = ctx.getApplicationInfo().sourceDir;
+		String tmp = "/data/local/tmp/fermata-aa.apk";
+		String cmd = "cp '" + src + "' " + tmp + " && chmod 644 " + tmp +
+				" && pm install -r -i " + PLAY_STORE + " --user 0 " + tmp +
+				"; r=$?; rm -f " + tmp + "; exit $r";
+		new Thread(() -> {
+			StringBuilder out = new StringBuilder();
+			int code;
+			try {
+				// The process runs as shell. On success Android restarts this app, so the
+				// lines below are only reached when the installation failed.
+				Method m = Shizuku.class.getDeclaredMethod("newProcess",
+						String[].class, String[].class, String.class);
+				m.setAccessible(true);
+				Process p = (Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
+				try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
+						 BufferedReader e = new BufferedReader(new InputStreamReader(p.getErrorStream()))) {
+					for (String l; (l = r.readLine()) != null; ) out.append(l).append('\n');
+					for (String l; (l = e.readLine()) != null; ) out.append(l).append('\n');
+				}
+				code = p.waitFor();
+			} catch (Throwable ex) {
+				Log.e(ex, "Shizuku reinstall failed");
+				out.append(ex);
+				code = -1;
+			}
+			Log.i("Shizuku reinstall exit ", code, ": ", out);
+			String result = out.toString().trim();
+			boolean ok = (code == 0) && result.contains("Success");
+			App.get().getHandler().post(() -> {
+				if (ok) {
+					Toast.makeText(ctx, R.string.setup_aa_done, Toast.LENGTH_LONG).show();
+					check(a);
+				} else {
+					try {
+						new AlertDialog.Builder(ctx).setTitle(R.string.setup_aa_title)
+								.setMessage(ctx.getString(R.string.setup_aa_failed, result))
+								.setPositiveButton(android.R.string.ok, (d, w) -> {
+									skipped.add(Step.ANDROID_AUTO);
+									check(a);
+								}).show();
+					} catch (Exception ex) {
+						Log.e(ex);
+					}
+				}
+			});
+		}, "ShizukuReinstall").start();
+	}
+
+	private static void message(MainActivityDelegate a, Context ctx, int text) {
+		try {
+			shown = new AlertDialog.Builder(ctx).setTitle(R.string.setup_aa_title).setMessage(text)
+					.setCancelable(false)
+					.setPositiveButton(android.R.string.ok, (d, w) -> check(a))
+					.setNegativeButton(R.string.setup_not_now, (d, w) -> {
+						skipped.add(Step.ANDROID_AUTO);
+						check(a);
+					}).show();
+		} catch (Exception ex) {
+			Log.e(ex);
+		}
 	}
 }
