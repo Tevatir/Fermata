@@ -126,7 +126,7 @@ final class PermissionSetup {
 	private static void perform(MainActivityDelegate a, Context ctx, Step s) {
 		switch (s) {
 			case ANDROID_AUTO:
-				registerWithShizuku(a, ctx);
+				reinstallAsPlayStore(a, ctx);
 				break;
 			case ACCESSIBILITY:
 				open(ctx, new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
@@ -182,16 +182,78 @@ final class PermissionSetup {
 	private static boolean isInstalledByPlayStore(Context ctx) {
 		try {
 			PackageManager pm = ctx.getPackageManager();
-			String installer;
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-				installer = pm.getInstallSourceInfo(ctx.getPackageName()).getInstallingPackageName();
-			} else {
-				installer = pm.getInstallerPackageName(ctx.getPackageName());
+				var info = pm.getInstallSourceInfo(ctx.getPackageName());
+				// Android Auto also checks who started the installation: the shell (adb) is rejected
+				String initiating = info.getInitiatingPackageName();
+				return PLAY_STORE.equals(info.getInstallingPackageName()) &&
+						!"com.android.shell".equals(initiating);
 			}
-			return PLAY_STORE.equals(installer);
+			return PLAY_STORE.equals(pm.getInstallerPackageName(ctx.getPackageName()));
 		} catch (Exception ex) {
 			Log.e(ex, "Failed to get installer package");
 			return true;
+		}
+	}
+
+	/**
+	 * Opens the system installer for this same APK with Play Store as the installer package, the
+	 * way KingInstaller does it. The user only confirms the update; settings are kept.
+	 */
+	private static void reinstallAsPlayStore(MainActivityDelegate a, Context ctx) {
+		PackageManager pm = ctx.getPackageManager();
+		if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) && !pm.canRequestPackageInstalls()) {
+			Toast.makeText(ctx, R.string.setup_aa_allow_install, Toast.LENGTH_LONG).show();
+			open(ctx, new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, pkg(ctx)));
+			return;
+		}
+		Context app = ctx.getApplicationContext();
+		Toast.makeText(ctx, R.string.setup_aa_working, Toast.LENGTH_SHORT).show();
+		new Thread(() -> {
+			try {
+				java.io.File dir = new java.io.File(app.getCacheDir(), "updates");
+				//noinspection ResultOfMethodCallIgnored
+				dir.mkdirs();
+				java.io.File apk = new java.io.File(dir, "tevatir-aa.apk");
+				try (var in = new java.io.FileInputStream(app.getApplicationInfo().sourceDir);
+						 var out = new java.io.FileOutputStream(apk)) {
+					byte[] buf = new byte[65536];
+					for (int n; (n = in.read(buf)) != -1; ) out.write(buf, 0, n);
+				}
+				App.get().getHandler().post(() -> startInstaller(ctx, app, apk));
+			} catch (Exception ex) {
+				Log.e(ex, "Failed to copy APK");
+				App.get().getHandler().post(() -> Toast.makeText(ctx,
+						ctx.getString(R.string.setup_aa_failed, String.valueOf(ex.getMessage())),
+						Toast.LENGTH_LONG).show());
+			}
+		}, "SelfReinstall").start();
+	}
+
+	@SuppressWarnings("deprecation")
+	private static void startInstaller(Context ctx, Context app, java.io.File apk) {
+		try {
+			Uri uri = androidx.core.content.FileProvider.getUriForFile(app,
+					app.getPackageName() + ".FileProvider", apk);
+			Intent i = new Intent(Intent.ACTION_INSTALL_PACKAGE)
+					.setDataAndType(uri, "application/vnd.android.package-archive")
+					.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+					.putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
+					.putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, PLAY_STORE)
+					.putExtra("installerPackageName", PLAY_STORE)
+					.putExtra("android.intent.extra.INSTALL_REASON", 1);
+			for (var ri : ctx.getPackageManager().queryIntentActivities(i, 0)) {
+				try {
+					app.grantUriPermission(ri.activityInfo.packageName, uri,
+							Intent.FLAG_GRANT_READ_URI_PERMISSION);
+				} catch (Exception ignore) {
+				}
+			}
+			ctx.startActivity(i);
+		} catch (Exception ex) {
+			Log.e(ex, "Failed to start the installer");
+			Toast.makeText(ctx, ctx.getString(R.string.setup_aa_failed, String.valueOf(ex.getMessage())),
+					Toast.LENGTH_LONG).show();
 		}
 	}
 

@@ -15,10 +15,10 @@
     <string name="setup_voice_title">Adım 6/6: Sesli komutlar</string>
     <string name="setup_voice_text">Sesli komutlar açılsın mı? Ardından mikrofon izni istenecek.</string>
     <string name="setup_aa_title">Adım 1/6: Android Auto\'da görünme</string>
-    <string name="setup_aa_text">Android Auto, Play Store dışından kurulan uygulamalarda ekran yansıtmayı (FS Fermata Mirror) gizler. Uygulama kendini Play Store\'dan kurulmuş gibi yeniden kaydeder; ayarların ve izinlerin silinmez. Bu işlem bir kez yapılır.\n\nAyrı bir uygulama gerekmez: kablosuz hata ayıklama ile telefona kendisi bağlanır. (Shizuku çalışıyorsa onu kullanır.)</string>
+    <string name="setup_aa_text">Android Auto, Play Store dışından kurulan uygulamalarda ekran yansıtmayı (Tevatir Tam Ekran) gizler. Uygulama kendini Play Store\'dan kurulmuş gibi yeniden kurar; ayarların ve izinlerin silinmez. Bir kez yapılır, Shizuku veya Wi-Fi gerekmez.\n\n\"Kaydet\"e dokun, açılan kurulum ekranında \"Güncelle\" (veya \"Yükle\") de. Play Protect sorarsa \"Yine de yükle\"yi seç. Ardından uygulamayı tekrar aç.</string>
     <string name="setup_aa_button">Kaydet</string>
     <string name="setup_aa_no_shizuku">Shizuku çalışmıyor. Shizuku uygulamasını aç, \"Başlat\" (Kablosuz hata ayıklama ile) seçeneğiyle çalıştır, sonra bu uygulamaya geri dön.</string>
-    <string name="setup_aa_working">Android Auto\'ya kaydediliyor… Uygulama kapanırsa tekrar aç.</string>
+    <string name="setup_aa_working">Kurulum ekranı açılıyor…</string>
     <string name="setup_aa_done">Kaydedildi. Telefonu araca yeniden bağla.</string>
     <string name="setup_aa_failed">Kayıt başarısız oldu:\n\n%1$s</string>
     <string name="adb_pair_help">1. \"Başla\"ya dokununca Geliştirici seçenekleri açılacak.\n2. \"Kablosuz hata ayıklama\"yı aç (Wi-Fi bağlı olmalı) ve yazının üzerine dokun.\n3. \"Eşleştirme koduyla cihaz eşleştir\"e dokun; 6 haneli bir kod çıkar.\n4. O pencere açıkken ekranın üstünden bildirimleri aşağı çek. Fermata bildiriminde \"Eşleştirme kodu\"na dokun, kodu yaz ve gönder.\n\nGerisini uygulama yapar; sonunda kapanıp yeniden kurulur. Tekrar açman yeterli.</string>
@@ -31,4 +31,5 @@
     <string name="adb_pair_failed">Eşleştirme başarısız. Kodu kontrol edip tekrar yaz (kod ekranı açık kalmalı).</string>
     <string name="adb_connecting">Eşleşti. Bağlanılıyor…</string>
     <string name="adb_connect_failed">Bağlanılamadı (Kablosuz hata ayıklama açık mı?): %1$s</string>
+    <string name="setup_aa_allow_install">Önce açılan ekranda \"Bu kaynağa izin ver\"i aç, sonra geri dönüp tekrar \"Kaydet\"e dokun.</string>
 </resources>
