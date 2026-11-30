@@ -9,6 +9,7 @@ import static me.aap.utils.function.ResultConsumer.Cancel.isCancellation;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.database.ContentObserver;
+import android.media.projection.MediaProjectionConfig;
 import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
 import android.os.Build;
@@ -141,6 +142,12 @@ public class ProjectionActivity extends ActivityBase {
 		AccessibilityEventDispatcherService.autoClickOnButton(
 				getString(R.string.media_projection_action_text));
 		var mm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+			// Android 14+: "Tek uygulama" secenegini kaldir, sadece "Tum ekran" paylasimina izin ver.
+			// Tek uygulama modunda arac ekrani siyah kaliyor.
+			return startActivityForResult(() -> mm.createScreenCaptureIntent(
+					MediaProjectionConfig.createConfigForDefaultDisplay()));
+		}
 		return startActivityForResult(mm::createScreenCaptureIntent);
 	}
 
