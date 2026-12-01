@@ -166,7 +166,31 @@ public class MirrorDisplay {
 			ses.vd.setSurface(null);
 			if (ses.renderer != null) ses.renderer.release();
 		}
+		pause(FermataApplication.get());
 		drawMsg(oldSc, R.string.app_name);
+	}
+
+	/** Aynadan baska ekrana gecildi: parlaklik, yon ve ekran kilidini geri ver. */
+	private void pause(FermataApplication app) {
+		removeOverlay(app);
+		if (wakeLock != null) {
+			wakeLock.release();
+			wakeLock = null;
+		}
+		restoreBrightness(app);
+		restoreAccelRotation(app);
+	}
+
+	private void removeOverlay(FermataApplication app) {
+		if (overlay == null) return;
+		overlay.dimAndRotate.cancel();
+		try {
+			var wm = (WindowManager) app.getSystemService(WINDOW_SERVICE);
+			wm.removeView(overlay);
+		} catch (Exception err) {
+			Log.e(err, "Failed to remove overlay");
+		}
+		overlay = null;
 	}
 
 	public void tap(float x, float y) {
@@ -288,6 +312,7 @@ public class MirrorDisplay {
 
 	private void restoreBrightness(Context ctx) {
 		if (brightness > 0) setBrightness(ctx, brightness);
+		brightness = -1; // bir sonraki karartmada guncel degeri tekrar oku
 		if (brightnessMode != -1) {
 			try {
 				Settings.System.putInt(ctx.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE,
@@ -311,18 +336,13 @@ public class MirrorDisplay {
 		var app = FermataApplication.get();
 		var mode = sc.getWidth() > sc.getHeight() ? 1 : 2;
 
-		if (app.isMirroringMode()) {
-			app.setMirroringMode(mode);
-			fitToCar(app);
-			return;
-		}
-
+		boolean resumed = app.isMirroringMode();
 		dimScreen(app);
 		disableAccelRotation(app);
 		fitToCar(app);
 
 		var pmg = (PowerManager) app.getSystemService(POWER_SERVICE);
-		if (pmg != null) {
+		if ((pmg != null) && (wakeLock == null)) {
 			//noinspection deprecation
 			wakeLock = pmg.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK | ACQUIRE_CAUSES_WAKEUP,
 					"Fermata:ScreenLock");
@@ -345,6 +365,11 @@ public class MirrorDisplay {
 			} catch (Exception err) {
 				Log.e(err, "Failed to add overlay");
 			}
+		}
+
+		if (resumed) {
+			app.setMirroringMode(mode);
+			return;
 		}
 
 		try {
@@ -387,12 +412,7 @@ public class MirrorDisplay {
 		sc = null;
 		lMetrics = pMetrics = null;
 		var app = FermataApplication.get();
-		if (overlay != null) {
-			overlay.dimAndRotate.cancel();
-			var wm = (WindowManager) app.getSystemService(WINDOW_SERVICE);
-			wm.removeView(overlay);
-			overlay = null;
-		}
+		removeOverlay(app);
 		if (wakeLock != null) {
 			wakeLock.release();
 			wakeLock = null;
