@@ -332,6 +332,10 @@ public class MirrorDisplay {
 				var lp =
 						new WindowManager.LayoutParams(MATCH_PARENT, MATCH_PARENT, TYPE_APPLICATION_OVERLAY,
 								OVERLAY_FLAGS, PixelFormat.TRANSPARENT);
+				// Tum uygulamalarin ustundeki katman: telefonu arac ekraninin yonunde tut
+				// (uygulama dik istese bile arac goruntusu dikey/yatay degismesin)
+				lp.screenOrientation = (sc.getWidth() > sc.getHeight()) ?
+						SCREEN_ORIENTATION_SENSOR_LANDSCAPE : SCREEN_ORIENTATION_SENSOR_PORTRAIT;
 				var overlay = new Overlay(app);
 				wm.addView(overlay, lp);
 				this.overlay = overlay;
