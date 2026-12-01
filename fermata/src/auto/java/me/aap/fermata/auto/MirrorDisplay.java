@@ -260,7 +260,20 @@ public class MirrorDisplay {
 		accel = -1;
 	}
 
+	private int brightnessMode = -1;
+
 	private void dimScreen(Context ctx) {
+		try {
+			var cr = ctx.getContentResolver();
+			if (brightnessMode == -1) {
+				brightnessMode = Settings.System.getInt(cr, Settings.System.SCREEN_BRIGHTNESS_MODE, -1);
+			}
+			// Otomatik parlaklik (Samsung) elle verilen degeri ezer; ayna sirasinda kapat
+			Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS_MODE,
+					Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
+		} catch (Exception err) {
+			Log.e(err, "Failed to change SCREEN_BRIGHTNESS_MODE");
+		}
 		if (brightness == -1) {
 			var br = Settings.System.getInt(ctx.getContentResolver(), SCREEN_BRIGHTNESS, -1);
 			brightness = (br > 0) ? br : 200;
@@ -271,6 +284,15 @@ public class MirrorDisplay {
 
 	private void restoreBrightness(Context ctx) {
 		if (brightness > 0) setBrightness(ctx, brightness);
+		if (brightnessMode != -1) {
+			try {
+				Settings.System.putInt(ctx.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE,
+						brightnessMode);
+			} catch (Exception err) {
+				Log.e(err);
+			}
+			brightnessMode = -1;
+		}
 	}
 
 	@Override
@@ -333,6 +355,16 @@ public class MirrorDisplay {
 		var sc = this.sc;
 		if (sc == null) return;
 		if (DisplaySize.apply(app, sc.getWidth(), sc.getHeight(), sc.getDpi())) {
+			// Boyut zaten arac ekrani seklinde: dondurme olmasin
+			try {
+				var cr = app.getContentResolver();
+				Settings.System.putInt(cr, ACCELEROMETER_ROTATION, 0);
+				Settings.System.putInt(cr, USER_ROTATION, ROTATION_0);
+			} catch (Exception err) {
+				Log.e(err);
+			}
+			var a = EventDispatcher.get().getActivity();
+			if (a != null) a.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_NOSENSOR);
 			lMetrics = pMetrics = null;
 			// Boyut degisimi biraz surer; dokunma olceklerini sonra yeniden hesapla
 			app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 1000);

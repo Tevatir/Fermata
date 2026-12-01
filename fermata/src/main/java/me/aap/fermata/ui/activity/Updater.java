@@ -32,7 +32,7 @@ import me.aap.utils.log.Log;
 final class Updater {
 	private static final String LATEST =
 			"https://api.github.com/repos/Tevatir/Fermata/releases/latest";
-	private static final long CHECK_INTERVAL = 6 * 3600_000L;
+	private static final long CHECK_INTERVAL = 60_000L;
 	private static long lastCheck;
 	private static boolean busy;
 

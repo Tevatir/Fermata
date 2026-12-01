@@ -42,25 +42,10 @@ public final class DisplaySize {
 	public static boolean apply(Context ctx, int carW, int carH, int carDpi) {
 		if (!canForce(ctx) || (carW <= 0) || (carH <= 0)) return false;
 		try {
-			var wm = (WindowManager) ctx.getSystemService(Context.WINDOW_SERVICE);
-			Display d = wm.getDefaultDisplay();
-			var size = new Point();
-			d.getRealSize(size);
-			int rot = d.getRotation();
-			boolean rotated = (rot == Surface.ROTATION_90) || (rot == Surface.ROTATION_270);
-			int nw = rotated ? size.y : size.x;
-			int nh = rotated ? size.x : size.y;
-			boolean naturalPortrait = nw <= nh;
-			boolean carLand = carW >= carH;
-			// Telefon yatay/dikey cevrildiginde mantiksal boyut arac ekranina esit olsun
-			int fw, fh;
-			if (naturalPortrait == !carLand) {
-				fw = carW;
-				fh = carH;
-			} else {
-				fw = carH;
-				fh = carW;
-			}
+			// Ekran dondurmeye guvenme (Fold'da dik kaliyor): boyutu dogrudan arac ekranininki yap,
+			// ekran 0 derecede (dondurulmeden) kullanilir. Bkz. MirrorDisplay.fitToCar
+			int fw = carW;
+			int fh = carH;
 			int dpi = Math.max(120, Math.min(640, carDpi));
 			Object iwm = iwm();
 			call(iwm, "setForcedDisplaySize", new Class<?>[]{int.class, int.class, int.class},
