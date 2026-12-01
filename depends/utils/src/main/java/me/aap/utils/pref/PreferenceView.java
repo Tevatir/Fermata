@@ -93,6 +93,8 @@ public class PreferenceView extends ConstraintLayout {
 	private PreferenceViewAdapter adapter;
 	private Supplier<? extends PreferenceView.Opts> supplier;
 	private PreferenceStore.Listener prefListener;
+	private android.graphics.drawable.Drawable origBg;
+	private boolean bgSaved;
 	private ChangeableCondition.Listener condListener;
 
 	public PreferenceView(Context ctx) {
@@ -119,9 +121,23 @@ public class PreferenceView extends ConstraintLayout {
 	private void setTextAppearance(Context ctx, TextView v, @StyleRes int res, float scale) {
 		v.setTextAppearance(res);
 		TypedArray ta = ctx.obtainStyledAttributes(res, new int[]{android.R.attr.textSize});
-		v.setTextSize(COMPLEX_UNIT_PX, ta.getDimensionPixelSize(0, 0) * scale);
+		boolean hl = (opts != null) && opts.highlight;
+		boolean title = (v == getTitleView());
+		float k = hl ? (title ? 1.35f : 1.15f) : 1f;
+		v.setTextSize(COMPLEX_UNIT_PX, ta.getDimensionPixelSize(0, 0) * scale * k);
 		ta.recycle();
-		v.setTextColor(textTint);
+		if (!bgSaved) {
+			origBg = getBackground();
+			bgSaved = true;
+		}
+		if (hl) {
+			v.setTextColor(title ? 0xFFFF9800 : 0xFFFFCC80);
+			if (title) v.setTypeface(v.getTypeface(), android.graphics.Typeface.BOLD);
+			setBackgroundColor(0x33FF9800);
+		} else {
+			v.setTextColor(textTint);
+			if (getBackground() != origBg) setBackground(origBg);
+		}
 	}
 
 	private void setFooterTextAppearance(Context ctx, float scale) {
@@ -660,6 +676,8 @@ public class PreferenceView extends ConstraintLayout {
 		public int subtitle = ID_NULL;
 		public CharSequence ctitle;
 		public CharSequence csubtitle;
+		/** Belirgin goster: buyuk, kalin, turuncu baslik ve renkli arka plan. */
+		public boolean highlight;
 		public ChangeableCondition visibility;
 	}
 

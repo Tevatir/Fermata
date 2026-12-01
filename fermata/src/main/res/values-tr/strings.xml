@@ -404,4 +404,5 @@
     <string name="mirror_scale_fit">Normal</string>
     <string name="mirror_scale_stretch">Ger (ekranı tam doldur)</string>
     <string name="mirror_scale_crop">Yakınlaştır (tam doldur, kenarlar kırpılır)</string>
+    <string name="mirror_settings">Araç ekranı (Ayna)</string>
 </resources>

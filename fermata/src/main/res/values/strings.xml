@@ -410,4 +410,5 @@
     <string name="mirror_scale_fit">Normal</string>
     <string name="mirror_scale_stretch">Stretch (fill screen)</string>
     <string name="mirror_scale_crop">Zoom (fill screen, edges cut)</string>
+    <string name="mirror_settings">Car screen (Mirror)</string>
 </resources>
