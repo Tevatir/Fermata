@@ -68,6 +68,7 @@ import java.lang.ref.WeakReference;
 
 import me.aap.fermata.FermataApplication;
 import me.aap.fermata.R;
+import me.aap.fermata.ui.activity.MainActivityPrefs;
 import me.aap.fermata.util.DisplaySize;
 import me.aap.fermata.ui.activity.MainActivity;
 import me.aap.fermata.ui.activity.MainActivityDelegate;
@@ -142,9 +143,7 @@ public class MirrorDisplay {
 		lMetrics = pMetrics = null;
 		if (session.isDoneNotFailed()) {
 			try {
-				var vd = this.session.getOrThrow().vd;
-				vd.setSurface(sc.getSurface());
-				vd.resize(sc.getWidth(), sc.getHeight(), sc.getDpi());
+				this.session.getOrThrow().setSurface(sc);
 				started();
 			} catch (Throwable err) {
 				Log.d(err);
@@ -162,7 +161,11 @@ public class MirrorDisplay {
 		if (oldSc != sc) return;
 		this.sc = null;
 		lMetrics = pMetrics = null;
-		if (session.isDoneNotFailed()) session.getOrThrow().vd.setSurface(null);
+		if (session.isDoneNotFailed()) {
+			var ses = session.getOrThrow();
+			ses.vd.setSurface(null);
+			if (ses.renderer != null) ses.renderer.release();
+		}
 		drawMsg(oldSc, R.string.app_name);
 	}
 
@@ -203,11 +206,11 @@ public class MirrorDisplay {
 				var c = coords[i] = new MotionEvent.PointerCoords();
 				e.getPointerCoords(i, c);
 				if (a != null) {
-					c.x = (c.x - m.x) * m.scale - loc[0];
-					c.y = (c.y - m.y) * m.scale - loc[1];
+					c.x = (c.x - m.x) * m.sx - loc[0];
+					c.y = (c.y - m.y) * m.sy - loc[1];
 				} else {
-					c.x = (c.x - m.x) * m.scale;
-					c.y = (c.y - m.y) * m.scale;
+					c.x = (c.x - m.x) * m.sx;
+					c.y = (c.y - m.y) * m.sy;
 				}
 			}
 			e = MotionEvent.obtain(downTime, uptimeMillis(), action, cnt, props, coords,
@@ -332,6 +335,10 @@ public class MirrorDisplay {
 				var lp =
 						new WindowManager.LayoutParams(MATCH_PARENT, MATCH_PARENT, TYPE_APPLICATION_OVERLAY,
 								OVERLAY_FLAGS, PixelFormat.TRANSPARENT);
+				// Tum uygulamalarin ustundeki katman: telefonu arac ekraninin yonunde tut
+				// (uygulama dik istese bile arac goruntusu dikey/yatay degismesin)
+				lp.screenOrientation = (sc.getWidth() > sc.getHeight()) ?
+						SCREEN_ORIENTATION_SENSOR_LANDSCAPE : SCREEN_ORIENTATION_SENSOR_PORTRAIT;
 				var overlay = new Overlay(app);
 				wm.addView(overlay, lp);
 				this.overlay = overlay;
@@ -508,11 +515,11 @@ public class MirrorDisplay {
 		if (m == null) return null;
 		if (a != null) {
 			a.getWindow().getDecorView().getLocationOnScreen(loc);
-			dx = (x - m.x) * m.scale - loc[0];
-			dy = (y - m.y) * m.scale - loc[1];
+			dx = (x - m.x) * m.sx - loc[0];
+			dy = (y - m.y) * m.sy - loc[1];
 		} else {
-			dx = (x - m.x) * m.scale;
-			dy = (y - m.y) * m.scale;
+			dx = (x - m.x) * m.sx;
+			dy = (y - m.y) * m.sy;
 		}
 		return d;
 	}
@@ -535,7 +542,21 @@ public class MirrorDisplay {
 			if (!session.isDoneNotFailed()) return null;
 			final Point size = new Point();
 			defaultDisplay.getRealSize(size);
-			m = new Metrics(size.x, size.y, sc.getWidth(), sc.getHeight());
+			var r = session.getOrThrow().renderer;
+			if (r == null) {
+				m = new Metrics(size.x, size.y, sc.getWidth(), sc.getHeight());
+			} else {
+				// arac -> ara goruntu (secilen olcu) -> telefon (orani koruyarak)
+				float sw = sc.getWidth(), sh = sc.getHeight();
+				float srcW = r.getSrcWidth(), srcH = r.getSrcHeight();
+				float rx = sw / srcW, ry = sh / srcH;
+				if (r.mode != MirrorRenderer.MODE_STRETCH) {
+					rx = ry = (r.mode == MirrorRenderer.MODE_CROP) ? Math.max(rx, ry) : Math.min(rx, ry);
+				}
+				float ox = (sw - srcW * rx) / 2f, oy = (sh - srcH * ry) / 2f;
+				var m0 = new Metrics(size.x, size.y, srcW, srcH);
+				m = new Metrics(m0.x * rx + ox, m0.y * ry + oy, m0.sx / rx, m0.sy / ry, true);
+			}
 			if (landscape) lMetrics = m;
 			else pMetrics = m;
 		}
@@ -567,6 +588,8 @@ public class MirrorDisplay {
 		final MediaProjection mp;
 		final VirtualDisplay vd;
 		final WeakReference<MirrorDisplay> mdRef;
+		/** null: Normal (dogrudan arac yuzeyine). Degilse Ger/Yakinlastir icin ara cizici. */
+		MirrorRenderer renderer;
 
 		Session(MediaProjection mp, MirrorDisplay md) {
 			this.mp = mp;
@@ -575,8 +598,15 @@ public class MirrorDisplay {
 			var app = FermataApplication.get();
 			var name = app.getString(R.string.mirror_service_name);
 			mp.registerCallback(this, app.getHandler());
-			vd = mp.createVirtualDisplay(name, sc.getWidth(), sc.getHeight(), sc.getDpi(),
-					DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY, sc.getSurface(), null, null);
+			renderer = createRenderer(sc);
+			if (renderer == null) {
+				vd = mp.createVirtualDisplay(name, sc.getWidth(), sc.getHeight(), sc.getDpi(),
+						DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY, sc.getSurface(), null, null);
+			} else {
+				vd = mp.createVirtualDisplay(name, renderer.getSrcWidth(), renderer.getSrcHeight(),
+						sc.getDpi(), DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY,
+						renderer.getInputSurface(), null, null);
+			}
 			if (vd == null) throw new RuntimeException("Failed to create VirtualDisplay");
 			Log.i("VirtualDisplay created");
 		}
@@ -594,13 +624,59 @@ public class MirrorDisplay {
 			mp.unregisterCallback(this);
 			vd.release();
 			mp.stop();
+			if (renderer != null) renderer.release();
+		}
+
+		/** Arac yuzeyi degisti: Normal'de dogrudan, digerlerinde yeni ara cizici ile. */
+		void setSurface(SurfaceContainer sc) {
+			if (renderer == null) {
+				vd.setSurface(sc.getSurface());
+				vd.resize(sc.getWidth(), sc.getHeight(), sc.getDpi());
+				return;
+			}
+			var old = renderer;
+			renderer = new MirrorRenderer(sc.getSurface(), sc.getWidth(), sc.getHeight(),
+					old.getSrcWidth(), old.getSrcHeight(), old.mode);
+			vd.setSurface(renderer.getInputSurface());
+			old.release();
+		}
+
+		@Nullable
+		private static MirrorRenderer createRenderer(SurfaceContainer sc) {
+			var app = FermataApplication.get();
+			int mode = app.getPreferenceStore().getIntPref(MainActivityPrefs.MIRROR_SCALE);
+			if ((mode != MirrorRenderer.MODE_STRETCH) && (mode != MirrorRenderer.MODE_CROP)) return null;
+			// Ara goruntu: telefon ekraninin orani, arac ekraninin yonunde
+			var wm = (WindowManager) app.getSystemService(WINDOW_SERVICE);
+			var size = new Point();
+			wm.getDefaultDisplay().getRealSize(size);
+			int big = Math.max(size.x, size.y), small = Math.min(size.x, size.y);
+			float k = Math.min(1f, 1920f / big);
+			big = Math.round(big * k) & ~1;
+			small = Math.round(small * k) & ~1;
+			boolean land = sc.getWidth() >= sc.getHeight();
+			try {
+				return new MirrorRenderer(sc.getSurface(), sc.getWidth(), sc.getHeight(),
+						land ? big : small, land ? small : big, mode);
+			} catch (Exception ex) {
+				Log.e(ex, "MirrorRenderer failed, using normal mode");
+				return null;
+			}
 		}
 	}
 
 	private static final class Metrics {
 		final float x;
 		final float y;
-		final float scale;
+		final float sx;
+		final float sy;
+
+		Metrics(float x, float y, float sx, float sy, boolean raw) {
+			this.x = x;
+			this.y = y;
+			this.sx = sx;
+			this.sy = sy;
+		}
 
 		Metrics(float dw, float dh, float sw, float sh) {
 			var scale = dw / sw;
@@ -615,7 +691,7 @@ public class MirrorDisplay {
 				x = (sw - (dw / scale)) / 2;
 				assert x >= 0f;
 			}
-			this.scale = scale;
+			this.sx = this.sy = scale;
 		}
 	}
 

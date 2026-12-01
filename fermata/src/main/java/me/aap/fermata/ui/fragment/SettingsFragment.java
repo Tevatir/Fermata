@@ -302,6 +302,25 @@ public class SettingsFragment extends MainActivityFragment
 		PreferenceSet sub1;
 		PreferenceSet sub2;
 
+		if (BuildConfig.AUTO) {
+			// En ustte, belirgin: arac ekrani ayarlari
+			var aynaSet = set.subSet(o -> {
+				o.title = R.string.mirror_settings;
+				o.highlight = true;
+			});
+			aynaSet.addListPref(o -> {
+				o.store = a.getPrefs();
+				o.pref = MainActivityPrefs.MIRROR_SCALE;
+				o.title = R.string.mirror_scale;
+				o.subtitle = R.string.string_format;
+				o.formatSubtitle = true;
+				o.removeDefault = false;
+				o.highlight = true;
+				o.values = new int[]{R.string.mirror_scale_fit, R.string.mirror_scale_stretch,
+						R.string.mirror_scale_crop};
+			});
+		}
+
 		sub1 = set.subSet(o -> o.title = R.string.interface_prefs);
 
 		if (BuildConfig.AUTO && a.isCarActivityNotMirror()) {
