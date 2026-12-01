@@ -79,6 +79,7 @@ import me.aap.utils.log.Log;
 import me.aap.utils.ui.UiUtils;
 
 public class MirrorDisplay {
+	private static final boolean FIT_TO_CAR = false;
 	private static final int OVERLAY_FLAGS =
 			FLAG_NOT_FOCUSABLE | FLAG_KEEP_SCREEN_ON | FLAG_DISMISS_KEYGUARD | FLAG_TURN_SCREEN_ON |
 					FLAG_SHOW_WHEN_LOCKED | FLAG_NOT_TOUCHABLE | FLAG_WATCH_OUTSIDE_TOUCH;
@@ -352,6 +353,8 @@ public class MirrorDisplay {
 
 	/** Telefon ekranini arac ekraninin olcusune getir, boylece goruntu tum ekrani kaplar. */
 	private void fitToCar(FermataApplication app) {
+		// Gecici olarak kapali: ekran boyutu degistirince arac ekrani dolmadi ve dokunma bozuldu.
+		if (!FIT_TO_CAR) return;
 		var sc = this.sc;
 		if (sc == null) return;
 		if (DisplaySize.apply(app, sc.getWidth(), sc.getHeight(), sc.getDpi())) {
