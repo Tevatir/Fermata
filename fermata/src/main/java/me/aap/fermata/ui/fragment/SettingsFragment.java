@@ -686,6 +686,16 @@ public class SettingsFragment extends MainActivityFragment
 			});
 		}
 		if (BuildConfig.AUTO) {
+			sub1.addListPref(o -> {
+				o.store = a.getPrefs();
+				o.pref = MainActivityPrefs.MIRROR_SCALE;
+				o.title = R.string.mirror_scale;
+				o.subtitle = R.string.string_format;
+				o.formatSubtitle = true;
+				o.removeDefault = false;
+				o.values = new int[]{R.string.mirror_scale_fit, R.string.mirror_scale_stretch,
+						R.string.mirror_scale_crop};
+			});
 			sub1.addBooleanPref(o -> {
 				o.store = a.getPrefs();
 				o.pref = MainActivityPrefs.CHECK_UPDATES;

@@ -406,4 +406,8 @@
     <string name="setup_fs_text">To fill the whole car screen and to start mirroring without asking every time, a one-time permission is given over Wireless debugging. Wi-Fi must be on.</string>
     <string name="setup_fs_working">Granting full screen permission…</string>
     <string name="setup_fs_done">Full screen permission granted.</string>
+    <string name="mirror_scale">Screen mirroring size</string>
+    <string name="mirror_scale_fit">Normal</string>
+    <string name="mirror_scale_stretch">Stretch (fill screen)</string>
+    <string name="mirror_scale_crop">Zoom (fill screen, edges cut)</string>
 </resources>

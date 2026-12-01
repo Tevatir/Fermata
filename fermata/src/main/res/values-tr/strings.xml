@@ -400,4 +400,8 @@
     <string name="setup_fs_text">Görüntünün araç ekranını tamamen kaplaması ve aynanın her seferinde izin sormadan açılması için kablosuz hata ayıklama üzerinden bir kerelik izin verilir. Wi-Fi açık olmalı.</string>
     <string name="setup_fs_working">Tam ekran izni veriliyor…</string>
     <string name="setup_fs_done">Tam ekran izni verildi.</string>
+    <string name="mirror_scale">Ekran yansıtma ölçüsü</string>
+    <string name="mirror_scale_fit">Normal</string>
+    <string name="mirror_scale_stretch">Ger (ekranı tam doldur)</string>
+    <string name="mirror_scale_crop">Yakınlaştır (tam doldur, kenarlar kırpılır)</string>
 </resources>
