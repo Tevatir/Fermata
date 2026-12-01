@@ -22,6 +22,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import me.aap.fermata.R;
+import me.aap.fermata.util.DisplaySize;
 import me.aap.utils.app.App;
 import me.aap.utils.log.Log;
 import rikka.shizuku.Shizuku;
@@ -48,6 +49,7 @@ final class PermissionSetup {
 
 	private enum Step {
 		ANDROID_AUTO(R.string.setup_aa_title, R.string.setup_aa_text),
+		FULL_SCREEN(R.string.setup_fs_title, R.string.setup_fs_text),
 		ACCESSIBILITY(R.string.setup_accessibility_title, R.string.setup_accessibility_text),
 		WRITE_SETTINGS(R.string.setup_write_settings_title, R.string.setup_write_settings_text),
 		OVERLAY(R.string.setup_overlay_title, R.string.setup_overlay_text),
@@ -80,7 +82,8 @@ final class PermissionSetup {
 					.setMessage(step.text)
 					.setCancelable(false)
 					.setPositiveButton(step == Step.VOICE ? R.string.setup_enable :
-									step == Step.ANDROID_AUTO ? R.string.setup_aa_button : R.string.setup_open,
+									step == Step.ANDROID_AUTO ? R.string.setup_aa_button :
+									step == Step.FULL_SCREEN ? R.string.setup_enable : R.string.setup_open,
 							(d, w) -> perform(a, ctx, step))
 					.setNegativeButton(R.string.setup_not_now, (d, w) -> {
 						skipped.add(step);
@@ -107,6 +110,8 @@ final class PermissionSetup {
 		switch (s) {
 			case ANDROID_AUTO:
 				return isInstalledByPlayStore(ctx);
+			case FULL_SCREEN:
+				return DisplaySize.canForce(ctx);
 			case ACCESSIBILITY:
 				return isAccessibilityEnabled(ctx);
 			case WRITE_SETTINGS:
@@ -127,6 +132,9 @@ final class PermissionSetup {
 		switch (s) {
 			case ANDROID_AUTO:
 				reinstallAsPlayStore(a, ctx);
+				break;
+			case FULL_SCREEN:
+				WirelessAdb.startGrants(a, ctx);
 				break;
 			case ACCESSIBILITY:
 				open(ctx, new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));

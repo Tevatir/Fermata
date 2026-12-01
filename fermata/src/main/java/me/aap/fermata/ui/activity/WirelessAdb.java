@@ -46,6 +46,7 @@ import io.github.muntashirakon.adb.AbsAdbConnectionManager;
 import io.github.muntashirakon.adb.AdbStream;
 import io.github.muntashirakon.adb.android.AdbMdns;
 import me.aap.fermata.R;
+import me.aap.fermata.util.DisplaySize;
 import me.aap.utils.app.App;
 import me.aap.utils.log.Log;
 
@@ -70,13 +71,26 @@ public final class WirelessAdb {
 	private static volatile String pairingHost;
 	private static volatile int pairingPort = -1;
 	private static volatile boolean busy;
+	/** true: sadece ek izinleri ver (tam ekran + izin penceresiz ayna), yeniden kurma. */
+	private static volatile boolean grantsOnly;
 
 	private WirelessAdb() {
 	}
 
 	/** Called from the permission wizard. */
+	static void startGrants(MainActivityDelegate a, Context ctx) {
+		if (busy) return;
+		grantsOnly = true;
+		connectAndRun(a, ctx);
+	}
+
 	static void start(MainActivityDelegate a, Context ctx) {
 		if (busy) return;
+		grantsOnly = false;
+		connectAndRun(a, ctx);
+	}
+
+	private static void connectAndRun(MainActivityDelegate a, Context ctx) {
 		busy = true;
 		Context app = ctx.getApplicationContext();
 		new Thread(() -> {
@@ -89,7 +103,7 @@ public final class WirelessAdb {
 				Log.i("Wireless ADB not connected yet: ", ex);
 			}
 			if (connected) {
-				install(app);
+				run(app);
 			} else {
 				busy = false;
 				App.get().getHandler().post(() -> showPairingHelp(a, ctx));
@@ -209,7 +223,37 @@ public final class WirelessAdb {
 			notify(app, app.getString(R.string.adb_connect_failed, String.valueOf(ex.getMessage())), false);
 			return;
 		}
-		install(app);
+		run(app);
+	}
+
+	private static void run(Context app) {
+		if (grantsOnly) grant(app);
+		else install(app);
+	}
+
+	/** Shell komutlari: tam ekran icin WRITE_SECURE_SETTINGS, her seferinde izin sormasin diye PROJECT_MEDIA. */
+	static String grantCommands(Context app) {
+		String pkg = app.getPackageName();
+		return "pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS; " +
+				"appops set " + pkg + " PROJECT_MEDIA allow; ";
+	}
+
+	private static void grant(Context app) {
+		busy = true;
+		notify(app, app.getString(R.string.setup_fs_working), false);
+		String out;
+		try {
+			out = shell(Manager.get(app), grantCommands(app) + "echo Bitti", 20);
+		} catch (Throwable ex) {
+			Log.e(ex, "Grant via wireless debugging failed");
+			out = String.valueOf(ex);
+		}
+		busy = false;
+		grantsOnly = false;
+		Log.i("Wireless ADB grant result: ", out);
+		boolean ok = DisplaySize.canForce(app);
+		notify(app, ok ? app.getString(R.string.setup_fs_done) :
+				app.getString(R.string.setup_aa_failed, out.trim()), false);
 	}
 
 	private static void install(Context app) {
@@ -223,6 +267,7 @@ public final class WirelessAdb {
 				"echo 'Adim 1/2: dosya hazirlaniyor' > $L\n" +
 				"cp '" + src + "' " + TMP_APK + " && chmod 644 " + TMP_APK +
 				" || { echo 'Error: kopyalanamadi' >> $L; exit 1; }\n" +
+				grantCommands(app) + "\n" +
 				"V=$(settings get global verifier_verify_adb_installs)\n" +
 				"settings put global verifier_verify_adb_installs 0\n" +
 				"echo 'Adim 2/2: kuruluyor' >> $L\n" +

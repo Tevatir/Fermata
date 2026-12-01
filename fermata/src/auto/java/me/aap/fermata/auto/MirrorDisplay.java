@@ -68,6 +68,7 @@ import java.lang.ref.WeakReference;
 
 import me.aap.fermata.FermataApplication;
 import me.aap.fermata.R;
+import me.aap.fermata.util.DisplaySize;
 import me.aap.fermata.ui.activity.MainActivity;
 import me.aap.fermata.ui.activity.MainActivityDelegate;
 import me.aap.utils.async.Completed;
@@ -286,11 +287,13 @@ public class MirrorDisplay {
 
 		if (app.isMirroringMode()) {
 			app.setMirroringMode(mode);
+			fitToCar(app);
 			return;
 		}
 
 		dimScreen(app);
 		disableAccelRotation(app);
+		fitToCar(app);
 
 		var pmg = (PowerManager) app.getSystemService(POWER_SERVICE);
 		if (pmg != null) {
@@ -325,6 +328,18 @@ public class MirrorDisplay {
 		setMirroringMode(app, mode);
 	}
 
+	/** Telefon ekranini arac ekraninin olcusune getir, boylece goruntu tum ekrani kaplar. */
+	private void fitToCar(FermataApplication app) {
+		var sc = this.sc;
+		if (sc == null) return;
+		if (DisplaySize.apply(app, sc.getWidth(), sc.getHeight(), sc.getDpi())) {
+			lMetrics = pMetrics = null;
+			// Boyut degisimi biraz surer; dokunma olceklerini sonra yeniden hesapla
+			app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 1000);
+			app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 3000);
+		}
+	}
+
 	private void cleanUp() {
 		noSession();
 		sc = null;
@@ -341,6 +356,7 @@ public class MirrorDisplay {
 			wakeLock = null;
 		}
 		setMirroringMode(app, 0);
+		DisplaySize.restore(app);
 		restoreBrightness(app);
 		restoreAccelRotation(app);
 		ProjectionService.stop();
