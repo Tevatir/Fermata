@@ -175,7 +175,11 @@ abstract class EventDispatcher {
 		private AppCompatActivity getActiveInstance() {
 			AppCompatActivity a = LauncherActivity.getActiveInstance();
 			if (a == null) a = MainActivity.getActiveInstance();
-			return (a == null) || ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) &&
+			if (a == null) return null;
+			// Baska bir uygulama (YouTube vb.) onde ise dokunma o uygulamaya gitmeli, arkadaki
+			// Fermata ekranina degil: odak yoksa erisilebilirlik yoluna dus.
+			if (!a.hasWindowFocus()) return null;
+			return ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) &&
 					(a.isInMultiWindowMode() || a.isInPictureInPictureMode())) ? null : a;
 		}
 	}

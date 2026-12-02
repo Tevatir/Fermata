@@ -103,7 +103,17 @@ final class Updater {
 			return;
 		}
 		Context app = ctx.getApplicationContext();
-		Toast.makeText(ctx, R.string.update_downloading, Toast.LENGTH_LONG).show();
+		String dlText = ctx.getString(R.string.update_downloading);
+		AlertDialog progress = null;
+		try {
+			progress = new AlertDialog.Builder(ctx).setTitle(R.string.update_title)
+					.setMessage(dlText + " %0").setCancelable(false).create();
+			progress.show();
+		} catch (Exception ex) {
+			Log.e(ex, "Failed to show download progress");
+			Toast.makeText(ctx, R.string.update_downloading, Toast.LENGTH_LONG).show();
+		}
+		final AlertDialog dlg = progress;
 		new Thread(() -> {
 			try {
 				File dir = new File(app.getCacheDir(), "updates");
@@ -113,17 +123,30 @@ final class Updater {
 				HttpURLConnection c = open(url);
 				try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(apk)) {
 					byte[] buf = new byte[65536];
-					for (int n; (n = in.read(buf)) != -1; ) out.write(buf, 0, n);
+					long total = c.getContentLengthLong(), done = 0;
+					int last = -1;
+					for (int n; (n = in.read(buf)) != -1; ) {
+						out.write(buf, 0, n);
+						done += n;
+						int pct = (total > 0) ? (int) (done * 100 / total) : -1;
+						if ((dlg != null) && (pct != last)) {
+							last = pct;
+							String msg = dlText + ((pct >= 0) ? " %" + pct : " " + (done / 1048576) + " MB");
+							App.get().getHandler().post(() -> dlg.setMessage(msg));
+						}
+					}
 				} finally {
 					c.disconnect();
 				}
 				App.get().getHandler().post(() -> {
 					busy = false;
+					if (dlg != null) dlg.dismiss();
 					PermissionSetup.startInstaller(ctx, app, apk);
 				});
 			} catch (Exception ex) {
 				Log.e(ex, "Update download failed");
 				busy = false;
+				if (dlg != null) App.get().getHandler().post(dlg::dismiss);
 				App.get().getHandler().post(() -> Toast.makeText(ctx,
 						ctx.getString(R.string.update_failed, String.valueOf(ex.getMessage())),
 						Toast.LENGTH_LONG).show());
