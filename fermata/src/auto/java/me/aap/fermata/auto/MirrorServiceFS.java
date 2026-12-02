@@ -113,6 +113,7 @@ public class MirrorServiceFS extends CarAppService {
 		@Override
 		public void onScroll(float distanceX, float distanceY) {
 			var md = md();
+			md.dbg("Kaydirma geldi");
 			var time = uptimeMillis();
 			scrollMoveTime = time;
 			if (scrollUp == null) {

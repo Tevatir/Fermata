@@ -195,7 +195,27 @@ public class MirrorDisplay {
 
 	public void tap(float x, float y) {
 		var d = translate(x, y);
-		if (d != null) d.tap(dx, dy);
+		if (d == null) {
+			dbg("Dokunma geldi (" + (int) x + "," + (int) y + ") ama eslenemedi: oturum=" +
+					session.isDoneNotFailed() + " yuzey=" + (sc != null));
+			return;
+		}
+		boolean ok = d.tap(dx, dy);
+		dbg("Dokunma " + (int) x + "," + (int) y + " -> " + (int) dx + "," + (int) dy + " yol=" +
+				d.getClass().getSimpleName() + " pencere=" +
+				AccessibilityEventDispatcherService.getWindowCount() + " sonuc=" + ok);
+	}
+
+	/** Gecici tani: araba/telefon ekraninda kisa bilgi yazisi (saniyede en fazla 1). */
+	private long dbgTime;
+
+	void dbg(String msg) {
+		var now = uptimeMillis();
+		if (now - dbgTime < 1000) return;
+		dbgTime = now;
+		var app = FermataApplication.get();
+		app.getHandler().post(() -> android.widget.Toast.makeText(app, msg,
+				android.widget.Toast.LENGTH_SHORT).show());
 	}
 
 	public void scale(float x, float y, boolean zoomIn) {
