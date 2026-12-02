@@ -204,18 +204,30 @@ public class MirrorDisplay {
 		dbg("Dokunma " + (int) x + "," + (int) y + " -> " + (int) dx + "," + (int) dy + " yol=" +
 				d.getClass().getSimpleName() + " pencere=" +
 				AccessibilityEventDispatcherService.getWindowCount() + " sonuc=" + ok);
+		FermataApplication.get().getHandler().postDelayed(() -> dbg(lastMsg), 500);
 	}
 
-	/** Gecici tani: araba/telefon ekraninda kisa bilgi yazisi (saniyede en fazla 1). */
-	private long dbgTime;
+	/** Gecici tani: ekranin ust kosesinde kalici durum kutusu (arac ekraninda da gorunur). */
+	private int nClick;
+	private int nScroll;
+	private String lastMsg = "";
+
+	void evt(boolean click) {
+		if (click) nClick++;
+		else nScroll++;
+		dbg(lastMsg);
+	}
 
 	void dbg(String msg) {
-		var now = uptimeMillis();
-		if (now - dbgTime < 1000) return;
-		dbgTime = now;
+		lastMsg = msg;
 		var app = FermataApplication.get();
-		app.getHandler().post(() -> android.widget.Toast.makeText(app, msg,
-				android.widget.Toast.LENGTH_SHORT).show());
+		app.getHandler().post(() -> {
+			var o = overlay;
+			if (o == null) return;
+			o.dbgView.setText("tikla=" + nClick + " kaydir=" + nScroll + " erisilebilirlik=" +
+					(AccessibilityEventDispatcherService.isConnected() ? "bagli" : "YOK") + "\n" + lastMsg +
+					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture);
+		});
 	}
 
 	public void scale(float x, float y, boolean zoomIn) {
@@ -745,8 +757,20 @@ public class MirrorDisplay {
 			}
 		};
 
+		final android.widget.TextView dbgView;
+
 		public Overlay(@NonNull Context context) {
 			super(context);
+			dbgView = new android.widget.TextView(context);
+			dbgView.setTextColor(Color.WHITE);
+			dbgView.setBackgroundColor(0xCC000000);
+			dbgView.setTextSize(14f);
+			dbgView.setPadding(16, 10, 16, 10);
+			dbgView.setText("tani kutusu");
+			addView(dbgView, new FrameLayout.LayoutParams(
+					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+					android.view.Gravity.TOP | android.view.Gravity.START));
 		}
 
 		@SuppressLint("ClickableViewAccessibility")

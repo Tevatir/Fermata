@@ -39,6 +39,22 @@ import me.aap.utils.log.Log;
 public class AccessibilityEventDispatcherService extends AccessibilityService {
 	private static String clickOnButton;
 	private static AccessibilityEventDispatcherService instance;
+	static volatile String lastGesture = "-";
+	private static final GestureResultCallback CB = new GestureResultCallback() {
+		@Override
+		public void onCompleted(GestureDescription g) {
+			lastGesture = "tamamlandi";
+		}
+
+		@Override
+		public void onCancelled(GestureDescription g) {
+			lastGesture = "IPTAL edildi";
+		}
+	};
+
+	static boolean isConnected() {
+		return instance != null;
+	}
 	private final Set<Integer> windowIds =
 			(VERSION.SDK_INT < VERSION_CODES.TIRAMISU) ? Collections.emptySet() : new HashSet<>();
 	private final Path path = new Path();
@@ -77,8 +93,10 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		if ((x < 0f) || (y < 0f)) return true;
 		ds.path.reset();
 		ds.path.moveTo(x, y);
-		var gb = new GestureDescription.Builder().addStroke(new StrokeDescription(ds.path, 0L, 1L));
-		return ds.dispatchGesture(gb.build(), null, null);
+		var gb = new GestureDescription.Builder().addStroke(new StrokeDescription(ds.path, 0L, 40L));
+		boolean ok = ds.dispatchGesture(gb.build(), CB, null);
+		lastGesture = ok ? "gonderildi" : "REDDEDILDI";
+		return ok;
 	}
 
 	static boolean dispatchScale(float x, float y, float diff) {
@@ -226,7 +244,9 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	private boolean dispatch() {
 		var g = gb.build();
 		gb = null;
-		return dispatchGesture(g, null, null);
+		boolean ok = dispatchGesture(g, CB, null);
+		lastGesture = ok ? "gonderildi" : "REDDEDILDI";
+		return ok;
 	}
 
 	@Override
