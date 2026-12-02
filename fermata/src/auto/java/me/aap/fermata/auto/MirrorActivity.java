@@ -91,6 +91,7 @@ public class MirrorActivity extends CarActivity implements SurfaceHolder.Callbac
 		var r = h.getSurfaceFrame();
 		sc = new SurfaceContainer(h.getSurface(), r.width(), r.height(),
 				getResources().getDisplayMetrics().densityDpi);
+		md.src = "Ayna (CarActivity)";
 		md.setSurface(sc);
 	}
 
@@ -98,6 +99,7 @@ public class MirrorActivity extends CarActivity implements SurfaceHolder.Callbac
 	public void surfaceChanged(@NonNull SurfaceHolder h, int format, int width, int height) {
 		sc = new SurfaceContainer(h.getSurface(), width, height,
 				getResources().getDisplayMetrics().densityDpi);
+		md.src = "Ayna (CarActivity)";
 		md.setSurface(sc);
 	}
 

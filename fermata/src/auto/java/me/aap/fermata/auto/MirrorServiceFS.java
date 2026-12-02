@@ -90,6 +90,7 @@ public class MirrorServiceFS extends CarAppService {
 		public void onSurfaceAvailable(@NonNull SurfaceContainer sc) {
 			if (sc.getSurface() == null) return;
 			MirrorServiceFS.sc = sc;
+			md.src = "Tam Ekran (CarAppService)";
 			md.setSurface(sc);
 			scrollStartX = sc.getWidth() / 2f;
 			scrollStartY = sc.getHeight() / 2f;

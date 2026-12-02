@@ -210,11 +210,18 @@ public class MirrorDisplay {
 	/** Gecici tani: ekranin ust kosesinde kalici durum kutusu (arac ekraninda da gorunur). */
 	private int nClick;
 	private int nScroll;
+	private int nMotion;
+	volatile String src = "?";
 	private String lastMsg = "";
 
 	void evt(boolean click) {
 		if (click) nClick++;
 		else nScroll++;
+		dbg(lastMsg);
+	}
+
+	void evtMotion() {
+		nMotion++;
 		dbg(lastMsg);
 	}
 
@@ -224,7 +231,8 @@ public class MirrorDisplay {
 		app.getHandler().post(() -> {
 			var o = overlay;
 			if (o == null) return;
-			o.dbgView.setText("tikla=" + nClick + " kaydir=" + nScroll + " erisilebilirlik=" +
+			o.dbgView.setText("kaynak=" + src + "\ntikla=" + nClick + " kaydir=" + nScroll +
+			" dokunus=" + nMotion + " erisilebilirlik=" +
 					(AccessibilityEventDispatcherService.isConnected() ? "bagli" : "YOK") + "\n" + lastMsg +
 					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture);
 		});
@@ -239,6 +247,7 @@ public class MirrorDisplay {
 	private long downTime;
 
 	public boolean motionEvent(MotionEvent e) {
+		if (e.getActionMasked() == MotionEvent.ACTION_DOWN) evtMotion();
 		EventDispatcher d;
 		var action = e.getAction();
 		if (action == MotionEvent.ACTION_DOWN) downTime = uptimeMillis();
@@ -394,6 +403,7 @@ public class MirrorDisplay {
 				var overlay = new Overlay(app);
 				wm.addView(overlay, lp);
 				this.overlay = overlay;
+				dbg(lastMsg);
 			} catch (Exception err) {
 				Log.e(err, "Failed to add overlay");
 			}
