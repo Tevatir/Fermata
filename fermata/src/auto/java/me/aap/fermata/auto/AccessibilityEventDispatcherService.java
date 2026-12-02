@@ -198,7 +198,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 				p.sd = new StrokeDescription(path, 0L, dur, true);
 				addStroke(p.sd);
 			}
-			case ACTION_UP, ACTION_CANCEL -> {
+			case ACTION_UP, MotionEvent.ACTION_CANCEL -> {
 				// Iptal de bir UP gibi kapatilmali; yoksa telefon parmagin hala basili oldugunu sanir.
 				if (p.sd == null) return true;
 				path.reset();
