@@ -248,6 +248,32 @@ public class MirrorDisplay {
 
 	private long downTime;
 
+	private boolean shellActive;
+	private float shellX, shellY;
+
+	/** Dokunusu parmak kalkinca Shizuku / kablosuz ADB ile gonderir. Kabuk yoksa false. */
+	private boolean shellTouch(int action) {
+		var app = FermataApplication.get();
+		if (action == MotionEvent.ACTION_DOWN) {
+			shellActive = me.aap.fermata.ui.activity.ShellTouch.prepare(app);
+			shellX = dx;
+			shellY = dy;
+		}
+		if (!shellActive) return false;
+		if (action == MotionEvent.ACTION_UP) {
+			shellActive = false;
+			var dur = uptimeMillis() - downTime;
+			var move = Math.hypot(dx - shellX, dy - shellY);
+			var cmd = ((move < 20) && (dur < 400)) ? "input tap " + (int) dx + " " + (int) dy :
+					"input swipe " + (int) shellX + " " + (int) shellY + " " + (int) dx + " " + (int) dy +
+							" " + Math.max(50, dur);
+			me.aap.fermata.ui.activity.ShellTouch.send(app, cmd, this::dbg);
+		} else if (action == MotionEvent.ACTION_CANCEL) {
+			shellActive = false;
+		}
+		return true;
+	}
+
 	public boolean motionEvent(MotionEvent e) {
 		if (e.getActionMasked() == MotionEvent.ACTION_DOWN) evtMotion();
 		EventDispatcher d;
@@ -257,6 +283,7 @@ public class MirrorDisplay {
 		if (cnt == 1) {
 			d = translate(e.getX(), e.getY());
 			if (d == null) return false;
+			if ((d.getActivity() == null) && shellTouch(e.getActionMasked())) return true;
 			e = MotionEvent.obtain(downTime, uptimeMillis(), e.getAction(), dx, dy, 0);
 			e.setSource(InputDevice.SOURCE_TOUCHSCREEN);
 		} else {

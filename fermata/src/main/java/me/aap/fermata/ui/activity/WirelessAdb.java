@@ -226,6 +226,21 @@ public final class WirelessAdb {
 		run(app);
 	}
 
+	/** Connects to an already paired wireless debugging daemon. Blocking. */
+	static boolean connect(Context app) {
+		try {
+			Manager m = Manager.get(app);
+			return m.isConnected() || m.autoConnect(app, 4000);
+		} catch (Throwable ex) {
+			Log.i("Wireless ADB not connected: ", ex);
+			return false;
+		}
+	}
+
+	static String exec(Context app, String cmd) throws Exception {
+		return shell(Manager.get(app), cmd + " 2>&1", 10);
+	}
+
 	private static void run(Context app) {
 		if (grantsOnly) grant(app);
 		else install(app);
