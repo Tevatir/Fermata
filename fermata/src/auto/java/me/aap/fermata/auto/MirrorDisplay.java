@@ -222,6 +222,7 @@ public class MirrorDisplay {
 	}
 
 	void evtMotion() {
+		AccessibilityEventDispatcherService.onResult = () -> dbg(lastMsg);
 		nMotion++;
 		dbg(lastMsg);
 	}

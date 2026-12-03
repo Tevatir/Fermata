@@ -40,17 +40,28 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	private static String clickOnButton;
 	private static AccessibilityEventDispatcherService instance;
 	static volatile String lastGesture = "-";
+	static volatile Runnable onResult;
+	private static String target = "";
+	private final Path touch = new Path();
+	private boolean touching;
+	private float startX, startY;
 	private static final GestureResultCallback CB = new GestureResultCallback() {
 		@Override
 		public void onCompleted(GestureDescription g) {
-			lastGesture = "tamamlandi";
+			report("tamamlandi");
 		}
 
 		@Override
 		public void onCancelled(GestureDescription g) {
-			lastGesture = "IPTAL edildi";
+			report("IPTAL edildi");
 		}
 	};
+
+	private static void report(String result) {
+		lastGesture = result + " " + target;
+		var r = onResult;
+		if (r != null) r.run();
+	}
 
 	static boolean isConnected() {
 		return instance != null;
@@ -133,6 +144,8 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		var pointers = ds.pointers;
 		var cnt = e.getPointerCount();
 		var action = e.getActionMasked();
+		if (cnt == 1) return ds.singleTouch(e, action);
+		ds.touching = false;
 		boolean completePrev;
 
 		if ((cnt > 1) && (action == ACTION_MOVE)) {
@@ -182,6 +195,34 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		if ((x < 0f) || (y < 0f)) return true;
 		var p = instance.pointers[0];
 		return ds.buildGesture(p, downTime, eventTime, action, x, y, false) && ds.dispatch();
+	}
+
+	// Tek parmak: dokunus parmak kalkinca tek parca hareket olarak gonderilir (zincirleme yok).
+	@RequiresApi(api = VERSION_CODES.O)
+	private boolean singleTouch(MotionEvent e, int action) {
+		var x = Math.max(0f, e.getX());
+		var y = Math.max(0f, e.getY());
+		if (action == ACTION_DOWN) {
+			touch.reset();
+			touch.moveTo(x, y);
+			startX = x;
+			startY = y;
+			touching = true;
+		} else if (!touching) {
+			return true;
+		} else if (action == ACTION_MOVE) {
+			touch.lineTo(x, y);
+		} else if (action == ACTION_UP) {
+			touching = false;
+			var dur = Math.max(40L,
+					Math.min(e.getEventTime() - e.getDownTime(), getMaxGestureDuration()));
+			target = (int) startX + "," + (int) startY + " > " + (int) x + "," + (int) y + " " + dur + "ms";
+			addStroke(new StrokeDescription(touch, 0L, dur, false));
+			return dispatch();
+		} else if (action == MotionEvent.ACTION_CANCEL) {
+			touching = false;
+		}
+		return true;
 	}
 
 	@RequiresApi(api = VERSION_CODES.O)
@@ -246,7 +287,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		var g = gb.build();
 		gb = null;
 		boolean ok = dispatchGesture(g, CB, null);
-		lastGesture = ok ? "gonderildi" : "REDDEDILDI";
+		lastGesture = (ok ? "gonderildi, sonuc bekleniyor " : "REDDEDILDI ") + target;
 		return ok;
 	}
 
