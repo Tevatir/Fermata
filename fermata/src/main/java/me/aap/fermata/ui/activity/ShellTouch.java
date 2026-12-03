@@ -2,102 +2,203 @@ package me.aap.fermata.ui.activity;
 
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.widget.Toast;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.lang.reflect.Method;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
+import me.aap.utils.app.App;
 import me.aap.utils.log.Log;
 import rikka.shizuku.Shizuku;
 
 /**
- * Sends touches with the shell "input" command, through Shizuku if it is running, otherwise
- * through the built-in wireless debugging client (if it was paired before).
+ * Client of {@link TouchServer}. Connects to the running touch service, or starts it through the
+ * built-in wireless debugging client (or Shizuku, if it happens to be running).
  */
 public final class ShellTouch {
 	private static final ExecutorService exec = Executors.newSingleThreadExecutor();
-	private static volatile boolean adbReady;
+	private static volatile Conn conn;
 	private static volatile boolean connecting;
-	private static boolean asked;
+	private static volatile String status = "servis: henuz baglanmadi";
 	private static long lastTry;
 
 	private ShellTouch() {
 	}
 
-	private static boolean shizukuRunning() {
-		try {
-			return Shizuku.pingBinder();
-		} catch (Throwable ex) {
-			return false;
-		}
+	public static String status() {
+		return status;
 	}
 
-	private static boolean shizukuReady() {
-		try {
-			return shizukuRunning() && (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED);
-		} catch (Throwable ex) {
-			return false;
-		}
-	}
-
-	/** Non blocking. Returns true if a shell is available now, otherwise tries to get one. */
+	/** Non blocking. Returns true if the service is connected, otherwise tries to get it. */
 	public static synchronized boolean prepare(Context ctx) {
-		if (shizukuReady()) return true;
-		if (shizukuRunning()) {
-			if (!asked) {
-				asked = true;
-				try {
-					Shizuku.requestPermission(7304);
-				} catch (Throwable ex) {
-					Log.e(ex, "Shizuku permission request failed");
-				}
-			}
-			return false;
-		}
-		if (adbReady) return true;
+		if (conn != null) return true;
 		long now = System.currentTimeMillis();
-		if (connecting || (now - lastTry < 15000)) return false;
+		if (connecting || (now - lastTry < 5000)) return false;
 		lastTry = now;
 		connecting = true;
 		Context app = ctx.getApplicationContext();
 		new Thread(() -> {
-			adbReady = WirelessAdb.connect(app);
-			connecting = false;
-		}, "ShellTouchConnect").start();
+			try {
+				connect(app);
+			} finally {
+				connecting = false;
+			}
+		}, "TouchConnect").start();
 		return false;
 	}
 
-	public static void send(Context ctx, String cmd, Consumer<String> result) {
-		Context app = ctx.getApplicationContext();
+	/** action: "d", "m", "u" or "c". The result is reported for everything but moves. */
+	public static void touch(String action, float x, float y, Consumer<String> result) {
 		exec.execute(() -> {
-			boolean shizuku = shizukuReady();
-			String way = shizuku ? "Shizuku" : "kablosuz ADB";
+			Conn c = conn;
+			if (c == null) return;
+			String line = action + " " + (int) x + " " + (int) y;
 			try {
-				String out = shizuku ? shizukuExec(cmd) : WirelessAdb.exec(app, cmd);
-				result.accept(way + ": " + cmd + " -> " + (out.trim().isEmpty() ? "tamam" : out.trim()));
-			} catch (Throwable ex) {
-				Log.e(ex, "Shell touch failed");
-				if (!shizuku) adbReady = false;
-				result.accept(way + " HATA: " + ex.getMessage());
+				String r = c.send(line);
+				if (!action.equals("m") || !r.equals("ok")) result.accept("servis: " + line + " -> " + r);
+			} catch (Exception ex) {
+				Log.e(ex, "Touch service lost");
+				c.close();
+				conn = null;
+				status = "servis: baglanti koptu";
+				result.accept(status);
 			}
 		});
 	}
 
-	private static String shizukuExec(String cmd) throws Exception {
+	private static void connect(Context app) {
+		String secret = secret(app);
+		String apk = app.getApplicationInfo().sourceDir;
+		String version = String.valueOf(new File(apk).lastModified());
+		Conn c = open(secret);
+		if ((c != null) && c.version.equals(version)) {
+			connected(app, c);
+			return;
+		}
+
+		String cmd = "pkill -x " + TouchServer.NAME + "; CLASSPATH='" + apk + "' setsid nohup " +
+				"app_process /system/bin --nice-name=" + TouchServer.NAME + " " +
+				TouchServer.class.getName() + " " + secret + " " + version +
+				" < /dev/null > /data/local/tmp/tevatir-touch.log 2>&1 & sleep 1; echo started";
+		try {
+			if (shizukuReady()) shizukuExec(cmd);
+			else if (WirelessAdb.connect(app)) WirelessAdb.exec(app, cmd);
+			else throw new IOException("Kablosuz hata ayiklamayi acin");
+			if (c != null) c.close();
+			c = null;
+			for (int i = 0; (c == null) && (i < 20); i++) {
+				Thread.sleep(250);
+				c = open(secret);
+			}
+			if (c == null) throw new IOException("servis basladi ama baglanilamadi");
+			connected(app, c);
+		} catch (Exception ex) {
+			Log.e(ex, "Failed to start the touch service");
+			// An older service that is still running is better than none
+			if (c != null) connected(app, c);
+			else status = "servis YOK: " + ex.getMessage();
+		}
+	}
+
+	private static void connected(Context app, Conn c) {
+		conn = c;
+		status = "servis: bagli";
+		App.get().getHandler().post(() ->
+				Toast.makeText(app, "Dokunma servisi hazir", Toast.LENGTH_SHORT).show());
+	}
+
+	private static Conn open(String secret) {
+		Socket s = new Socket();
+		try {
+			s.connect(new InetSocketAddress("127.0.0.1", TouchServer.PORT), 500);
+			s.setSoTimeout(2000);
+			s.setTcpNoDelay(true);
+			BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+			PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+			String nonce = in.readLine();
+			String mine = TouchServer.random();
+			out.println(TouchServer.sign(secret, "c" + nonce) + " " + mine);
+			String line = in.readLine();
+			String[] a = (line == null) ? new String[0] : line.split(" ");
+			if ((a.length == 2) && TouchServer.same(a[0], TouchServer.sign(secret, "s" + mine))) {
+				return new Conn(s, in, out, a[1]);
+			}
+		} catch (Exception ex) {
+			Log.d(ex, "Touch service is not available");
+		}
+		try {
+			s.close();
+		} catch (IOException ignore) {
+		}
+		return null;
+	}
+
+	private static String secret(Context app) {
+		var prefs = app.getSharedPreferences("touch_service", Context.MODE_PRIVATE);
+		String s = prefs.getString("secret", null);
+		if (s == null) prefs.edit().putString("secret", s = TouchServer.random()).apply();
+		return s;
+	}
+
+	private static boolean shizukuReady() {
+		try {
+			return Shizuku.pingBinder() &&
+					(Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED);
+		} catch (Throwable ex) {
+			return false;
+		}
+	}
+
+	private static void shizukuExec(String cmd) throws Exception {
 		Method m = Shizuku.class.getDeclaredMethod("newProcess",
 				String[].class, String[].class, String.class);
 		m.setAccessible(true);
-		Process p = (Process) m.invoke(null, new String[]{"sh", "-c", cmd + " 2>&1"}, null, null);
+		Process p = (Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
 		try (InputStream in = p.getInputStream()) {
-			var out = new java.io.ByteArrayOutputStream();
-			byte[] buf = new byte[1024];
-			for (int n; (n = in.read(buf)) != -1; ) out.write(buf, 0, n);
+			//noinspection StatementWithEmptyBody
+			while (in.read() != -1) {
+			}
 			p.waitFor();
-			return out.toString("UTF-8");
 		} finally {
 			p.destroy();
+		}
+	}
+
+	private static final class Conn {
+		private final Socket socket;
+		private final BufferedReader in;
+		private final PrintWriter out;
+		final String version;
+
+		Conn(Socket socket, BufferedReader in, PrintWriter out, String version) {
+			this.socket = socket;
+			this.in = in;
+			this.out = out;
+			this.version = version;
+		}
+
+		String send(String line) throws IOException {
+			out.println(line);
+			String r = in.readLine();
+			if (r == null) throw new IOException("closed");
+			return r;
+		}
+
+		void close() {
+			try {
+				socket.close();
+			} catch (IOException ignore) {
+			}
 		}
 	}
 }

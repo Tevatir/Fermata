@@ -73,6 +73,8 @@ final class PermissionSetup {
 		if ((shown != null) && shown.isShowing()) return;
 
 		Context ctx = a.getContext();
+		// Dokunma servisini telefon evdeyken (kablosuz hata ayiklama acikken) hazirla
+		ShellTouch.prepare(ctx);
 		Step step = nextStep(a, ctx);
 		if (step == null) return;
 

@@ -76,6 +76,7 @@ import me.aap.utils.async.Completed;
 import me.aap.utils.async.FutureSupplier;
 import me.aap.utils.async.Promise;
 import me.aap.utils.concurrent.ReschedulableTask;
+import me.aap.fermata.ui.activity.ShellTouch;
 import me.aap.utils.log.Log;
 import me.aap.utils.ui.UiUtils;
 
@@ -141,6 +142,7 @@ public class MirrorDisplay {
 		var oldSc = this.sc;
 		if (oldSc == sc) return;
 		this.sc = sc;
+		ShellTouch.prepare(FermataApplication.get());
 		lMetrics = pMetrics = null;
 		if (session.isDoneNotFailed()) {
 			try {
@@ -201,6 +203,11 @@ public class MirrorDisplay {
 					session.isDoneNotFailed() + " yuzey=" + (sc != null));
 			return;
 		}
+		if ((d.getActivity() == null) && ShellTouch.prepare(FermataApplication.get())) {
+			ShellTouch.touch("d", dx, dy, this::dbg);
+			ShellTouch.touch("u", dx, dy, this::dbg);
+			return;
+		}
 		boolean ok = d.tap(dx, dy);
 		dbg("Dokunma " + (int) x + "," + (int) y + " -> " + (int) dx + "," + (int) dy + " yol=" +
 				d.getClass().getSimpleName() + " pencere=" +
@@ -249,26 +256,18 @@ public class MirrorDisplay {
 	private long downTime;
 
 	private boolean shellActive;
-	private float shellX, shellY;
 
-	/** Dokunusu parmak kalkinca Shizuku / kablosuz ADB ile gonderir. Kabuk yoksa false. */
+	/** Tek parmagi arka plandaki dokunma servisine aninda iletir. Servis yoksa false. */
 	private boolean shellTouch(int action) {
-		var app = FermataApplication.get();
 		if (action == MotionEvent.ACTION_DOWN) {
-			shellActive = me.aap.fermata.ui.activity.ShellTouch.prepare(app);
-			shellX = dx;
-			shellY = dy;
+			shellActive = ShellTouch.prepare(FermataApplication.get());
+			if (!shellActive) dbg(ShellTouch.status());
 		}
 		if (!shellActive) return false;
-		if (action == MotionEvent.ACTION_UP) {
-			shellActive = false;
-			var dur = uptimeMillis() - downTime;
-			var move = Math.hypot(dx - shellX, dy - shellY);
-			var cmd = ((move < 20) && (dur < 400)) ? "input tap " + (int) dx + " " + (int) dy :
-					"input swipe " + (int) shellX + " " + (int) shellY + " " + (int) dx + " " + (int) dy +
-							" " + Math.max(50, dur);
-			me.aap.fermata.ui.activity.ShellTouch.send(app, cmd, this::dbg);
-		} else if (action == MotionEvent.ACTION_CANCEL) {
+		var a = (action == MotionEvent.ACTION_DOWN) ? "d" : (action == MotionEvent.ACTION_MOVE) ? "m" :
+				(action == MotionEvent.ACTION_UP) ? "u" : "c";
+		ShellTouch.touch(a, dx, dy, this::dbg);
+		if ((action == MotionEvent.ACTION_UP) || (action == MotionEvent.ACTION_CANCEL)) {
 			shellActive = false;
 		}
 		return true;

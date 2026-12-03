@@ -27,3 +27,6 @@
 -dontwarn io.github.muntashirakon.**
 -dontwarn com.android.org.conscrypt.**
 -dontwarn org.apache.harmony.xnet.provider.jsse.**
+
+# Dokunma servisi app_process ile sinif adindan baslatilir
+-keep class me.aap.fermata.ui.activity.TouchServer { public static void main(java.lang.String[]); }
