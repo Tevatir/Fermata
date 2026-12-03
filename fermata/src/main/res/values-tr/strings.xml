@@ -393,6 +393,9 @@
     <string name="err_failed_start_service">Hizmet başlatılamadı: %s</string>
     <string name="update_title">Yeni sürüm var</string>
     <string name="update_text">%1$s sürümü hazır. Şimdi güncellensin mi? Ayarların korunur.</string>
+    <string name="update_permission">Güncellemeyi kurmak için bu uygulamaya yükleme izni ver. İzni verip geri dön; güncelleme kaldığı yerden devam eder.</string>
+    <string name="update_ready">%1$s sürümü indirildi. Bitirmek için Kur\'a bas.</string>
+    <string name="update_install">Kur</string>
     <string name="update_now">Güncelle</string>
     <string name="update_downloading">Güncelleme indiriliyor…</string>
     <string name="update_failed">Güncelleme başarısız: %1$s</string>

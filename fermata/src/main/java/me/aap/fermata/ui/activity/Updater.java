@@ -35,17 +35,28 @@ final class Updater {
 	private static final long CHECK_INTERVAL = 60_000L;
 	private static long lastCheck;
 	private static boolean busy;
+	// Bekleyen guncelleme: ayarlara gidip donunce kaybolmasin diye burada tutulur
+	private static String version;
+	private static String apkUrl;
+	private static File downloaded;
+	private static boolean downloading;
+	private static String progressText;
+	private static AlertDialog shown;
+	private static Context shownCtx;
 
 	private Updater() {
 	}
 
 	static void check(MainActivityDelegate a) {
-		if (!AUTO || a.isCarActivity() || busy) return;
+		if (!AUTO || a.isCarActivity()) return;
+		if (apkUrl != null) {
+			resume(a);
+			return;
+		}
 		long now = System.currentTimeMillis();
-		if (now - lastCheck < CHECK_INTERVAL) return;
+		if (busy || (now - lastCheck < CHECK_INTERVAL)) return;
 		lastCheck = now;
 		busy = true;
-		Context ctx = a.getContext();
 		new Thread(() -> {
 			try {
 				JSONObject rel = new JSONObject(readText(LATEST));
@@ -62,12 +73,14 @@ final class Updater {
 					}
 				}
 				Log.i("Update check: installed=", BuildConfig.VERSION_NAME, " latest=", ver);
-				if ((url == null) || ver.isEmpty() || ver.equals(BuildConfig.VERSION_NAME)) {
+				String found = url;
+				App.get().getHandler().post(() -> {
 					busy = false;
-					return;
-				}
-				String apkUrl = url;
-				App.get().getHandler().post(() -> ask(ctx, ver, apkUrl));
+					if ((found == null) || ver.isEmpty() || ver.equals(BuildConfig.VERSION_NAME)) return;
+					version = ver;
+					apkUrl = found;
+					resume(a);
+				});
 			} catch (Exception ex) {
 				Log.d(ex, "Update check failed");
 				busy = false;
@@ -75,45 +88,80 @@ final class Updater {
 		}, "UpdateCheck").start();
 	}
 
-	private static void ask(Context ctx, String ver, String url) {
+	/** Bekleyen guncellemenin o anki adimini (yeniden) gosterir. Ana is parcaciginda cagrilir. */
+	static void resume(MainActivityDelegate a) {
+		if (apkUrl == null) return;
+		Context ctx = a.getContext();
+		// Once izin adimlari tek tek tamamlanir
+		if (PermissionSetup.isShowing(ctx)) return;
+		if ((shown != null) && (shownCtx == ctx) && shown.isShowing()) return;
+		close();
 		try {
-			new AlertDialog.Builder(ctx).setTitle(R.string.update_title)
-					.setMessage(ctx.getString(R.string.update_text, ver))
-					.setPositiveButton(R.string.update_now, (d, w) -> download(ctx, url))
-					.setNegativeButton(R.string.setup_not_now, (d, w) -> busy = false)
-					.setCancelable(false).show();
+			AlertDialog.Builder b = new AlertDialog.Builder(ctx).setTitle(R.string.update_title)
+					.setCancelable(false);
+			if (downloading) {
+				b.setMessage(progressText);
+			} else if (!canInstall(ctx)) {
+				b.setMessage(R.string.update_permission)
+						.setPositiveButton(R.string.setup_open, (d, w) -> openInstallSettings(ctx))
+						.setNegativeButton(R.string.setup_not_now, (d, w) -> forget());
+			} else if (downloaded != null) {
+				b.setMessage(ctx.getString(R.string.update_ready, version))
+						.setPositiveButton(R.string.update_install, (d, w) ->
+								PermissionSetup.startInstaller(ctx, ctx.getApplicationContext(), downloaded))
+						.setNegativeButton(R.string.setup_not_now, (d, w) -> forget());
+			} else {
+				b.setMessage(ctx.getString(R.string.update_text, version))
+						.setPositiveButton(R.string.update_now, (d, w) -> download(a))
+						.setNegativeButton(R.string.setup_not_now, (d, w) -> forget());
+			}
+			shown = b.show();
+			shownCtx = ctx;
 		} catch (Exception ex) {
 			Log.e(ex, "Failed to show update dialog");
-			busy = false;
 		}
 	}
 
-	private static void download(Context ctx, String url) {
-		if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) &&
-				!ctx.getPackageManager().canRequestPackageInstalls()) {
-			Toast.makeText(ctx, R.string.setup_aa_allow_install, Toast.LENGTH_LONG).show();
-			try {
-				ctx.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-						Uri.parse("package:" + ctx.getPackageName())));
-			} catch (Exception ex) {
-				Log.e(ex);
-			}
-			busy = false;
-			lastCheck = 0; // izin verilip geri donulunce tekrar sor
-			return;
+	private static void forget() {
+		apkUrl = null;
+		downloaded = null;
+		shown = null;
+	}
+
+	private static void close() {
+		try {
+			if (shown != null) shown.dismiss();
+		} catch (Exception ex) {
+			Log.d(ex);
 		}
+		shown = null;
+	}
+
+	private static boolean canInstall(Context ctx) {
+		return (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) ||
+				ctx.getPackageManager().canRequestPackageInstalls();
+	}
+
+	private static void openInstallSettings(Context ctx) {
+		try {
+			ctx.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+					Uri.parse("package:" + ctx.getPackageName())));
+		} catch (Exception ex) {
+			Log.e(ex);
+		}
+	}
+
+	private static void download(MainActivityDelegate a) {
+		if (downloading) return;
+		Context ctx = a.getContext();
 		Context app = ctx.getApplicationContext();
 		String dlText = ctx.getString(R.string.update_downloading);
-		AlertDialog progress = null;
-		try {
-			progress = new AlertDialog.Builder(ctx).setTitle(R.string.update_title)
-					.setMessage(dlText + " %0").setCancelable(false).create();
-			progress.show();
-		} catch (Exception ex) {
-			Log.e(ex, "Failed to show download progress");
-			Toast.makeText(ctx, R.string.update_downloading, Toast.LENGTH_LONG).show();
-		}
-		final AlertDialog dlg = progress;
+		String url = apkUrl;
+		downloading = true;
+		progressText = dlText + " %0";
+		shown = null;
+		// Dugmeye basinca pencere kapanir; ilerleme penceresini sonraki turda ac
+		App.get().getHandler().post(() -> resume(a));
 		new Thread(() -> {
 			try {
 				File dir = new File(app.getCacheDir(), "updates");
@@ -124,32 +172,40 @@ final class Updater {
 				try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(apk)) {
 					byte[] buf = new byte[65536];
 					long total = c.getContentLengthLong(), done = 0;
-					int last = -1;
+					String last = "";
 					for (int n; (n = in.read(buf)) != -1; ) {
 						out.write(buf, 0, n);
 						done += n;
-						int pct = (total > 0) ? (int) (done * 100 / total) : -1;
-						if ((dlg != null) && (pct != last)) {
-							last = pct;
-							String msg = dlText + ((pct >= 0) ? " %" + pct : " " + (done / 1048576) + " MB");
-							App.get().getHandler().post(() -> dlg.setMessage(msg));
+						String msg = dlText + ((total > 0) ? " %" + (done * 100 / total) :
+								" " + (done / 1048576) + " MB");
+						if (!msg.equals(last)) {
+							last = msg;
+							App.get().getHandler().post(() -> {
+								progressText = msg;
+								if (downloading && (shown != null)) shown.setMessage(msg);
+							});
 						}
 					}
 				} finally {
 					c.disconnect();
 				}
 				App.get().getHandler().post(() -> {
-					busy = false;
-					if (dlg != null) dlg.dismiss();
+					downloading = false;
+					downloaded = apk;
+					close();
+					// Yukleyici kapatilirsa uygulamaya donunce "Kur" penceresi tekrar cikar
 					PermissionSetup.startInstaller(ctx, app, apk);
 				});
 			} catch (Exception ex) {
 				Log.e(ex, "Update download failed");
-				busy = false;
-				if (dlg != null) App.get().getHandler().post(dlg::dismiss);
-				App.get().getHandler().post(() -> Toast.makeText(ctx,
-						ctx.getString(R.string.update_failed, String.valueOf(ex.getMessage())),
-						Toast.LENGTH_LONG).show());
+				App.get().getHandler().post(() -> {
+					downloading = false;
+					close();
+					forget();
+					lastCheck = 0;
+					Toast.makeText(app, app.getString(R.string.update_failed, String.valueOf(ex.getMessage())),
+							Toast.LENGTH_LONG).show();
+				});
 			}
 		}, "UpdateDownload").start();
 	}

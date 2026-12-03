@@ -43,6 +43,7 @@ final class PermissionSetup {
 			"me.aap.fermata.auto.AccessibilityEventDispatcherService";
 	private static final Set<Step> skipped = new HashSet<>();
 	private static AlertDialog shown;
+	private static Context shownCtx;
 
 	private static final String PLAY_STORE = "com.android.vending";
 	private static final int SHIZUKU_REQUEST = 7301;
@@ -68,19 +69,28 @@ final class PermissionSetup {
 	private PermissionSetup() {
 	}
 
+	static boolean isShowing(Context ctx) {
+		return (shown != null) && (shownCtx == ctx) && shown.isShowing();
+	}
+
 	static void check(MainActivityDelegate a) {
 		if (!AUTO || a.isCarActivity()) return;
-		if ((shown != null) && shown.isShowing()) return;
-
 		Context ctx = a.getContext();
+		if (isShowing(ctx)) return;
+
 		// Dokunma servisini telefon evdeyken (kablosuz hata ayiklama acikken) hazirla
 		ShellTouch.prepare(ctx);
 		Step step = nextStep(a, ctx);
-		if (step == null) return;
+		if (step == null) {
+			// Izinler tamam: bekleyen guncelleme varsa kaldigi yerden devam et
+			Updater.resume(a);
+			return;
+		}
 
 		try {
 			AlertDialog.Builder b = new AlertDialog.Builder(ctx)
-					.setTitle(step.title)
+					.setTitle("(" + (step.ordinal() + 1) + "/" + Step.values().length + ") " +
+							ctx.getString(step.title))
 					.setMessage(step.text)
 					.setCancelable(false)
 					.setPositiveButton(step == Step.VOICE ? R.string.setup_enable :
@@ -89,13 +99,15 @@ final class PermissionSetup {
 							(d, w) -> perform(a, ctx, step))
 					.setNegativeButton(R.string.setup_not_now, (d, w) -> {
 						skipped.add(step);
-						check(a);
+						// Pencere kapandiktan sonra siradaki adima gec
+						App.get().getHandler().post(() -> check(a));
 					});
 			if (step == Step.ACCESSIBILITY) {
 				b.setNeutralButton(R.string.setup_restricted, (d, w) ->
 						open(ctx, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg(ctx))));
 			}
 			shown = b.show();
+			shownCtx = ctx;
 		} catch (Exception ex) {
 			Log.e(ex, "Failed to show permission setup dialog");
 		}
@@ -355,6 +367,7 @@ final class PermissionSetup {
 
 	private static void message(MainActivityDelegate a, Context ctx, int text) {
 		try {
+			shownCtx = ctx;
 			shown = new AlertDialog.Builder(ctx).setTitle(R.string.setup_aa_title).setMessage(text)
 					.setCancelable(false)
 					.setPositiveButton(android.R.string.ok, (d, w) -> check(a))
