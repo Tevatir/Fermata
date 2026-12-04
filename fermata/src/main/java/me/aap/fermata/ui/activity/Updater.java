@@ -5,6 +5,7 @@ import static me.aap.fermata.BuildConfig.AUTO;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -49,6 +50,7 @@ final class Updater {
 
 	static void check(MainActivityDelegate a) {
 		if (!AUTO || a.isCarActivity()) return;
+		if (apkUrl == null) restore(a.getContext());
 		if (apkUrl != null) {
 			resume(a);
 			return;
@@ -79,6 +81,8 @@ final class Updater {
 					if ((found == null) || ver.isEmpty() || ver.equals(BuildConfig.VERSION_NAME)) return;
 					version = ver;
 					apkUrl = found;
+					downloaded = null;
+					save();
 					resume(a);
 				});
 			} catch (Exception ex) {
@@ -122,7 +126,39 @@ final class Updater {
 		}
 	}
 
+	// Bekleyen guncelleme diske de yazilir: izin verirken Android uygulamayi kapatsa bile
+	// yeniden acilista kaldigi yerden devam eder, indirilen dosya tekrar indirilmez.
+	private static SharedPreferences store() {
+		return App.get().getSharedPreferences("tevatir_update", Context.MODE_PRIVATE);
+	}
+
+	private static void save() {
+		store().edit().putString("version", version).putString("url", apkUrl)
+				.putString("file", (downloaded == null) ? null : downloaded.getAbsolutePath())
+				.putLong("size", (downloaded == null) ? 0 : downloaded.length()).apply();
+	}
+
+	private static void restore(Context ctx) {
+		SharedPreferences p = store();
+		String ver = p.getString("version", null);
+		String url = p.getString("url", null);
+		if ((ver == null) || (url == null)) return;
+		if (ver.equals(BuildConfig.VERSION_NAME)) {
+			// Guncelleme kurulmus
+			p.edit().clear().apply();
+			return;
+		}
+		version = ver;
+		apkUrl = url;
+		String path = p.getString("file", null);
+		if (path != null) {
+			File f = new File(path);
+			if (f.isFile() && (f.length() == p.getLong("size", -1))) downloaded = f;
+		}
+	}
+
 	private static void forget() {
+		store().edit().clear().apply();
 		apkUrl = null;
 		downloaded = null;
 		shown = null;
@@ -192,6 +228,7 @@ final class Updater {
 				App.get().getHandler().post(() -> {
 					downloading = false;
 					downloaded = apk;
+					save();
 					close();
 					// Yukleyici kapatilirsa uygulamaya donunce "Kur" penceresi tekrar cikar
 					PermissionSetup.startInstaller(ctx, app, apk);

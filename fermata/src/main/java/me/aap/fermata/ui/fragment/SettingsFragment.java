@@ -71,6 +71,7 @@ import me.aap.fermata.media.pref.PlaybackControlPrefs;
 import me.aap.fermata.ui.activity.MainActivityDelegate;
 import me.aap.fermata.ui.activity.MainActivityListener;
 import me.aap.fermata.ui.activity.MainActivityPrefs;
+import me.aap.fermata.ui.activity.PermissionSetup;
 import me.aap.fermata.util.Utils;
 import me.aap.utils.app.App;
 import me.aap.utils.collection.CollectionUtils;
@@ -301,6 +302,15 @@ public class SettingsFragment extends MainActivityFragment
 		PreferenceSet set = new PreferenceSet();
 		PreferenceSet sub1;
 		PreferenceSet sub2;
+
+		if (BuildConfig.AUTO && !a.isCarActivityNotMirror()) {
+			set.addButton(o -> {
+				o.title = R.string.setup_check;
+				o.subtitle = R.string.setup_check_sub;
+				o.highlight = true;
+				o.onClick = () -> PermissionSetup.review(a);
+			});
+		}
 
 		if (BuildConfig.AUTO) {
 			// En ustte, belirgin: arac ekrani ayarlari

@@ -3,6 +3,7 @@ package me.aap.fermata.ui.activity;
 import static android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES;
 import static me.aap.fermata.BuildConfig.AUTO;
 
+import android.Manifest;
 import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.Context;
@@ -38,17 +39,21 @@ import rikka.shizuku.Shizuku;
  * The screen capture permission cannot be granted in advance: Android asks for it each time
  * mirroring starts, and the accessibility service confirms that dialog automatically.
  */
-final class PermissionSetup {
+public final class PermissionSetup {
 	private static final String ACCESSIBILITY_SERVICE =
 			"me.aap.fermata.auto.AccessibilityEventDispatcherService";
 	private static final Set<Step> skipped = new HashSet<>();
 	private static AlertDialog shown;
 	private static Context shownCtx;
+	// true: kullanici ayarlardan "Izinleri kontrol et" dedi; adimlar bitince ozet tekrar gosterilir
+	private static boolean reviewing;
 
 	private static final String PLAY_STORE = "com.android.vending";
 	private static final int SHIZUKU_REQUEST = 7301;
 
 	private enum Step {
+		INSTALL(R.string.setup_install_title, R.string.setup_install_text),
+		NOTIFICATIONS(R.string.setup_notif_title, R.string.setup_notif_text),
 		ANDROID_AUTO(R.string.setup_aa_title, R.string.setup_aa_text),
 		FULL_SCREEN(R.string.setup_fs_title, R.string.setup_fs_text),
 		ACCESSIBILITY(R.string.setup_accessibility_title, R.string.setup_accessibility_text),
@@ -82,6 +87,10 @@ final class PermissionSetup {
 		ShellTouch.prepare(ctx);
 		Step step = nextStep(a, ctx);
 		if (step == null) {
+			if (reviewing) {
+				showSummary(a, ctx);
+				return;
+			}
 			// Izinler tamam: bekleyen guncelleme varsa kaldigi yerden devam et
 			Updater.resume(a);
 			return;
@@ -113,6 +122,56 @@ final class PermissionSetup {
 		}
 	}
 
+	/** Ayarlar > "Izinleri kontrol et": butun izinlerin durumunu gosterir, eksikleri ister. */
+	public static void review(MainActivityDelegate a) {
+		if (!AUTO || a.isCarActivity()) return;
+		skipped.clear();
+		reviewing = true;
+		showSummary(a, a.getContext());
+	}
+
+	private static void showSummary(MainActivityDelegate a, Context ctx) {
+		if (isShowing(ctx)) return;
+		StringBuilder msg = new StringBuilder();
+		boolean missing = false;
+		for (Step s : Step.values()) {
+			boolean ok = isDone(a, ctx, s);
+			if (!ok) missing = true;
+			msg.append(ok ? "\u2705  " : "\u274C  ").append(ctx.getString(s.title)).append('\n');
+		}
+		msg.append('\n').append(ctx.getString(missing ? R.string.setup_missing : R.string.setup_all_ok));
+
+		try {
+			AlertDialog.Builder b = new AlertDialog.Builder(ctx).setTitle(R.string.setup_check)
+					.setMessage(msg).setCancelable(false);
+			if (missing) {
+				b.setPositiveButton(R.string.setup_grant_missing, (d, w) -> {
+					reviewing = true;
+					skipped.clear();
+					App.get().getHandler().post(() -> check(a));
+				});
+				b.setNegativeButton(R.string.setup_close, (d, w) -> endReview(a));
+			} else {
+				b.setPositiveButton(android.R.string.ok, (d, w) -> endReview(a));
+			}
+			// Ozet acikken sihirbaz araya girmesin; secim yapilana kadar bekler
+			reviewing = false;
+			shown = b.show();
+			shownCtx = ctx;
+		} catch (Exception ex) {
+			Log.e(ex, "Failed to show permission summary");
+		}
+	}
+
+	private static void endReview(MainActivityDelegate a) {
+		reviewing = false;
+		// Kapatinca eksikler hemen tekrar sorulmasin
+		for (Step s : Step.values()) {
+			if (!isDone(a, a.getContext(), s)) skipped.add(s);
+		}
+		App.get().getHandler().post(() -> Updater.resume(a));
+	}
+
 	private static Step nextStep(MainActivityDelegate a, Context ctx) {
 		for (Step s : Step.values()) {
 			if (!skipped.contains(s) && !isDone(a, ctx, s)) return s;
@@ -122,6 +181,12 @@ final class PermissionSetup {
 
 	private static boolean isDone(MainActivityDelegate a, Context ctx, Step s) {
 		switch (s) {
+			case INSTALL:
+				return (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) ||
+						ctx.getPackageManager().canRequestPackageInstalls();
+			case NOTIFICATIONS:
+				return (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) ||
+						granted(ctx, Manifest.permission.POST_NOTIFICATIONS);
 			case ANDROID_AUTO:
 				return isInstalledByPlayStore(ctx);
 			case FULL_SCREEN:
@@ -136,7 +201,8 @@ final class PermissionSetup {
 				PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
 				return (pm == null) || pm.isIgnoringBatteryOptimizations(ctx.getPackageName());
 			case VOICE:
-				return a.getPrefs().getVoiceControlEnabledPref();
+				return a.getPrefs().getVoiceControlEnabledPref() &&
+						granted(ctx, Manifest.permission.RECORD_AUDIO);
 			default:
 				return true;
 		}
@@ -144,6 +210,14 @@ final class PermissionSetup {
 
 	private static void perform(MainActivityDelegate a, Context ctx, Step s) {
 		switch (s) {
+			case INSTALL:
+				open(ctx, new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, pkg(ctx)));
+				break;
+			case NOTIFICATIONS:
+				request(a, ctx, Manifest.permission.POST_NOTIFICATIONS,
+						new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+								.putExtra(Settings.EXTRA_APP_PACKAGE, ctx.getPackageName()));
+				break;
 			case ANDROID_AUTO:
 				reinstallAsPlayStore(a, ctx);
 				break;
@@ -165,11 +239,29 @@ final class PermissionSetup {
 				}
 				break;
 			case VOICE:
-				// Enabling the preference triggers the microphone permission request.
-				a.getPrefs().applyBooleanPref(MainActivityPrefs.VOICE_CONTROl_ENABLED, true);
-				App.get().getHandler().post(() -> check(a));
+				if (!a.getPrefs().getVoiceControlEnabledPref()) {
+					// Enabling the preference triggers the microphone permission request.
+					a.getPrefs().applyBooleanPref(MainActivityPrefs.VOICE_CONTROl_ENABLED, true);
+					App.get().getHandler().post(() -> check(a));
+				} else {
+					request(a, ctx, Manifest.permission.RECORD_AUDIO,
+							new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg(ctx)));
+				}
 				break;
 		}
+	}
+
+	private static boolean granted(Context ctx, String perm) {
+		return ctx.checkSelfPermission(perm) == PackageManager.PERMISSION_GRANTED;
+	}
+
+	/** Izin penceresini acar; Android artik sormuyorsa ilgili ayar sayfasina goturur. */
+	private static void request(MainActivityDelegate a, Context ctx, String perm, Intent settings) {
+		a.getAppActivity().checkPermissions(perm).onCompletion((r, err) ->
+				App.get().getHandler().post(() -> {
+					if (granted(ctx, perm)) check(a);
+					else open(ctx, settings);
+				}));
 	}
 
 	private static boolean open(Context ctx, Intent i) {
