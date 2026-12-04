@@ -1,0 +1,823 @@
+--------- beginning of system
+12-04 11:12:36.349  2835  2970 E AppOps  : attributionTag VCN not declared in manifest of android
+--------- beginning of main
+12-04 11:12:36.540  3133  3185 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-04 11:12:36.543  3133  3185 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: Retrieving snapshot for com.google.android.gms.playlog.uploader failed
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at bwch.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at bwch.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.DefaultPriorityClearcutInitChimeraIntentService.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:12:37.269  7170  7490 E PhenotypeFlagCommitter: 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:12:37.359  7801  7801 E ta.auto.tevatir: Not starting debugger since process cannot load the jdwp agent.
+12-04 11:12:37.677  3133  3185 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-04 11:12:37.682  3133  3185 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-04 11:12:38.284  7801  7893 E ActivityThread: Failed to find provider info for androidx.car.app.connection
+12-04 11:12:38.512  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-04 11:12:38.513  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-04 11:12:38.513  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-04 11:12:38.639  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-04 11:12:38.639  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-04 11:12:38.639  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-04 11:12:38.743  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-04 11:12:38.743  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-04 11:12:38.743  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inShadowParams
+12-04 11:12:38.869  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-04 11:12:38.882  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-04 11:12:38.882  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name localCoord
+12-04 11:12:38.885  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 3 name texSubset
+12-04 11:12:39.148  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-04 11:12:39.148  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-04 11:12:39.148  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-04 11:12:39.214  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-04 11:12:39.214  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-04 11:12:39.214  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inTextureCoords
+12-04 11:12:39.245  2835  4604 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-04 11:12:39.308  7048  7916 E WifiScanner: listener does not exist
+12-04 11:12:39.371  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-04 11:12:39.371  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-04 11:12:39.371  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name localCoord
+12-04 11:12:39.490  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-04 11:12:39.490  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-04 11:12:39.490  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-04 11:12:39.600  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
+12-04 11:12:39.600  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name p01
+12-04 11:12:39.600  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name p23
+12-04 11:12:39.600  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
+12-04 11:12:39.682  7117  7174 E bwel    : Phenotype registration failed [CONTEXT service_id=51 ]
+12-04 11:12:39.682  7117  7174 E bwel    : java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-04 11:12:39.682  7117  7174 E bwel    : 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at bwel.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:39.682  7117  7174 E bwel    : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:12:39.749  2835  4959 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-04 11:12:39.754  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-04 11:12:39.754  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-04 11:12:39.783  2835  2961 E WifiScanningService: listener not found android.net.wifi.IWifiScannerListener$Stub$Proxy@6db86fb
+12-04 11:12:39.785  2835  2967 E NsdService: Invalid attribute
+12-04 11:12:39.785  2835  2967 E NsdService: java.lang.IllegalArgumentException: Key cannot be empty
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.net.nsd.NsdServiceInfo.setAttribute(NsdServiceInfo.java:233)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.net.connectivity.com.android.server.NsdService$NsdStateMachine$EnabledState.handleMdnsDiscoveryManagerEvent(NsdService.java:1211)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.net.connectivity.com.android.server.NsdService$NsdStateMachine$EnabledState.processMessage(NsdService.java:953)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.net.connectivity.com.android.internal.util.StateMachine$SmHandler.processMsg(StateMachine.java:993)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.net.connectivity.com.android.internal.util.StateMachine$SmHandler.handleMessage(StateMachine.java:810)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.os.Looper.loop(Looper.java:294)
+12-04 11:12:39.785  2835  2967 E NsdService: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-04 11:12:39.789  2835  4788 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-04 11:12:39.823  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name fillBounds
+12-04 11:12:39.823  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-04 11:12:39.823  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name locations
+12-04 11:12:39.872  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-04 11:12:39.872  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-04 11:12:39.872  7801  7884 E VLC-std : s_glBindAttribLocation: bind attrib 2 name localCoord
+12-04 11:12:41.268  7170  7337 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:12:44.519  3133  3185 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-04 11:12:44.520  3133  3185 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-04 11:12:44.550  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-04 11:12:44.550  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-04 11:12:45.804  7117  7546 E bwfc    : Phenotype API error. Event # edax@f451aa59, EventCode: 5 [CONTEXT service_id=51 ]
+12-04 11:12:45.804  7117  7546 E bwfc    : bwdx: 29501: Stale snapshot for com.google.android.gms.maps#com.google.android.gms(change count changed - expected 3  but was 2)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:45.804  7117  7546 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:12:45.825  7117  7546 E bwfc    : Phenotype API error. Event # edax@a00ea6af, EventCode: 5 [CONTEXT service_id=51 ]
+12-04 11:12:45.825  7117  7546 E bwfc    : bwdx: 29501: Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms(change count changed - expected 5  but was 2)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:45.825  7117  7546 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:12:45.866  7170  7490 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-04 11:12:45.879  7117  7164 E NanoAppLogging: Failed to begin contexthub communication
+12-04 11:12:46.034  7170  7847 E MDD     : FileGroupManager: Trying to add expired group enpromo-state-config.
+12-04 11:12:46.105  7170  7337 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:12:46.350  7117  7559 E NanoAppLogging: Failed to begin contexthub communication
+12-04 11:12:46.542  7170  7549 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:12:46.706  7117  7558 E bwfc    : Phenotype API error. Event # edax@4b3ef8da, EventCode: 5 [CONTEXT service_id=51 ]
+12-04 11:12:46.706  7117  7558 E bwfc    : bwdx: 29501: Stale snapshot for com.google.android.gms.autofill(change count changed - expected 7  but was 6)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:46.706  7117  7558 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:12:47.074  3846  3846 E A       : onError
+12-04 11:12:47.074  3846  3846 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-04 11:12:47.074  3846  3846 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-04 11:12:47.074  3846  3846 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-04 11:12:47.074  3846  3846 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:12:47.074  3846  3846 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:12:47.074  3846  3846 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-04 11:12:47.074  3846  3846 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-04 11:12:47.074  3846  3846 E A       : 	... 15 more
+12-04 11:12:47.074  3846  3846 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-04 11:12:47.074  3846  3846 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-04 11:12:47.074  3846  3846 E A       : 	... 12 more
+12-04 11:12:47.206  7048  7961 E ScreenResolutionController: No support
+12-04 11:12:47.211  7048  7061 E ScreenResolutionController: No support
+12-04 11:12:47.245  7048  7961 E ScreenResolutionController: No support
+12-04 11:12:47.329  7048  7061 E ScreenResolutionController: No support
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.buildUi(VoiceInputHelper.java:113)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.DefaultVoiceInputPreferenceController.<init>(DefaultVoiceInputPreferenceController.java:50)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:83)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:87)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:180)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:47.389  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.onDeviceRecognitionIntent(OnDeviceRecognitionPreferenceController.java:140)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.getAvailabilityStatus(OnDeviceRecognitionPreferenceController.java:58)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.core.BasePreferenceController.isAvailable(BasePreferenceController.java:260)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:95)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:87)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:180)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:47.395  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: Could not parse manufactured year from serial.
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.parseInt(Integer.java:797)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.valueOf(Integer.java:1128)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.google.android.settings.deviceinfo.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:22)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:187)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:83)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:149)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:87)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:180)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:47.408  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:47.485  3587  3756 E PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():268 Get empty configurations.
+12-04 11:12:47.628  7117  7564 E NanoAppLogging: Failed to begin contexthub communication
+12-04 11:12:47.770  7170  7453 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:12:47.870  3216  3216 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-04 11:12:47.872  3216  3216 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: No service published for: ethernet
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.content.Context.getSystemService(Context.java:4420)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at com.android.settings.network.tether.TetherSettings$2.getNonIndexableKeys(TetherSettings.java:662)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:47.939  7048  7061 E SystemServiceRegistry: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.buildUi(VoiceInputHelper.java:113)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.DefaultVoiceInputPreferenceController.<init>(DefaultVoiceInputPreferenceController.java:50)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:83)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getNonIndexableKeys(BaseSearchIndexProvider.java:114)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:47.961  7048  7061 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.onDeviceRecognitionIntent(OnDeviceRecognitionPreferenceController.java:140)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.getAvailabilityStatus(OnDeviceRecognitionPreferenceController.java:58)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.core.BasePreferenceController.isAvailable(BasePreferenceController.java:260)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:95)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getNonIndexableKeys(BaseSearchIndexProvider.java:114)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:47.962  7048  7061 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: Could not parse manufactured year from serial.
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.parseInt(Integer.java:797)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.valueOf(Integer.java:1128)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.google.android.settings.deviceinfo.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:22)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:187)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:83)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:149)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getNonIndexableKeys(BaseSearchIndexProvider.java:114)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:47.964  7048  7061 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:48.699  7117  7174 E NanoAppLogging: Failed to begin contexthub communication
+12-04 11:12:48.777  7170  7513 E MDD     : FileGroupManager: Trying to add expired group enpromo-state-config.
+12-04 11:12:48.973  7170  7337 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:12:49.158  3743  3743 E Widget.RecentlyPlayed: Filling bundle but recently played items are EMPTY.
+12-04 11:12:49.204  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-04 11:12:49.204  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-04 11:12:49.303  7117  7153 E bwfc    : Phenotype API error. Event # edax@e2cbb902, EventCode: 5 [CONTEXT service_id=51 ]
+12-04 11:12:49.303  7117  7153 E bwfc    : bwdx: 29501: Stale snapshot for com.google.android.gms.icing(change count changed - expected 4  but was 3)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:12:49.303  7117  7153 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:12:49.604  7048  7060 E ScreenResolutionController: No support
+12-04 11:12:49.611  7048  7961 E ScreenResolutionController: No support
+12-04 11:12:49.671  7048  7961 E ScreenResolutionController: No support
+12-04 11:12:49.702  7048  7060 E ScreenResolutionController: No support
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.buildUi(VoiceInputHelper.java:113)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.DefaultVoiceInputPreferenceController.<init>(DefaultVoiceInputPreferenceController.java:50)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:83)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:87)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:180)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.onDeviceRecognitionIntent(OnDeviceRecognitionPreferenceController.java:140)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.getAvailabilityStatus(OnDeviceRecognitionPreferenceController.java:58)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.core.BasePreferenceController.isAvailable(BasePreferenceController.java:260)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:95)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:87)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:180)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:49.795  7048  7060 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: Could not parse manufactured year from serial.
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.parseInt(Integer.java:797)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.valueOf(Integer.java:1128)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.google.android.settings.deviceinfo.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:22)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:187)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:83)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:149)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:87)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:180)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:49.797  7048  7060 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:50.053  7117  7562 E NanoAppLogging: Failed to begin contexthub communication
+12-04 11:12:50.240  3216  3216 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-04 11:12:50.240  3216  3216 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: No service published for: ethernet
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.content.Context.getSystemService(Context.java:4420)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at com.android.settings.network.tether.TetherSettings$2.getNonIndexableKeys(TetherSettings.java:662)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:50.314  7048  7961 E SystemServiceRegistry: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:50.329  7170  7337 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.buildUi(VoiceInputHelper.java:113)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.DefaultVoiceInputPreferenceController.<init>(DefaultVoiceInputPreferenceController.java:50)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:83)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getNonIndexableKeys(BaseSearchIndexProvider.java:114)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:50.346  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: Error parsing me.aap.fermata.auto.tevatir package recognition service meta-data
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: org.xmlpull.v1.XmlPullParserException: No android.speech meta-data for me.aap.fermata.auto.tevatir package
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.parseRecognitionServiceXmlMetadata(VoiceInputHelper.java:189)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.VoiceInputHelper.validRecognitionServices(VoiceInputHelper.java:150)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.onDeviceRecognitionIntent(OnDeviceRecognitionPreferenceController.java:140)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.OnDeviceRecognitionPreferenceController.getAvailabilityStatus(OnDeviceRecognitionPreferenceController.java:58)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.core.BasePreferenceController.isAvailable(BasePreferenceController.java:260)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.buildPreferenceControllers(LanguageSettings.java:95)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings.-$$Nest$smbuildPreferenceControllers(LanguageSettings.java:0)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.language.LanguageSettings$1.createPreferenceControllers(LanguageSettings.java:111)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:137)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.BaseSearchIndexProvider.getNonIndexableKeys(BaseSearchIndexProvider.java:114)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:50.347  7048  7961 E VoiceInputHelper: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: Could not parse manufactured year from serial.
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.parseInt(Integer.java:797)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.Integer.valueOf(Integer.java:1128)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.google.android.settings.deviceinfo.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:22)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:187)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:83)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:149)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.BaseSearchIndexProvider.getNonIndexableKeys(BaseSearchIndexProvider.java:114)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:284)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:157)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-04 11:12:50.351  7048  7961 E HardwareInfoFeatureProviderImpl: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-04 11:12:50.646  7117  7144 E NanoAppLogging: Failed to begin contexthub communication
+12-04 11:12:50.729  7170  7509 E MDD     : FileGroupManager: Trying to add expired group enpromo-state-config.
+12-04 11:12:50.733  7048  7916 E WifiPickerTracker: Scan loop called even though app isn't visible anymore! mIsWifiEnabled=true mIsStartedState=true
+12-04 11:12:50.814  7170  7549 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:13:03.067  3846  4595 E TipSharedPrefManager: invalid tip 40070019: tip does not need conditions checked only once
+12-04 11:13:03.067  3846  4595 E TipSharedPrefManager: invalid tip 40070055: tip does not need conditions checked only once
+12-04 11:13:03.070  3846  4595 E TipSharedPrefManager: invalid tip 40070197: tip does not need conditions checked only once
+12-04 11:13:03.072  3846  4595 E TipSharedPrefManager: invalid tip 40070251: tip does not need conditions checked only once
+12-04 11:13:03.089  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-04 11:13:03.089  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-04 11:13:03.164  3846  8345 E SingleDataFileGroupPop: Failed to add file group 
+12-04 11:13:03.165  3846  8340 E SingleDataFileGroupPop: Failed to add file group 
+12-04 11:13:03.165  3846  4727 E SingleDataFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.188  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.190  3846  8345 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@1ef8c68} with executor MoreExecutors.directExecutor()
+12-04 11:13:03.190  3846  8345 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.mdi.download.gs.g(PG:4)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.apps.gsa.staticplugins.bw.a.a(PG:1)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.gsa.k.a.i.apply(PG:2)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.i(PG:2)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.i.apply(Unknown Source:4)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:13:03.190  3846  8345 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:13:03.190  3846  8345 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-04 11:13:03.190  3846  8345 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:13:03.190  3846  8345 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:13:03.190  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.190  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.190  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.190  3846  8345 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.193  3846  8340 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@8650714} with executor MoreExecutors.directExecutor()
+12-04 11:13:03.193  3846  8340 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.mdi.download.gs.s(PG:1)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.mdi.download.gs.g(PG:2)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.apps.gsa.staticplugins.bw.a.a(PG:1)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.gsa.k.a.i.apply(PG:2)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.i(PG:2)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.i.apply(Unknown Source:4)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:13:03.193  3846  8340 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:13:03.193  3846  8340 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-04 11:13:03.193  3846  8340 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:13:03.193  3846  8340 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:13:03.193  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.193  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.193  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.193  3846  8340 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.194  3846  4727 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@e3605b2} with executor MoreExecutors.directExecutor()
+12-04 11:13:03.194  3846  4727 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.mdi.download.gs.s(PG:1)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.mdi.download.gs.g(PG:3)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.apps.gsa.staticplugins.bw.a.a(PG:1)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.gsa.k.a.i.apply(PG:2)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.i(PG:2)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.i.apply(Unknown Source:4)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:13:03.194  3846  4727 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:13:03.194  3846  4727 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-04 11:13:03.194  3846  4727 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:13:03.194  3846  4727 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:13:03.194  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.194  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.194  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.194  3846  4727 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:03.228  3846  8340 E PCP.BackgroundTask: Missing PCP TNG entry point binding, or zero state response to PCP is not enabled.
+12-04 11:13:03.310  3846  4727 E A       : unrecognized content type: text/html; charset=UTF-8
+12-04 11:13:04.138  3133  8382 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-04 11:13:04.142  3133  8382 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-04 11:13:07.533  3846  4359 E ModelDnldProcssHelpr: pending download info for pending_hotword_model_download_info is null
+12-04 11:13:07.534  3846  4359 E ModelDnldProcssHelpr: pending download info for pending_xgoogle_hotword_model_download_info is null
+12-04 11:13:22.220  7170  7453 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-04 11:13:22.220  7170  7453 E constellation: acwp: Stored private key deleted
+12-04 11:13:22.220  7170  7453 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-04 11:13:22.220  7170  7453 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-04 11:13:22.220  7170  7453 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-04 11:13:22.220  7170  7453 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-04 11:13:22.220  7170  7453 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-04 11:13:22.220  7170  7453 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-04 11:13:22.220  7170  7453 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-04 11:13:22.220  7170  7453 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-04 11:13:22.220  7170  7453 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-04 11:13:22.220  7170  7453 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:13:22.220  7170  7453 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:13:22.220  7170  7453 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-04 11:13:22.220  7170  7453 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:13:30.661  2767  2802 E BpfHandler: Unsupported protocol: 1
+12-04 11:13:30.950  7170  7337 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-04 11:13:31.245  7170  7476 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-04 11:13:31.696  7170  7847 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
+12-04 11:13:31.712  3133  8575 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-04 11:13:31.713  3133  8575 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-04 11:13:33.972  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-04 11:13:33.972  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-04 11:13:44.001  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-04 11:13:44.001  2835  2861 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-04 11:13:44.212  3846  4343 E SingleDataFileGroupPop: Failed to add file group 
+12-04 11:13:44.212  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.212  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.212  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.212  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.212  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.213  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.213  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.213  3846  4343 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@cb08a33} with executor MoreExecutors.directExecutor()
+12-04 11:13:44.213  3846  4343 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:13:44.213  3846  4343 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:13:44.213  3846  4343 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-04 11:13:44.213  3846  4343 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:13:44.213  3846  4343 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:13:44.213  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.213  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.213  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.213  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E SingleDataFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@9df968f} with executor MoreExecutors.directExecutor()
+12-04 11:13:44.220  3846  4343 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:13:44.220  3846  4343 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:13:44.220  3846  4343 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-04 11:13:44.220  3846  4343 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:13:44.220  3846  4343 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:13:44.220  3846  4343 E PhFileGroupPop: Failed to add file group 
+12-04 11:14:03.112  3846  3846 E A       : Task 255 failed or timed out. Client 16916683264410263 disconnecting from SearchService!
+12-04 11:14:03.112  3846  3846 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-04 11:14:03.112  3846  3846 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-04 11:14:03.112  3846  3846 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-04 11:14:03.112  3846  3846 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-04 11:14:03.112  3846  3846 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-04 11:14:03.112  3846  3846 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-04 11:14:03.112  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-04 11:14:03.112  3846  3846 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-04 11:14:03.112  3846  3846 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-04 11:14:03.112  3846  3846 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-04 11:14:03.112  3846  3846 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-04 11:14:03.112  3846  3846 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-04 11:14:03.112  3846  3846 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 11:14:03.112  3846  3846 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-04 11:14:03.112  3846  3846 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: PERIODIC background task MDD_CELLULAR_CHARGING_TASK was cancelled.
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:14:03.115  3846  4343 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:14:03.125  3846  3846 E A       : Task 255 failed or timed out. Client 16916683264410271 disconnecting from SearchService!
+12-04 11:14:03.125  3846  3846 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-04 11:14:03.125  3846  3846 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-04 11:14:03.125  3846  3846 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-04 11:14:03.125  3846  3846 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-04 11:14:03.125  3846  3846 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-04 11:14:03.125  3846  3846 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-04 11:14:03.125  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-04 11:14:03.125  3846  3846 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-04 11:14:03.125  3846  3846 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-04 11:14:03.125  3846  3846 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-04 11:14:03.125  3846  3846 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-04 11:14:03.125  3846  3846 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-04 11:14:03.125  3846  3846 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 11:14:03.125  3846  3846 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-04 11:14:03.125  3846  3846 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: PERIODIC background task MDD_WIFI_CHARGING_TASK was cancelled.
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:14:03.149  3846  4343 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:14:03.157  3846  3846 E A       : onError
+12-04 11:14:03.157  3846  3846 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-04 11:14:03.157  3846  3846 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-04 11:14:03.157  3846  3846 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-04 11:14:03.157  3846  3846 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:14:03.157  3846  3846 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:14:03.157  3846  3846 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-04 11:14:03.157  3846  3846 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-04 11:14:03.157  3846  3846 E A       : 	... 15 more
+12-04 11:14:03.157  3846  3846 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-04 11:14:03.157  3846  3846 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-04 11:14:03.157  3846  3846 E A       : 	... 12 more
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: Exception in upload method
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.b(PG:1)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.o.read(PG:2)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at org.chromium.net.impl.r.run(PG:5)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.al.run(Unknown Source:2)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.p(PG:2)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.logger.f.a.a.g.run(Unknown Source:4)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.k.run(PG:2)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.p.run(PG:4)
+12-04 11:14:03.157  3846  4382 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-04 11:14:03.487  3846  4343 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796382733825
+12-04 11:14:03.490  3846  4727 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796382733826
