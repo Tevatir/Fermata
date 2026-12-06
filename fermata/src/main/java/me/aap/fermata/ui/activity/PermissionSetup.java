@@ -239,8 +239,9 @@ public final class PermissionSetup {
 					App.get().getHandler().post(() -> {
 						if (!ShellTouch.isConnected()) {
 							// Otomatik olmadi: Gelistirici seceneklerini ac
-							Toast.makeText(ctx, R.string.setup_touch_manual, Toast.LENGTH_LONG).show();
-							open(ctx, new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+							// Eslesmemis olabilir: eslestirme adimlarini goster
+							WirelessAdb.startTouch(a, ctx);
+							return;
 						}
 						check(a);
 					});

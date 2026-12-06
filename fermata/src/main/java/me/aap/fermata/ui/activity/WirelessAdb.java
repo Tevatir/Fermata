@@ -73,6 +73,8 @@ public final class WirelessAdb {
 	private static volatile boolean busy;
 	/** true: sadece ek izinleri ver (tam ekran + izin penceresiz ayna), yeniden kurma. */
 	private static volatile boolean grantsOnly;
+	/** true: eslesme/baglanti sonrasi sadece hizli dokunma servisini baslat. */
+	private static volatile boolean touchOnly;
 
 	private WirelessAdb() {
 	}
@@ -81,6 +83,14 @@ public final class WirelessAdb {
 	static void startGrants(MainActivityDelegate a, Context ctx) {
 		if (busy) return;
 		grantsOnly = true;
+		connectAndRun(a, ctx);
+	}
+
+	/** Hizli dokunma servisi icin: eslesmis degilse eslestirme adimlarini gosterir. */
+	static void startTouch(MainActivityDelegate a, Context ctx) {
+		if (busy) return;
+		grantsOnly = false;
+		touchOnly = true;
 		connectAndRun(a, ctx);
 	}
 
@@ -242,6 +252,15 @@ public final class WirelessAdb {
 	}
 
 	private static void run(Context app) {
+		if (touchOnly) {
+			touchOnly = false;
+			busy = false;
+			new Thread(() -> {
+				ShellTouch.retry(app);
+				notify(app, ShellTouch.isConnected() ? "Dokunma servisi hazir" : ShellTouch.status(), false);
+			}, "TouchStart").start();
+			return;
+		}
 		if (grantsOnly) grant(app);
 		else install(app);
 	}
