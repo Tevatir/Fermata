@@ -273,6 +273,31 @@ public class MirrorDisplay {
 		return true;
 	}
 
+	private int navPressed;
+
+	/** 1: Geri, 2: Ana ekran, 0: dugme degil. dx/dy (telefon koordinati) ile eslenir. */
+	private int navHit(EventDispatcher d) {
+		var o = overlay;
+		if (o == null) return 0;
+		float px = dx, py = dy;
+		var a = d.getActivity();
+		if (a != null) {
+			a.getWindow().getDecorView().getLocationOnScreen(loc);
+			px += loc[0];
+			py += loc[1];
+		}
+		return hit(o.backBtn, px, py) ? 1 : hit(o.homeBtn, px, py) ? 2 : 0;
+	}
+
+	private static boolean hit(android.view.View v, float x, float y) {
+		if ((v == null) || (v.getWidth() == 0)) return false;
+		var l = new int[2];
+		v.getLocationOnScreen(l);
+		// Parmak payi: dugmenin etrafinda 12 px
+		return (x >= l[0] - 12) && (x <= l[0] + v.getWidth() + 12) && (y >= l[1] - 12) &&
+				(y <= l[1] + v.getHeight() + 12);
+	}
+
 	public boolean motionEvent(MotionEvent e) {
 		if (e.getActionMasked() == MotionEvent.ACTION_DOWN) evtMotion();
 		EventDispatcher d;
@@ -282,6 +307,20 @@ public class MirrorDisplay {
 		if (cnt == 1) {
 			d = translate(e.getX(), e.getY());
 			if (d == null) return false;
+			if (action == MotionEvent.ACTION_DOWN) navPressed = navHit(d);
+			if (navPressed != 0) {
+				if (action == MotionEvent.ACTION_UP) {
+					int b = navPressed;
+					navPressed = 0;
+					if (navHit(d) == b) {
+						if (b == 1) d.back();
+						else d.home();
+					}
+				} else if (action == MotionEvent.ACTION_CANCEL) {
+					navPressed = 0;
+				}
+				return true;
+			}
 			if ((d.getActivity() == null) && shellTouch(e.getActionMasked())) return true;
 			e = MotionEvent.obtain(downTime, uptimeMillis(), e.getAction(), dx, dy, 0);
 			e.setSource(InputDevice.SOURCE_TOUCHSCREEN);
@@ -797,6 +836,8 @@ public class MirrorDisplay {
 		};
 
 		final android.widget.TextView dbgView;
+		android.widget.TextView backBtn;
+		android.widget.TextView homeBtn;
 
 		public Overlay(@NonNull Context context) {
 			super(context);
@@ -809,7 +850,41 @@ public class MirrorDisplay {
 			addView(dbgView, new FrameLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-					android.view.Gravity.TOP | android.view.Gravity.START));
+					android.view.Gravity.BOTTOM | android.view.Gravity.START));
+
+			// Her zaman gorunen Geri / Ana ekran dugmeleri (dokunma MirrorDisplay.navHit ile yakalanir)
+			float d = context.getResources().getDisplayMetrics().density;
+			var bar = new android.widget.LinearLayout(context);
+			bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+			backBtn = navButton(context, "\u25C0  Geri", d);
+			homeBtn = navButton(context, "\u2302  Ana ekran", d);
+			bar.addView(backBtn);
+			var lp = new android.widget.LinearLayout.LayoutParams(
+					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+					android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+			lp.leftMargin = (int) (16 * d);
+			bar.addView(homeBtn, lp);
+			var blp = new FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+					android.view.Gravity.BOTTOM | android.view.Gravity.END);
+			blp.setMargins(0, 0, (int) (24 * d), (int) (24 * d));
+			addView(bar, blp);
+		}
+
+		private static android.widget.TextView navButton(Context ctx, String text, float d) {
+			var t = new android.widget.TextView(ctx);
+			t.setText(text);
+			t.setTextColor(Color.WHITE);
+			t.setTextSize(22f);
+			t.setTypeface(Typeface.DEFAULT_BOLD);
+			t.setGravity(android.view.Gravity.CENTER);
+			t.setPadding((int) (28 * d), (int) (16 * d), (int) (28 * d), (int) (16 * d));
+			var bg = new android.graphics.drawable.GradientDrawable();
+			bg.setColor(0xEE1565C0);
+			bg.setCornerRadius(40 * d);
+			bg.setStroke((int) (2 * d), Color.WHITE);
+			t.setBackground(bg);
+			return t;
 		}
 
 		@SuppressLint("ClickableViewAccessibility")
