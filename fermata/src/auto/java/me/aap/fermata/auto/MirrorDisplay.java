@@ -217,7 +217,11 @@ public class MirrorDisplay {
 		overlay = null;
 	}
 
+	/** Arac ekranindan gelen son dokunmanin zamani: telefona enjekte edilen dokunuslar parlakligi geri getirmesin. */
+	static volatile long lastCarInput;
+
 	public void tap(float x, float y) {
+		lastCarInput = uptimeMillis();
 		var d = translate(x, y);
 		if (d == null) {
 			dbg("Dokunma geldi (" + (int) x + "," + (int) y + ") ama eslenemedi: oturum=" +
@@ -269,6 +273,7 @@ public class MirrorDisplay {
 	}
 
 	public void scale(float x, float y, boolean zoomIn) {
+		lastCarInput = uptimeMillis();
 		var d = translate(x, y);
 		Log.d(d);
 		if (d != null) d.scale(dx, dy, zoomIn ? scaleDiff : -scaleDiff);
@@ -334,6 +339,7 @@ public class MirrorDisplay {
 	}
 
 	public boolean motionEvent(MotionEvent e) {
+		lastCarInput = uptimeMillis();
 		if (e.getActionMasked() == MotionEvent.ACTION_DOWN) evtMotion();
 		EventDispatcher d;
 		var action = e.getAction();
@@ -389,6 +395,7 @@ public class MirrorDisplay {
 	}
 
 	public boolean motionEvent(long downTime, long eventTime, int action, float x, float y) {
+		lastCarInput = uptimeMillis();
 		var d = translate(x, y);
 		return (d != null) && d.motionEvent(downTime, eventTime, action, dx, dy);
 	}
@@ -940,6 +947,8 @@ public class MirrorDisplay {
 		@Override
 		public boolean onTouchEvent(MotionEvent event) {
 			if (event.getToolType(0) != MotionEvent.TOOL_TYPE_FINGER) return false;
+			// Arac ekranindan gelen dokunmanin telefondaki yansimasi: ekran aydinlanmasin
+			if (uptimeMillis() - lastCarInput < 1500) return false;
 			Log.d("Temporary restoring brightness and rotation due to event ", event);
 			dimAndRotate.schedule(30000);
 			var ctx = getContext();
