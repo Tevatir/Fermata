@@ -240,12 +240,17 @@ public final class WirelessAdb {
 	static boolean connect(Context app) {
 		try {
 			Manager m = Manager.get(app);
-			return m.isConnected() || m.autoConnect(app, 4000);
+			boolean ok = m.isConnected() || m.autoConnect(app, 4000);
+			if (!ok) lastError = "autoConnect=false";
+			return ok;
 		} catch (Throwable ex) {
 			Log.i("Wireless ADB not connected: ", ex);
+			lastError = ex.toString();
 			return false;
 		}
 	}
+
+	static volatile String lastError = "";
 
 	static String exec(Context app, String cmd) throws Exception {
 		return shell(Manager.get(app), cmd + " 2>&1", 10);

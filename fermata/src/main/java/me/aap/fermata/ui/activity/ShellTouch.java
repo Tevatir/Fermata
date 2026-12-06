@@ -122,7 +122,14 @@ public final class ShellTouch {
 			if (shizukuReady()) shizukuExec(cmd);
 			else if (WirelessAdb.connect(app) || (enableWirelessDebugging(app) && waitAdb(app))) {
 				WirelessAdb.exec(app, cmd);
-			} else throw new IOException("Kablosuz hata ayiklamayi acin");
+			} else {
+				int sec = app.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS);
+				int adbWifi = android.provider.Settings.Global.getInt(app.getContentResolver(),
+						"adb_wifi_enabled", -1);
+				throw new IOException("Kablosuz hata ayiklama baglanamadi (izin=" +
+						(sec == PackageManager.PERMISSION_GRANTED) + " adbWifi=" + adbWifi + " hata=" +
+						WirelessAdb.lastError + ")");
+			}
 			if (c != null) c.close();
 			c = null;
 			for (int i = 0; (c == null) && (i < 20); i++) {

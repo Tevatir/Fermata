@@ -177,7 +177,7 @@ public class MirrorDisplay {
 				}
 			});
 		};
-		app.getPreferenceStore().addBroadcastListener(scaleListener);
+		MainActivityPrefs.get().addBroadcastListener(scaleListener);
 	}
 
 	public void releaseSurface(@NonNull SurfaceContainer sc) {
@@ -264,7 +264,7 @@ public class MirrorDisplay {
 			o.dbgView.setText("kaynak=" + src + "\ntikla=" + nClick + " kaydir=" + nScroll +
 			" dokunus=" + nMotion + " erisilebilirlik=" +
 					(AccessibilityEventDispatcherService.isConnected() ? "bagli" : "YOK") + "\n" + lastMsg +
-					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture);
+					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture + "\n" + scaleInfo());
 		});
 	}
 
@@ -295,6 +295,19 @@ public class MirrorDisplay {
 	}
 
 	private int navPressed;
+
+	private String scaleInfo() {
+		var c = sc;
+		int mode = FermataApplication.get().getPreferenceStore().getIntPref(MainActivityPrefs.MIRROR_SCALE);
+		String r = "?";
+		if (session.isDoneNotFailed()) {
+			var rr = session.getOrThrow().renderer;
+			r = (rr == null) ? "dogrudan" : "ara " + rr.getSrcWidth() + "x" + rr.getSrcHeight() +
+					" mod" + rr.mode;
+		}
+		return "olcu ayari=" + mode + " arac=" + ((c == null) ? "?" : c.getWidth() + "x" + c.getHeight()) +
+				" " + r;
+	}
 
 	/** 1: Geri, 2: Ana ekran, 0: dugme degil. dx/dy (telefon koordinati) ile eslenir. */
 	private int navHit(EventDispatcher d) {
@@ -550,7 +563,7 @@ public class MirrorDisplay {
 		}
 		setMirroringMode(app, 0);
 		if (scaleListener != null) {
-			app.getPreferenceStore().removeBroadcastListener(scaleListener);
+			MainActivityPrefs.get().removeBroadcastListener(scaleListener);
 			scaleListener = null;
 		}
 		DisplaySize.restore(app);
@@ -890,12 +903,12 @@ public class MirrorDisplay {
 			var lp = new android.widget.LinearLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-			lp.leftMargin = (int) (8 * d);
+			lp.leftMargin = (int) (6 * d);
 			bar.addView(homeBtn, lp);
 			var blp = new FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.Gravity.BOTTOM | android.view.Gravity.END);
-			blp.setMargins(0, 0, (int) (12 * d), (int) (12 * d));
+			blp.setMargins(0, 0, (int) (8 * d), (int) (8 * d));
 			addView(bar, blp);
 		}
 
@@ -903,13 +916,13 @@ public class MirrorDisplay {
 			var t = new android.widget.TextView(ctx);
 			t.setText(text);
 			t.setTextColor(Color.WHITE);
-			t.setTextSize(14f);
+			t.setTextSize(10f);
 			t.setTypeface(Typeface.DEFAULT_BOLD);
 			t.setGravity(android.view.Gravity.CENTER);
-			t.setPadding((int) (14 * d), (int) (7 * d), (int) (14 * d), (int) (7 * d));
+			t.setPadding((int) (9 * d), (int) (4 * d), (int) (9 * d), (int) (4 * d));
 			var bg = new android.graphics.drawable.GradientDrawable();
 			bg.setColor(0xEE1565C0);
-			bg.setCornerRadius(20 * d);
+			bg.setCornerRadius(14 * d);
 			bg.setStroke((int) (2 * d), Color.WHITE);
 			t.setBackground(bg);
 			return t;
