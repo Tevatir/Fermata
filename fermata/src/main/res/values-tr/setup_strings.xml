@@ -42,4 +42,8 @@
     <string name="setup_install_text">Uygulamanın kendini güncelleyebilmesi için \"Bu kaynaktan izin ver\" anahtarını aç.</string>
     <string name="setup_notif_title">Bildirimler</string>
     <string name="setup_notif_text">Kurulum ve eşleştirme mesajlarını gösterebilmek için bildirim izni ver.</string>
+    <string name="setup_touch_title">Hızlı dokunma servisi</string>
+    <string name="setup_touch_text">Dokunmanın hızlı ve hassas çalışması için arka plan servisi kablosuz hata ayıklama ile başlatılır. Wi-Fi açık olmalı. \"Aç\"a dokun; uygulama kablosuz hata ayıklamayı kendisi açmayı dener.</string>
+    <string name="setup_touch_working">Servis başlatılıyor…</string>
+    <string name="setup_touch_manual">Otomatik olmadı. Geliştirici seçeneklerinde \"Kablosuz hata ayıklama\"yı aç (Wi-Fi bağlı olmalı), sonra geri dön.</string>
 </resources>

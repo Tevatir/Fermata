@@ -42,4 +42,8 @@
     <string name="setup_install_text">Turn on \"Allow from this source\" so the app can update itself.</string>
     <string name="setup_notif_title">Notifications</string>
     <string name="setup_notif_text">Allow notifications to show setup and pairing messages.</string>
+    <string name="setup_touch_title">Fast touch service</string>
+    <string name="setup_touch_text">For fast and precise touch, a background service is started through wireless debugging. Wi-Fi must be on. Tap \"Enable\"; the app tries to turn on wireless debugging by itself.</string>
+    <string name="setup_touch_working">Starting the service…</string>
+    <string name="setup_touch_manual">Not automatic. Turn on \"Wireless debugging\" in Developer options (Wi-Fi must be connected), then come back.</string>
 </resources>

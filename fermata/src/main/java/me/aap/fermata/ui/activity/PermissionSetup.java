@@ -56,6 +56,7 @@ public final class PermissionSetup {
 		NOTIFICATIONS(R.string.setup_notif_title, R.string.setup_notif_text),
 		ANDROID_AUTO(R.string.setup_aa_title, R.string.setup_aa_text),
 		FULL_SCREEN(R.string.setup_fs_title, R.string.setup_fs_text),
+		TOUCH_SERVICE(R.string.setup_touch_title, R.string.setup_touch_text),
 		ACCESSIBILITY(R.string.setup_accessibility_title, R.string.setup_accessibility_text),
 		WRITE_SETTINGS(R.string.setup_write_settings_title, R.string.setup_write_settings_text),
 		OVERLAY(R.string.setup_overlay_title, R.string.setup_overlay_text),
@@ -104,6 +105,7 @@ public final class PermissionSetup {
 					.setCancelable(false)
 					.setPositiveButton(step == Step.VOICE ? R.string.setup_enable :
 									step == Step.ANDROID_AUTO ? R.string.setup_aa_button :
+									step == Step.TOUCH_SERVICE ? R.string.setup_enable :
 									step == Step.FULL_SCREEN ? R.string.setup_enable : R.string.setup_open,
 							(d, w) -> perform(a, ctx, step))
 					.setNegativeButton(R.string.setup_not_now, (d, w) -> {
@@ -174,6 +176,8 @@ public final class PermissionSetup {
 
 	private static Step nextStep(MainActivityDelegate a, Context ctx) {
 		for (Step s : Step.values()) {
+			// Hizli dokunma servisi her acilista sorulmaz; sadece "Izinleri kontrol et" icinde
+			if ((s == Step.TOUCH_SERVICE) && !reviewing) continue;
 			if (!skipped.contains(s) && !isDone(a, ctx, s)) return s;
 		}
 		return null;
@@ -191,6 +195,8 @@ public final class PermissionSetup {
 				return isInstalledByPlayStore(ctx);
 			case FULL_SCREEN:
 				return DisplaySize.canForce(ctx);
+			case TOUCH_SERVICE:
+				return ShellTouch.isConnected();
 			case ACCESSIBILITY:
 				return isAccessibilityEnabled(ctx);
 			case WRITE_SETTINGS:
@@ -223,6 +229,22 @@ public final class PermissionSetup {
 				break;
 			case FULL_SCREEN:
 				WirelessAdb.startGrants(a, ctx);
+				break;
+			case TOUCH_SERVICE:
+				Toast.makeText(ctx, R.string.setup_touch_working, Toast.LENGTH_SHORT).show();
+				Context app = ctx.getApplicationContext();
+				new Thread(() -> {
+					ShellTouch.enableWirelessDebugging(app);
+					ShellTouch.retry(app);
+					App.get().getHandler().post(() -> {
+						if (!ShellTouch.isConnected()) {
+							// Otomatik olmadi: Gelistirici seceneklerini ac
+							Toast.makeText(ctx, R.string.setup_touch_manual, Toast.LENGTH_LONG).show();
+							open(ctx, new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+						}
+						check(a);
+					});
+				}, "TouchSetup").start();
 				break;
 			case ACCESSIBILITY:
 				open(ctx, new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));

@@ -35,6 +35,34 @@ public final class ShellTouch {
 	private ShellTouch() {
 	}
 
+	public static boolean isConnected() {
+		return conn != null;
+	}
+
+	/**
+	 * WRITE_SECURE_SETTINGS verilmisse kablosuz hata ayiklamayi uygulama kendisi acar.
+	 * Telefon agi degistirince Android bunu kapatir; boylece her seferinde elle acmak gerekmez.
+	 */
+	static boolean enableWirelessDebugging(Context app) {
+		try {
+			if (app.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) !=
+					PackageManager.PERMISSION_GRANTED) return false;
+			var cr = app.getContentResolver();
+			android.provider.Settings.Global.putInt(cr, "development_settings_enabled", 1);
+			android.provider.Settings.Global.putInt(cr, "adb_wifi_enabled", 1);
+			return true;
+		} catch (Throwable ex) {
+			Log.e(ex, "Failed to enable wireless debugging");
+			return false;
+		}
+	}
+
+	/** Servisi simdi baslatmayi dener (engelleyici; ana is parcaciginda cagirma). */
+	static void retry(Context app) {
+		lastTry = 0;
+		connect(app);
+	}
+
 	public static String status() {
 		return status;
 	}
@@ -92,8 +120,9 @@ public final class ShellTouch {
 				" < /dev/null > /data/local/tmp/tevatir-touch.log 2>&1 & sleep 1; echo started";
 		try {
 			if (shizukuReady()) shizukuExec(cmd);
-			else if (WirelessAdb.connect(app)) WirelessAdb.exec(app, cmd);
-			else throw new IOException("Kablosuz hata ayiklamayi acin");
+			else if (WirelessAdb.connect(app) || (enableWirelessDebugging(app) && waitAdb(app))) {
+				WirelessAdb.exec(app, cmd);
+			} else throw new IOException("Kablosuz hata ayiklamayi acin");
 			if (c != null) c.close();
 			c = null;
 			for (int i = 0; (c == null) && (i < 20); i++) {
@@ -108,6 +137,18 @@ public final class ShellTouch {
 			if (c != null) connected(app, c);
 			else status = "servis YOK: " + ex.getMessage();
 		}
+	}
+
+	private static boolean waitAdb(Context app) {
+		for (int i = 0; i < 6; i++) {
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException ex) {
+				return false;
+			}
+			if (WirelessAdb.connect(app)) return true;
+		}
+		return false;
 	}
 
 	private static void connected(Context app, Conn c) {
