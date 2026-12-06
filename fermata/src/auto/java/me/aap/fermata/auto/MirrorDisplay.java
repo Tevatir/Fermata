@@ -159,6 +159,27 @@ public class MirrorDisplay {
 		if (oldSc != null) drawMsg(oldSc, R.string.app_name);
 	}
 
+	private me.aap.utils.pref.PreferenceStore.Listener scaleListener;
+
+	/** Ekran yansitma olcusu ayari degisince aynayi kapatmadan uygula. */
+	private void listenScale(FermataApplication app) {
+		if (scaleListener != null) return;
+		scaleListener = (store, prefs) -> {
+			if (!prefs.contains(MainActivityPrefs.MIRROR_SCALE)) return;
+			app.getHandler().post(() -> {
+				var c = this.sc;
+				if ((c == null) || !session.isDoneNotFailed()) return;
+				try {
+					session.getOrThrow().setSurface(c);
+					lMetrics = pMetrics = null;
+				} catch (Throwable err) {
+					Log.e(err, "Failed to apply mirror scale");
+				}
+			});
+		};
+		app.getPreferenceStore().addBroadcastListener(scaleListener);
+	}
+
 	public void releaseSurface(@NonNull SurfaceContainer sc) {
 		var oldSc = this.sc;
 		if (oldSc != sc) return;
@@ -444,6 +465,7 @@ public class MirrorDisplay {
 		var app = FermataApplication.get();
 		var mode = sc.getWidth() > sc.getHeight() ? 1 : 2;
 
+		listenScale(app);
 		boolean resumed = app.isMirroringMode();
 		dimScreen(app);
 		disableAccelRotation(app);
@@ -527,6 +549,10 @@ public class MirrorDisplay {
 			wakeLock = null;
 		}
 		setMirroringMode(app, 0);
+		if (scaleListener != null) {
+			app.getPreferenceStore().removeBroadcastListener(scaleListener);
+			scaleListener = null;
+		}
 		DisplaySize.restore(app);
 		restoreBrightness(app);
 		restoreAccelRotation(app);
@@ -759,16 +785,18 @@ public class MirrorDisplay {
 
 		/** Arac yuzeyi degisti: Normal'de dogrudan, digerlerinde yeni ara cizici ile. */
 		void setSurface(SurfaceContainer sc) {
-			if (renderer == null) {
+			// Olcu ayari her seferinde yeniden okunur: ayar degisince ayna kapatilmadan uygulanir
+			var old = renderer;
+			var nr = createRenderer(sc);
+			if (nr == null) {
 				vd.setSurface(sc.getSurface());
 				vd.resize(sc.getWidth(), sc.getHeight(), sc.getDpi());
-				return;
+			} else {
+				vd.setSurface(nr.getInputSurface());
+				vd.resize(nr.getSrcWidth(), nr.getSrcHeight(), sc.getDpi());
 			}
-			var old = renderer;
-			renderer = new MirrorRenderer(sc.getSurface(), sc.getWidth(), sc.getHeight(),
-					old.getSrcWidth(), old.getSrcHeight(), old.mode);
-			vd.setSurface(renderer.getInputSurface());
-			old.release();
+			renderer = nr;
+			if (old != null) old.release();
 		}
 
 		@Nullable
