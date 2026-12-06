@@ -890,12 +890,12 @@ public class MirrorDisplay {
 			var lp = new android.widget.LinearLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-			lp.leftMargin = (int) (16 * d);
+			lp.leftMargin = (int) (8 * d);
 			bar.addView(homeBtn, lp);
 			var blp = new FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.Gravity.BOTTOM | android.view.Gravity.END);
-			blp.setMargins(0, 0, (int) (24 * d), (int) (24 * d));
+			blp.setMargins(0, 0, (int) (12 * d), (int) (12 * d));
 			addView(bar, blp);
 		}
 
@@ -903,13 +903,13 @@ public class MirrorDisplay {
 			var t = new android.widget.TextView(ctx);
 			t.setText(text);
 			t.setTextColor(Color.WHITE);
-			t.setTextSize(22f);
+			t.setTextSize(14f);
 			t.setTypeface(Typeface.DEFAULT_BOLD);
 			t.setGravity(android.view.Gravity.CENTER);
-			t.setPadding((int) (28 * d), (int) (16 * d), (int) (28 * d), (int) (16 * d));
+			t.setPadding((int) (14 * d), (int) (7 * d), (int) (14 * d), (int) (7 * d));
 			var bg = new android.graphics.drawable.GradientDrawable();
 			bg.setColor(0xEE1565C0);
-			bg.setCornerRadius(40 * d);
+			bg.setCornerRadius(20 * d);
 			bg.setStroke((int) (2 * d), Color.WHITE);
 			t.setBackground(bg);
 			return t;
