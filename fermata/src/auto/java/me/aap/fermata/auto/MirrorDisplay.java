@@ -302,7 +302,8 @@ public class MirrorDisplay {
 		String r = "?";
 		if (session.isDoneNotFailed()) {
 			var rr = session.getOrThrow().renderer;
-			r = (rr == null) ? "dogrudan" : "ara " + rr.getSrcWidth() + "x" + rr.getSrcHeight() +
+			r = (rr == null) ? "dogrudan" + (Session.rendererError.isEmpty() ? "" :
+					" HATA: " + Session.rendererError) : "ara " + rr.getSrcWidth() + "x" + rr.getSrcHeight() +
 					" mod" + rr.mode;
 		}
 		return "olcu ayari=" + mode + " arac=" + ((c == null) ? "?" : c.getWidth() + "x" + c.getHeight()) +
@@ -799,7 +800,12 @@ public class MirrorDisplay {
 		/** Arac yuzeyi degisti: Normal'de dogrudan, digerlerinde yeni ara cizici ile. */
 		void setSurface(SurfaceContainer sc) {
 			// Olcu ayari her seferinde yeniden okunur: ayar degisince ayna kapatilmadan uygulanir
+			// Once eski cizici ve yuzey baglantisi birakilir: ayni yuzeye iki uretici baglanamaz,
+			// aksi halde yeni cizici olusturulamaz ve "dogrudan" moda dusulur.
 			var old = renderer;
+			renderer = null;
+			vd.setSurface(null);
+			if (old != null) old.release();
 			var nr = createRenderer(sc);
 			if (nr == null) {
 				vd.setSurface(sc.getSurface());
@@ -809,8 +815,9 @@ public class MirrorDisplay {
 				vd.resize(nr.getSrcWidth(), nr.getSrcHeight(), sc.getDpi());
 			}
 			renderer = nr;
-			if (old != null) old.release();
 		}
+
+		static volatile String rendererError = "";
 
 		@Nullable
 		private static MirrorRenderer createRenderer(SurfaceContainer sc) {
@@ -831,6 +838,7 @@ public class MirrorDisplay {
 						land ? big : small, land ? small : big, mode);
 			} catch (Exception ex) {
 				Log.e(ex, "MirrorRenderer failed, using normal mode");
+				rendererError = ex.toString();
 				return null;
 			}
 		}
