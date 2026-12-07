@@ -95,6 +95,8 @@ public class PreferenceView extends ConstraintLayout {
 	private PreferenceStore.Listener prefListener;
 	private android.graphics.drawable.Drawable origBg;
 	private boolean bgSaved;
+	private int[] origPad;
+	private int origMinH;
 	private ChangeableCondition.Listener condListener;
 
 	public PreferenceView(Context ctx) {
@@ -123,20 +125,34 @@ public class PreferenceView extends ConstraintLayout {
 		TypedArray ta = ctx.obtainStyledAttributes(res, new int[]{android.R.attr.textSize});
 		boolean hl = (opts != null) && opts.highlight;
 		boolean title = (v == getTitleView());
-		float k = hl ? (title ? 1.35f : 1.15f) : 1f;
+		float k = hl ? (title ? 1.55f : 1.3f) : 1f;
 		v.setTextSize(COMPLEX_UNIT_PX, ta.getDimensionPixelSize(0, 0) * scale * k);
 		ta.recycle();
 		if (!bgSaved) {
 			origBg = getBackground();
+			origPad = new int[]{getPaddingLeft(), getPaddingTop(), getPaddingRight(), getPaddingBottom()};
+			origMinH = getMinimumHeight();
 			bgSaved = true;
 		}
+		float d = ctx.getResources().getDisplayMetrics().density;
 		if (hl) {
-			v.setTextColor(title ? 0xFFFF9800 : 0xFFFFCC80);
+			v.setTextColor(title ? 0xFFFFB74D : 0xFFFFE0B2);
 			if (title) v.setTypeface(v.getTypeface(), android.graphics.Typeface.BOLD);
-			setBackgroundColor(0x33FF9800);
+			// Yuvarlak koseli, bosluklu kart gorunumu
+			var card = new android.graphics.drawable.GradientDrawable();
+			card.setColor(0x33FF9800);
+			card.setCornerRadius(16 * d);
+			card.setStroke(Math.max(1, (int) (1.5f * d)), 0x99FF9800);
+			setBackground(new android.graphics.drawable.InsetDrawable(card, (int) (10 * d), (int) (5 * d),
+					(int) (10 * d), (int) (5 * d)));
+			setPadding(origPad[0] + (int) (14 * d), origPad[1] + (int) (14 * d),
+					origPad[2] + (int) (14 * d), origPad[3] + (int) (14 * d));
+			setMinimumHeight((int) (84 * d));
 		} else {
 			v.setTextColor(textTint);
 			if (getBackground() != origBg) setBackground(origBg);
+			if (origPad != null) setPadding(origPad[0], origPad[1], origPad[2], origPad[3]);
+			setMinimumHeight(origMinH);
 		}
 	}
 
