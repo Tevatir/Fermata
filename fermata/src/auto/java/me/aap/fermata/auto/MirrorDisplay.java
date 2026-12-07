@@ -329,7 +329,7 @@ public class MirrorDisplay {
 					" HATA: " + Session.rendererError) : "ara " + rr.getSrcWidth() + "x" + rr.getSrcHeight() +
 					" mod" + rr.mode;
 		}
-		return "olcu ayari=" + mode + " arac=" + ((c == null) ? "?" : c.getWidth() + "x" + c.getHeight()) +
+		return "yon istegi=" + DisplaySize.orientationResult + "\nolcu ayari=" + mode + " arac=" + ((c == null) ? "?" : c.getWidth() + "x" + c.getHeight()) +
 				" " + r;
 	}
 
@@ -505,6 +505,8 @@ public class MirrorDisplay {
 		var mode = sc.getWidth() > sc.getHeight() ? 1 : 2;
 
 		listenScale(app);
+		listenRotation(app);
+		DisplaySize.ignoreOrientationRequest(app, true);
 		dbg(lastMsg);
 		boolean resumed = app.isMirroringMode();
 		dimScreen(app);
@@ -577,7 +579,58 @@ public class MirrorDisplay {
 		}
 	}
 
+	private android.hardware.display.DisplayManager.DisplayListener rotationListener;
+	private long lastRotFix;
+
+	/** Ekran dik konuma gecerse (uygulama acilinca vb.) yonu hemen arac ekranina gore geri al. */
+	private void listenRotation(FermataApplication app) {
+		if (rotationListener != null) return;
+		var dm = (android.hardware.display.DisplayManager) app.getSystemService(Context.DISPLAY_SERVICE);
+		if (dm == null) return;
+		rotationListener = new android.hardware.display.DisplayManager.DisplayListener() {
+			@Override
+			public void onDisplayAdded(int id) {
+			}
+
+			@Override
+			public void onDisplayRemoved(int id) {
+			}
+
+			@Override
+			public void onDisplayChanged(int id) {
+				if (id != android.view.Display.DEFAULT_DISPLAY) return;
+				var c = sc;
+				if (c == null) return;
+				var size = new Point();
+				var wm = (WindowManager) app.getSystemService(WINDOW_SERVICE);
+				wm.getDefaultDisplay().getRealSize(size);
+				boolean wantLand = c.getWidth() >= c.getHeight();
+				if ((size.x >= size.y) == wantLand) return;
+				long now = uptimeMillis();
+				if (now - lastRotFix < 700) return;
+				lastRotFix = now;
+				try {
+					if (mirrorMode() == MODE_FIT_TO_CAR) {
+						Settings.System.putInt(app.getContentResolver(), USER_ROTATION, ROTATION_0);
+					} else {
+						disableAccelRotation(app);
+					}
+				} catch (Throwable err) {
+					Log.e(err, "Failed to restore rotation");
+				}
+			}
+		};
+		dm.registerDisplayListener(rotationListener, app.getHandler());
+	}
+
 	private void cleanUp() {
+		var app0 = FermataApplication.get();
+		if (rotationListener != null) {
+			var dm = (android.hardware.display.DisplayManager) app0.getSystemService(Context.DISPLAY_SERVICE);
+			if (dm != null) dm.unregisterDisplayListener(rotationListener);
+			rotationListener = null;
+		}
+		DisplaySize.ignoreOrientationRequest(app0, false);
 		noSession();
 		sc = null;
 		lMetrics = pMetrics = null;
@@ -966,8 +1019,12 @@ public class MirrorDisplay {
 		@Override
 		public boolean onTouchEvent(MotionEvent event) {
 			if (event.getToolType(0) != MotionEvent.TOOL_TYPE_FINGER) return false;
-			// Arac ekranindan gelen dokunmanin telefondaki yansimasi: ekran aydinlanmasin
-			if (uptimeMillis() - lastCarInput < 1500) return false;
+			// Arac ekranindan gelen dokunmanin telefondaki yansimasi: ekran aydinlanmasin, ama
+			// karartma ve yon sabitleme gorevi yine yenilensin
+			if (uptimeMillis() - lastCarInput < 1500) {
+				dimAndRotate.schedule(30000);
+				return false;
+			}
 			Log.d("Temporary restoring brightness and rotation due to event ", event);
 			dimAndRotate.schedule(30000);
 			var ctx = getContext();

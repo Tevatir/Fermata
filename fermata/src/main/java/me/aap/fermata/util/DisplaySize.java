@@ -60,6 +60,28 @@ public final class DisplaySize {
 		}
 	}
 
+	/** Son "uygulamalarin yon istegini yoksay" denemesinin sonucu (tani kutusunda gosterilir). */
+	public static volatile String orientationResult = "yok";
+
+	/**
+	 * Uygulamalarin dik/yatay yon isteklerini yoksayar (wm set-ignore-orientation-request).
+	 * Boylece dik isteyen uygulama acilinca ekran dik konuma gecmez. Desteklenmiyorsa sessizce atlanir.
+	 */
+	public static void ignoreOrientationRequest(Context ctx, boolean ignore) {
+		if (!canForce(ctx)) {
+			orientationResult = "izin yok";
+			return;
+		}
+		try {
+			call(iwm(), "setIgnoreOrientationRequest", new Class<?>[]{int.class, boolean.class},
+					Display.DEFAULT_DISPLAY, ignore);
+			orientationResult = ignore ? "acik" : "kapali";
+		} catch (Throwable err) {
+			Log.e(err, "setIgnoreOrientationRequest failed");
+			orientationResult = "hata: " + err;
+		}
+	}
+
 	/** Ayna kapaninca: ekrani telefonun kendi ayarlarina dondur. */
 	public static void restore(Context ctx) {
 		if (!prefs(ctx).getBoolean(KEY_FORCED, false)) return;
