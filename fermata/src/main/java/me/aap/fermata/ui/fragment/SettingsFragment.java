@@ -327,7 +327,14 @@ public class SettingsFragment extends MainActivityFragment
 				o.removeDefault = false;
 				o.highlight = true;
 				o.values = new int[]{R.string.mirror_scale_fit, R.string.mirror_scale_stretch,
-						R.string.mirror_scale_crop};
+						R.string.mirror_scale_crop, R.string.mirror_scale_fitcar};
+			});
+			aynaSet.addBooleanPref(o -> {
+				o.store = a.getPrefs();
+				o.pref = MainActivityPrefs.MIRROR_DEBUG;
+				o.title = R.string.mirror_debug;
+				o.subtitle = R.string.mirror_debug_sub;
+				o.highlight = true;
 			});
 		}
 

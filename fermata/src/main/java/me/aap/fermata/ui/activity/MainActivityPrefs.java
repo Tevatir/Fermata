@@ -55,6 +55,7 @@ public interface MainActivityPrefs
 	Pref<BooleanSupplier> CHECK_UPDATES = Pref.b("CHECK_UPDATES", true);
 	/** Ayna olcusu: 0 Normal, 1 Ger (tam doldur), 2 Yakinlastir (tam doldur, kenarlar kirpilir) */
 	Pref<IntSupplier> MIRROR_SCALE = Pref.i("MIRROR_SCALE", 0);
+	Pref<BooleanSupplier> MIRROR_DEBUG = Pref.b("MIRROR_DEBUG", true);
 	Pref<LongSupplier> CHECK_UPDATES_STAMP = Pref.l("CHECK_UPDATES_STAMP", 0);
 	Pref<BooleanSupplier> SYS_BARS_ON_VIDEO_TOUCH = Pref.b("SYS_BARS_ON_VIDEO_TOUCH", false);
 	Pref<BooleanSupplier> LANDSCAPE_VIDEO = Pref.b("LANDSCAPE_VIDEO", false);

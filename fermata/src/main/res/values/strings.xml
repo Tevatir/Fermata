@@ -414,4 +414,7 @@
     <string name="mirror_scale_stretch">Stretch (fill screen)</string>
     <string name="mirror_scale_crop">Zoom (fill screen, edges cut)</string>
     <string name="mirror_settings">Car screen (Mirror)</string>
+    <string name="mirror_scale_fitcar">Fit to car screen (phone resolution changes while mirroring)</string>
+    <string name="mirror_debug">Show diagnostic box</string>
+    <string name="mirror_debug_sub">Show or hide the communication and command info box on the mirror screen</string>
 </resources>

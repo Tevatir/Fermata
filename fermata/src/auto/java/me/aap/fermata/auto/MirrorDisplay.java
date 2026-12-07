@@ -81,7 +81,8 @@ import me.aap.utils.log.Log;
 import me.aap.utils.ui.UiUtils;
 
 public class MirrorDisplay {
-	private static final boolean FIT_TO_CAR = false;
+	/** Ayar degeri 3: telefonun ekran boyutunu ayna surerken arac ekranina esitle. */
+	private static final int MODE_FIT_TO_CAR = 3;
 	private static final boolean TOUCH_UPSTREAM = true;
 	private static final int OVERLAY_FLAGS =
 			FLAG_NOT_FOCUSABLE | FLAG_KEEP_SCREEN_ON | FLAG_DISMISS_KEYGUARD | FLAG_TURN_SCREEN_ON |
@@ -161,17 +162,31 @@ public class MirrorDisplay {
 
 	private me.aap.utils.pref.PreferenceStore.Listener scaleListener;
 
+	static int mirrorMode() {
+		return FermataApplication.get().getPreferenceStore().getIntPref(MainActivityPrefs.MIRROR_SCALE);
+	}
+
+	/** Cizici (OpenGL) modlarinda yuzeye Canvas ile yazilamaz: yuzey CPU'ya baglanir ve EGL kurulamaz. */
+	static boolean glMode() {
+		int m = mirrorMode();
+		return (m == MirrorRenderer.MODE_STRETCH) || (m == MirrorRenderer.MODE_CROP);
+	}
+
 	/** Ekran yansitma olcusu ayari degisince aynayi kapatmadan uygula. */
 	private void listenScale(FermataApplication app) {
 		if (scaleListener != null) return;
 		scaleListener = (store, prefs) -> {
+			if (prefs.contains(MainActivityPrefs.MIRROR_DEBUG)) dbg(lastMsg);
 			if (!prefs.contains(MainActivityPrefs.MIRROR_SCALE)) return;
 			app.getHandler().post(() -> {
 				var c = this.sc;
-				if ((c == null) || !session.isDoneNotFailed()) return;
+				if (c == null) return;
 				try {
-					session.getOrThrow().setSurface(c);
+					if (mirrorMode() == MODE_FIT_TO_CAR) fitToCar(app);
+					else DisplaySize.restore(app);
 					lMetrics = pMetrics = null;
+					app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 1500);
+					if (session.isDoneNotFailed()) session.getOrThrow().setSurface(c);
 				} catch (Throwable err) {
 					Log.e(err, "Failed to apply mirror scale");
 				}
@@ -265,6 +280,9 @@ public class MirrorDisplay {
 		app.getHandler().post(() -> {
 			var o = overlay;
 			if (o == null) return;
+			boolean show = app.getPreferenceStore().getBooleanPref(MainActivityPrefs.MIRROR_DEBUG);
+			o.dbgView.setVisibility(show ? android.view.View.VISIBLE : android.view.View.GONE);
+			if (!show) return;
 			o.dbgView.setText("kaynak=" + src + "\ntikla=" + nClick + " kaydir=" + nScroll +
 			" dokunus=" + nMotion + " erisilebilirlik=" +
 					(AccessibilityEventDispatcherService.isConnected() ? "bagli" : "YOK") + "\n" + lastMsg +
@@ -487,6 +505,7 @@ public class MirrorDisplay {
 		var mode = sc.getWidth() > sc.getHeight() ? 1 : 2;
 
 		listenScale(app);
+		dbg(lastMsg);
 		boolean resumed = app.isMirroringMode();
 		dimScreen(app);
 		disableAccelRotation(app);
@@ -537,8 +556,7 @@ public class MirrorDisplay {
 
 	/** Telefon ekranini arac ekraninin olcusune getir, boylece goruntu tum ekrani kaplar. */
 	private void fitToCar(FermataApplication app) {
-		// Gecici olarak kapali: ekran boyutu degistirince arac ekrani dolmadi ve dokunma bozuldu.
-		if (!FIT_TO_CAR) return;
+		if (mirrorMode() != MODE_FIT_TO_CAR) return;
 		var sc = this.sc;
 		if (sc == null) return;
 		if (DisplaySize.apply(app, sc.getWidth(), sc.getHeight(), sc.getDpi())) {
@@ -653,6 +671,7 @@ public class MirrorDisplay {
 	}
 
 	private static void drawMsg(SurfaceContainer sc, @StringRes int msg) {
+		if (glMode()) return;
 		try {
 			var surface = sc.getSurface();
 			if (surface == null) return;
@@ -922,8 +941,8 @@ public class MirrorDisplay {
 			bar.addView(homeBtn, lp);
 			var blp = new FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-					android.view.Gravity.BOTTOM | android.view.Gravity.END);
-			blp.setMargins(0, 0, (int) (8 * d), (int) (8 * d));
+					android.view.Gravity.TOP | android.view.Gravity.END);
+			blp.setMargins(0, (int) (8 * d), (int) (8 * d), 0);
 			addView(bar, blp);
 		}
 

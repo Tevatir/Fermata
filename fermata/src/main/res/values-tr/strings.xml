@@ -408,4 +408,7 @@
     <string name="mirror_scale_stretch">Ger (ekranı tam doldur)</string>
     <string name="mirror_scale_crop">Yakınlaştır (tam doldur, kenarlar kırpılır)</string>
     <string name="mirror_settings">Araç ekranı (Ayna)</string>
+    <string name="mirror_scale_fitcar">Araç ekranına uydur (telefon çözünürlüğü ayna sırasında değişir)</string>
+    <string name="mirror_debug">Tanı kutusunu göster</string>
+    <string name="mirror_debug_sub">Ayna ekranındaki iletişim ve komut bilgisi kutusunu aç / kapat</string>
 </resources>
