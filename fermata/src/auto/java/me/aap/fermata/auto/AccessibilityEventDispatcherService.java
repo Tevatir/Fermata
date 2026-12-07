@@ -198,6 +198,9 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	}
 
 	// Tek parmak: dokunus parmak kalkinca tek parca hareket olarak gonderilir (zincirleme yok).
+	private static final float TAP_SLOP = 28f;
+	private boolean moved;
+
 	@RequiresApi(api = VERSION_CODES.O)
 	private boolean singleTouch(MotionEvent e, int action) {
 		var x = Math.max(0f, e.getX());
@@ -208,14 +211,24 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 			startX = x;
 			startY = y;
 			touching = true;
+			moved = false;
 		} else if (!touching) {
 			return true;
 		} else if (action == ACTION_MOVE) {
 			touch.lineTo(x, y);
+			if (Math.hypot(x - startX, y - startY) > TAP_SLOP) moved = true;
 		} else if (action == ACTION_UP) {
 			touching = false;
-			var dur = Math.max(40L,
-					Math.min(e.getEventTime() - e.getDownTime(), getMaxGestureDuration()));
+			long real = e.getEventTime() - e.getDownTime();
+			if (!moved && (real < 350L)) {
+				// Kisa dokunus: parmak titremesi surukleme sanilmasin, tek noktada ve hizli gonder
+				var tap = new Path();
+				tap.moveTo(startX, startY);
+				target = "dokun " + (int) startX + "," + (int) startY;
+				addStroke(new StrokeDescription(tap, 0L, 10L, false));
+				return dispatch();
+			}
+			var dur = Math.max(40L, Math.min(real, getMaxGestureDuration()));
 			target = (int) startX + "," + (int) startY + " > " + (int) x + "," + (int) y + " " + dur + "ms";
 			addStroke(new StrokeDescription(touch, 0L, dur, false));
 			return dispatch();

@@ -337,14 +337,22 @@ public class MirrorDisplay {
 	private int navHit(EventDispatcher d) {
 		var o = overlay;
 		if (o == null) return 0;
-		float px = dx, py = dy;
+		float px = screenX(d), py = screenY(d);
+		return hit(o.backBtn, px, py) ? 1 : hit(o.homeBtn, px, py) ? 2 : hit(o.dragBtn, px, py) ? 3 : 0;
+	}
+
+	private float screenX(EventDispatcher d) {
 		var a = d.getActivity();
-		if (a != null) {
-			a.getWindow().getDecorView().getLocationOnScreen(loc);
-			px += loc[0];
-			py += loc[1];
-		}
-		return hit(o.backBtn, px, py) ? 1 : hit(o.homeBtn, px, py) ? 2 : 0;
+		if (a == null) return dx;
+		a.getWindow().getDecorView().getLocationOnScreen(loc);
+		return dx + loc[0];
+	}
+
+	private float screenY(EventDispatcher d) {
+		var a = d.getActivity();
+		if (a == null) return dy;
+		a.getWindow().getDecorView().getLocationOnScreen(loc);
+		return dy + loc[1];
 	}
 
 	private static boolean hit(android.view.View v, float x, float y) {
@@ -367,6 +375,19 @@ public class MirrorDisplay {
 			d = translate(e.getX(), e.getY());
 			if (d == null) return false;
 			if (action == MotionEvent.ACTION_DOWN) navPressed = navHit(d);
+			if (navPressed == 3) {
+				// Surukleme tutamagi: Geri/Ana ekran cubugunu parmakla tasi
+				var o = overlay;
+				if ((o != null) && (action == MotionEvent.ACTION_MOVE || action == MotionEvent.ACTION_DOWN)) {
+					float px = screenX(d), py = screenY(d);
+					FermataApplication.get().getHandler().post(() -> o.placeBar(
+							(int) (px - o.dragBtn.getWidth() / 2f), (int) (py - o.bar.getHeight() / 2f)));
+				} else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+					navPressed = 0;
+					if (o != null) FermataApplication.get().getHandler().post(o::saveBar);
+				}
+				return true;
+			}
 			if (navPressed != 0) {
 				if (action == MotionEvent.ACTION_UP) {
 					int b = navPressed;
@@ -966,6 +987,9 @@ public class MirrorDisplay {
 		final android.widget.TextView dbgView;
 		android.widget.TextView backBtn;
 		android.widget.TextView homeBtn;
+		android.widget.TextView dragBtn;
+		android.widget.LinearLayout bar;
+		FrameLayout.LayoutParams barLp;
 
 		public Overlay(@NonNull Context context) {
 			super(context);
@@ -982,21 +1006,63 @@ public class MirrorDisplay {
 
 			// Her zaman gorunen Geri / Ana ekran dugmeleri (dokunma MirrorDisplay.navHit ile yakalanir)
 			float d = context.getResources().getDisplayMetrics().density;
-			var bar = new android.widget.LinearLayout(context);
+			bar = new android.widget.LinearLayout(context);
 			bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+			dragBtn = navButton(context, "\u2630", d);
+			bar.addView(dragBtn);
 			backBtn = navButton(context, "\u25C0  Geri", d);
 			homeBtn = navButton(context, "\u2302  Ana ekran", d);
-			bar.addView(backBtn);
 			var lp = new android.widget.LinearLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
 			lp.leftMargin = (int) (6 * d);
-			bar.addView(homeBtn, lp);
-			var blp = new FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+			bar.addView(backBtn, lp);
+			var lp2 = new android.widget.LinearLayout.LayoutParams(lp);
+			bar.addView(homeBtn, lp2);
+			barLp = new FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-					android.view.Gravity.TOP | android.view.Gravity.END);
-			blp.setMargins(0, (int) (8 * d), (int) (8 * d), 0);
-			addView(bar, blp);
+					android.view.Gravity.TOP | android.view.Gravity.START);
+			barLp.setMargins(-10000, 0, 0, 0); // ilk yerlesimde onSizeChanged ayarlar
+			addView(bar, barLp);
+		}
+
+		/** Kayitli konum (ekran orani) varsa oraya, yoksa sag uste yerlestir. */
+		@Override
+		protected void onSizeChanged(int w, int h, int ow, int oh) {
+			super.onSizeChanged(w, h, ow, oh);
+			if ((w == 0) || (h == 0)) return;
+			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
+			float d = getResources().getDisplayMetrics().density;
+			float fx = -1, fy = -1;
+			try {
+				var p = getContext().getSharedPreferences("mirror_nav", Context.MODE_PRIVATE);
+				fx = p.getFloat("fx", -1f);
+				fy = p.getFloat("fy", -1f);
+			} catch (Exception ignore) {
+			}
+			int x = (fx >= 0) ? (int) (fx * w) : w - bar.getMeasuredWidth() - (int) (8 * d);
+			int y = (fy >= 0) ? (int) (fy * h) : (int) (8 * d);
+			placeBar(x, y);
+		}
+
+		void placeBar(int x, int y) {
+			int w = getWidth(), h = getHeight();
+			int bw = Math.max(bar.getWidth(), bar.getMeasuredWidth());
+			int bh = Math.max(bar.getHeight(), bar.getMeasuredHeight());
+			barLp.leftMargin = Math.max(0, Math.min(x, Math.max(0, w - bw)));
+			barLp.topMargin = Math.max(0, Math.min(y, Math.max(0, h - bh)));
+			bar.setLayoutParams(barLp);
+		}
+
+		void saveBar() {
+			int w = getWidth(), h = getHeight();
+			if ((w == 0) || (h == 0)) return;
+			try {
+				getContext().getSharedPreferences("mirror_nav", Context.MODE_PRIVATE).edit()
+						.putFloat("fx", (float) barLp.leftMargin / w)
+						.putFloat("fy", (float) barLp.topMargin / h).apply();
+			} catch (Exception ignore) {
+			}
 		}
 
 		private static android.widget.TextView navButton(Context ctx, String text, float d) {
