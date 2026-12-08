@@ -1,1 +1,1 @@
-Surum notu 2026-12-07: surukle-birak Geri/Ana ekran cubugu, hizli dokunma, buyuk ayarlar
+Surum notu 2026-12-08: simge boyutu ayari, esit boyutlu ayarlar
