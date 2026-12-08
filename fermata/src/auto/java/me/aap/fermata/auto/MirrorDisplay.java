@@ -177,6 +177,10 @@ public class MirrorDisplay {
 		if (scaleListener != null) return;
 		scaleListener = (store, prefs) -> {
 			if (prefs.contains(MainActivityPrefs.MIRROR_DEBUG)) dbg(lastMsg);
+			if (prefs.contains(MainActivityPrefs.MIRROR_DENSITY) && (mirrorMode() == MODE_FIT_TO_CAR)) {
+				app.getHandler().post(() -> fitToCar(app));
+				return;
+			}
 			if (!prefs.contains(MainActivityPrefs.MIRROR_SCALE)) return;
 			app.getHandler().post(() -> {
 				var c = this.sc;
@@ -582,7 +586,10 @@ public class MirrorDisplay {
 		if (mirrorMode() != MODE_FIT_TO_CAR) return;
 		var sc = this.sc;
 		if (sc == null) return;
-		if (DisplaySize.apply(app, sc.getWidth(), sc.getHeight(), sc.getDpi())) {
+		int step = app.getPreferenceStore().getIntPref(MainActivityPrefs.MIRROR_DENSITY);
+		float[] mult = {1f, 1.25f, 1.5f, 1.75f, 2f};
+		int dpi = Math.round(sc.getDpi() * mult[Math.max(0, Math.min(step, mult.length - 1))]);
+		if (DisplaySize.apply(app, sc.getWidth(), sc.getHeight(), dpi)) {
 			// Boyut zaten arac ekrani seklinde: dondurme olmasin
 			try {
 				var cr = app.getContentResolver();

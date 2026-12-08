@@ -417,4 +417,10 @@
     <string name="mirror_scale_fitcar">Fit to car screen (phone resolution changes while mirroring)</string>
     <string name="mirror_debug">Show diagnostic box</string>
     <string name="mirror_debug_sub">Show or hide the communication and command info box on the mirror screen</string>
+    <string name="mirror_density">Icon and text size (Fit to car screen mode)</string>
+    <string name="mirror_density_0">Automatic</string>
+    <string name="mirror_density_1">Large (125%)</string>
+    <string name="mirror_density_2">Larger (150%)</string>
+    <string name="mirror_density_3">Very large (175%)</string>
+    <string name="mirror_density_4">Largest (200%)</string>
 </resources>

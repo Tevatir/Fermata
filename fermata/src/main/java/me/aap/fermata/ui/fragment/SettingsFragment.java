@@ -329,6 +329,17 @@ public class SettingsFragment extends MainActivityFragment
 				o.values = new int[]{R.string.mirror_scale_fit, R.string.mirror_scale_stretch,
 						R.string.mirror_scale_crop, R.string.mirror_scale_fitcar};
 			});
+			aynaSet.addListPref(o -> {
+				o.store = a.getPrefs();
+				o.pref = MainActivityPrefs.MIRROR_DENSITY;
+				o.title = R.string.mirror_density;
+				o.subtitle = R.string.string_format;
+				o.formatSubtitle = true;
+				o.removeDefault = false;
+				o.highlight = true;
+				o.values = new int[]{R.string.mirror_density_0, R.string.mirror_density_1,
+						R.string.mirror_density_2, R.string.mirror_density_3, R.string.mirror_density_4};
+			});
 			aynaSet.addBooleanPref(o -> {
 				o.store = a.getPrefs();
 				o.pref = MainActivityPrefs.MIRROR_DEBUG;

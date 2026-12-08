@@ -411,4 +411,10 @@
     <string name="mirror_scale_fitcar">Araç ekranına uydur (telefon çözünürlüğü ayna sırasında değişir)</string>
     <string name="mirror_debug">Tanı kutusunu göster</string>
     <string name="mirror_debug_sub">Ayna ekranındaki iletişim ve komut bilgisi kutusunu aç / kapat</string>
+    <string name="mirror_density">Simge ve yazı boyutu (Araç ekranına uydur modu)</string>
+    <string name="mirror_density_0">Otomatik</string>
+    <string name="mirror_density_1">Büyük (%125)</string>
+    <string name="mirror_density_2">Daha büyük (%150)</string>
+    <string name="mirror_density_3">Çok büyük (%175)</string>
+    <string name="mirror_density_4">En büyük (%200)</string>
 </resources>
