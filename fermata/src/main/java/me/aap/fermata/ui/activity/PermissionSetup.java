@@ -196,7 +196,7 @@ public final class PermissionSetup {
 			case FULL_SCREEN:
 				return DisplaySize.canForce(ctx);
 			case TOUCH_SERVICE:
-				return ShellTouch.isConnected();
+				return !ShellTouch.enabled() || ShellTouch.isConnected();
 			case ACCESSIBILITY:
 				return isAccessibilityEnabled(ctx);
 			case WRITE_SETTINGS:

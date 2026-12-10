@@ -342,6 +342,13 @@ public class SettingsFragment extends MainActivityFragment
 			});
 			aynaSet.addBooleanPref(o -> {
 				o.store = a.getPrefs();
+				o.pref = MainActivityPrefs.MIRROR_FAST_TOUCH;
+				o.title = R.string.mirror_fast_touch;
+				o.subtitle = R.string.mirror_fast_touch_sub;
+				o.highlight = true;
+			});
+			aynaSet.addBooleanPref(o -> {
+				o.store = a.getPrefs();
 				o.pref = MainActivityPrefs.MIRROR_DEBUG;
 				o.title = R.string.mirror_debug;
 				o.subtitle = R.string.mirror_debug_sub;

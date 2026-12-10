@@ -417,4 +417,6 @@
     <string name="mirror_density_2">Daha büyük (%150)</string>
     <string name="mirror_density_3">Çok büyük (%175)</string>
     <string name="mirror_density_4">En büyük (%200)</string>
+    <string name="mirror_fast_touch">Hızlı dokunma servisi (deneysel)</string>
+    <string name="mirror_fast_touch_sub">Kablosuz hata ayıklama gerektirir. Kapalıyken dokunma erişilebilirlik servisiyle çalışır.</string>
 </resources>

@@ -57,6 +57,7 @@ public interface MainActivityPrefs
 	Pref<IntSupplier> MIRROR_SCALE = Pref.i("MIRROR_SCALE", 0);
 	Pref<BooleanSupplier> MIRROR_DEBUG = Pref.b("MIRROR_DEBUG", true);
 	Pref<IntSupplier> MIRROR_DENSITY = Pref.i("MIRROR_DENSITY", 0);
+	Pref<BooleanSupplier> MIRROR_FAST_TOUCH = Pref.b("MIRROR_FAST_TOUCH", false);
 	Pref<LongSupplier> CHECK_UPDATES_STAMP = Pref.l("CHECK_UPDATES_STAMP", 0);
 	Pref<BooleanSupplier> SYS_BARS_ON_VIDEO_TOUCH = Pref.b("SYS_BARS_ON_VIDEO_TOUCH", false);
 	Pref<BooleanSupplier> LANDSCAPE_VIDEO = Pref.b("LANDSCAPE_VIDEO", false);

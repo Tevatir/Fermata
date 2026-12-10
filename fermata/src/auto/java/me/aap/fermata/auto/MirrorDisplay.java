@@ -333,7 +333,11 @@ public class MirrorDisplay {
 					" HATA: " + Session.rendererError) : "ara " + rr.getSrcWidth() + "x" + rr.getSrcHeight() +
 					" mod" + rr.mode;
 		}
-		return "yon istegi=" + DisplaySize.orientationResult + "\nolcu ayari=" + mode + " arac=" + ((c == null) ? "?" : c.getWidth() + "x" + c.getHeight()) +
+		var rs = new Point();
+		((WindowManager) FermataApplication.get().getSystemService(WINDOW_SERVICE)).getDefaultDisplay()
+				.getRealSize(rs);
+		return "telefon ekrani=" + rs.x + "x" + rs.y + " hizli dokunma=" +
+				(ShellTouch.enabled() ? "acik" : "kapali") + "\nolcu ayari=" + mode + " arac=" + ((c == null) ? "?" : c.getWidth() + "x" + c.getHeight()) +
 				" " + r;
 	}
 
@@ -531,7 +535,6 @@ public class MirrorDisplay {
 
 		listenScale(app);
 		listenRotation(app);
-		DisplaySize.ignoreOrientationRequest(app, true);
 		dbg(lastMsg);
 		boolean resumed = app.isMirroringMode();
 		dimScreen(app);

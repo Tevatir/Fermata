@@ -423,4 +423,6 @@
     <string name="mirror_density_2">Larger (150%)</string>
     <string name="mirror_density_3">Very large (175%)</string>
     <string name="mirror_density_4">Largest (200%)</string>
+    <string name="mirror_fast_touch">Fast touch service (experimental)</string>
+    <string name="mirror_fast_touch_sub">Needs wireless debugging. When off, touch works through the accessibility service.</string>
 </resources>

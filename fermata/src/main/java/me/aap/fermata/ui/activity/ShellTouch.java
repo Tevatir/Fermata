@@ -39,6 +39,15 @@ public final class ShellTouch {
 		return conn != null;
 	}
 
+	/** Hizli dokunma servisi ayarlardan acildi mi? Varsayilan kapali: dokunma erisilebilirlikle calisir. */
+	public static boolean enabled() {
+		return me.aap.fermata.FermataApplication.get().getPreferenceStore()
+				.getBooleanPref(MainActivityPrefs.MIRROR_FAST_TOUCH);
+	}
+
+	/** Servis dokunmayi reddederse bir sure kullanilmaz; dokunma erisilebilirlige duser. */
+	private static volatile long blockedUntil;
+
 	/**
 	 * WRITE_SECURE_SETTINGS verilmisse kablosuz hata ayiklamayi uygulama kendisi acar.
 	 * Telefon agi degistirince Android bunu kapatir; boylece her seferinde elle acmak gerekmez.
@@ -69,6 +78,8 @@ public final class ShellTouch {
 
 	/** Non blocking. Returns true if the service is connected, otherwise tries to get it. */
 	public static synchronized boolean prepare(Context ctx) {
+		if (!enabled()) return false;
+		if (System.currentTimeMillis() < blockedUntil) return false;
 		if (conn != null) return true;
 		long now = System.currentTimeMillis();
 		if (connecting || (now - lastTry < 5000)) return false;
@@ -93,6 +104,7 @@ public final class ShellTouch {
 			String line = action + " " + (int) x + " " + (int) y;
 			try {
 				String r = c.send(line);
+				if (!r.equals("ok")) blockedUntil = System.currentTimeMillis() + 120000;
 				if (!action.equals("m") || !r.equals("ok")) result.accept("servis: " + line + " -> " + r);
 			} catch (Exception ex) {
 				Log.e(ex, "Touch service lost");
