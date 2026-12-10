@@ -290,7 +290,7 @@ public class MirrorDisplay {
 			o.dbgView.setText("kaynak=" + src + "\ntikla=" + nClick + " kaydir=" + nScroll +
 			" dokunus=" + nMotion + " erisilebilirlik=" +
 					(AccessibilityEventDispatcherService.isConnected() ? "bagli" : "YOK") + "\n" + lastMsg +
-					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture + "\n" + scaleInfo());
+					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture + "\n" + AccessibilityEventDispatcherService.stats() + "\n" + scaleInfo());
 		});
 	}
 
@@ -1006,7 +1006,7 @@ public class MirrorDisplay {
 			dbgView = new android.widget.TextView(context);
 			dbgView.setTextColor(Color.WHITE);
 			dbgView.setBackgroundColor(0xCC000000);
-			dbgView.setTextSize(14f);
+			dbgView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 28f);
 			dbgView.setPadding(16, 10, 16, 10);
 			dbgView.setText("tani kutusu");
 			addView(dbgView, new FrameLayout.LayoutParams(

@@ -41,6 +41,14 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	private static AccessibilityEventDispatcherService instance;
 	static volatile String lastGesture = "-";
 	static volatile Runnable onResult;
+	static volatile int gSent, gDone, gCancel;
+	static volatile long lastDoneAt;
+
+	static String stats() {
+		long age = (lastDoneAt == 0) ? -1 : (android.os.SystemClock.uptimeMillis() - lastDoneAt) / 1000;
+		return "gonderilen=" + gSent + " tamam=" + gDone + " iptal=" + gCancel + " son tamam=" +
+				((age < 0) ? "-" : age + "sn once");
+	}
 	private static String target = "";
 	private final Path touch = new Path();
 	private boolean touching;
@@ -48,11 +56,14 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	private static final GestureResultCallback CB = new GestureResultCallback() {
 		@Override
 		public void onCompleted(GestureDescription g) {
+			gDone++;
+			lastDoneAt = android.os.SystemClock.uptimeMillis();
 			report("tamamlandi");
 		}
 
 		@Override
 		public void onCancelled(GestureDescription g) {
+			gCancel++;
 			report("IPTAL edildi");
 		}
 	};
@@ -300,6 +311,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		var g = gb.build();
 		gb = null;
 		boolean ok = dispatchGesture(g, CB, null);
+		gSent++;
 		lastGesture = (ok ? "gonderildi, sonuc bekleniyor " : "REDDEDILDI ") + target;
 		return ok;
 	}
