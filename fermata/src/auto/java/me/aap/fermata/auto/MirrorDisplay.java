@@ -488,6 +488,7 @@ public class MirrorDisplay {
 	private int brightnessMode = -1;
 
 	private void dimScreen(Context ctx) {
+		DisplaySize.saveBrightness(ctx);
 		try {
 			var cr = ctx.getContentResolver();
 			if (brightnessMode == -1) {
@@ -508,6 +509,7 @@ public class MirrorDisplay {
 	}
 
 	private void restoreBrightness(Context ctx) {
+		DisplaySize.restoreBrightness(ctx);
 		if (brightness > 0) setBrightness(ctx, brightness);
 		brightness = -1; // bir sonraki karartmada guncel degeri tekrar oku
 		if (brightnessMode != -1) {

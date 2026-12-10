@@ -148,4 +148,30 @@ public final class DisplaySize {
 	private static SharedPreferences prefs(Context ctx) {
 		return ctx.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
 	}
+
+	/** Karartmadan once asil parlakligi kalici kaydeder; surec olse bile geri verilebilir. */
+	public static void saveBrightness(android.content.Context ctx) {
+		try {
+			var p = ctx.getSharedPreferences("mirror_dim", android.content.Context.MODE_PRIVATE);
+			if (p.contains("br")) return; // zaten kayitli: karartilmis degeri asil sanma
+			var cr = ctx.getContentResolver();
+			int br = android.provider.Settings.System.getInt(cr, android.provider.Settings.System.SCREEN_BRIGHTNESS, -1);
+			int mode = android.provider.Settings.System.getInt(cr, android.provider.Settings.System.SCREEN_BRIGHTNESS_MODE, -1);
+			p.edit().putInt("br", (br > 1) ? br : 150).putInt("mode", mode).commit();
+		} catch (Exception ignored) {
+		}
+	}
+
+	public static void restoreBrightness(android.content.Context ctx) {
+		try {
+			var p = ctx.getSharedPreferences("mirror_dim", android.content.Context.MODE_PRIVATE);
+			if (!p.contains("br")) return;
+			var cr = ctx.getContentResolver();
+			android.provider.Settings.System.putInt(cr, android.provider.Settings.System.SCREEN_BRIGHTNESS, p.getInt("br", 150));
+			int mode = p.getInt("mode", -1);
+			if (mode != -1) android.provider.Settings.System.putInt(cr, android.provider.Settings.System.SCREEN_BRIGHTNESS_MODE, mode);
+			p.edit().clear().commit();
+		} catch (Exception ignored) {
+		}
+	}
 }

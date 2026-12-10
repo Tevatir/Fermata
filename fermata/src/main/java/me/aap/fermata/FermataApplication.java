@@ -45,7 +45,10 @@ public class FermataApplication extends NetSplitCompatApp {
 	public void onCreate() {
 		super.onCreate();
 		// Uygulama ayna sirasinda kapandiysa telefon ekranini eski haline dondur
-		if (BuildConfig.AUTO) me.aap.fermata.util.DisplaySize.restore(this);
+		if (BuildConfig.AUTO) {
+			me.aap.fermata.util.DisplaySize.restore(this);
+			me.aap.fermata.util.DisplaySize.restoreBrightness(this);
+		}
 		vfsManager = new FermataVfsManager();
 		bitmapCache = new BitmapCache();
 	}
