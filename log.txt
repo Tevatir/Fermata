@@ -1,0 +1,37 @@
+== Dil: Turkce
+Dil: tr-TR
+== Emulatorun sakinlesmesini bekle
+== Kurulum: apk/APK-2.0.2-5bce15c-tevatir-master/fermata-2.0.2-5bce15c-auto-release-universal.apk (me.aap.fermata.auto.tevatir)
+Performing Streamed Install
+Success
+== Uygulamayi ac
+  bash arg: -p
+  bash arg: me.aap.fermata.auto.tevatir
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, me.aap.fermata.auto.tevatir, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "me.aap.fermata.auto.tevatir"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="me.aap.fermata.auto.tevatir"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=42ms (0ms mobile, 0ms wifi, 42ms not connected)
+shot 01-acilis
+== Izin sihirbazi: her adimin goruntusunu al, 'Simdi degil' ile gec
+NOT VISIBLE: ['Adım', 'Step']
+shot 03-ana-ekran
+== TV bolumu
+NOT FOUND: ['TV', 'Televizyon']
+shot 04-tv-kaynaklar
+== Turk TV Kanallari
+NOT FOUND: ['Türk TV']
+== Turk Radyolari
+NOT FOUND: ['TV', 'Televizyon']
+NOT FOUND: ['Türk Radyo']
+== Uygulama hala calisiyor mu?
+UYGULAMA CALISIYOR
+== Bitti
