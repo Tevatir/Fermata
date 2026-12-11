@@ -557,6 +557,8 @@ public class MirrorDisplay {
 				var lp =
 						new WindowManager.LayoutParams(MATCH_PARENT, MATCH_PARENT, TYPE_APPLICATION_OVERLAY,
 								OVERLAY_FLAGS, PixelFormat.TRANSPARENT);
+				// Android 12+: dokunulmaz katman %80'den opak ise altindaki uygulamaya dokunmalar engellenir
+				lp.alpha = 0.8f;
 				// Tum uygulamalarin ustundeki katman: telefonu arac ekraninin yonunde tut
 				// (uygulama dik istese bile arac goruntusu dikey/yatay degismesin)
 				lp.screenOrientation = (sc.getWidth() > sc.getHeight()) ?
