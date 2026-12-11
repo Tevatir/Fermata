@@ -83,7 +83,6 @@ import me.aap.utils.ui.UiUtils;
 public class MirrorDisplay {
 	/** Ayar degeri 3: telefonun ekran boyutunu ayna surerken arac ekranina esitle. */
 	private static final int MODE_FIT_TO_CAR = 3;
-	private static final boolean TOUCH_UPSTREAM = true;
 	private static final int OVERLAY_FLAGS =
 			FLAG_NOT_FOCUSABLE | FLAG_KEEP_SCREEN_ON | FLAG_DISMISS_KEYGUARD | FLAG_TURN_SCREEN_ON |
 					FLAG_SHOW_WHEN_LOCKED | FLAG_NOT_TOUCHABLE | FLAG_WATCH_OUTSIDE_TOUCH;
@@ -826,8 +825,7 @@ public class MirrorDisplay {
 			final Point size = new Point();
 			defaultDisplay.getRealSize(size);
 			var r = session.getOrThrow().renderer;
-			// TOUCH_UPSTREAM: dokunma, renderer ara goruntusunu atlayip upstream esleme ile yapilir (test).
-			if ((r == null) || TOUCH_UPSTREAM) {
+			if (r == null) {
 				m = new Metrics(size.x, size.y, sc.getWidth(), sc.getHeight());
 			} else {
 				// arac -> ara goruntu (secilen olcu) -> telefon (orani koruyarak)

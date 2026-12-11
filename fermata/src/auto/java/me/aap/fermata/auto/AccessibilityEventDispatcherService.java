@@ -209,7 +209,10 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	}
 
 	// Tek parmak: dokunus parmak kalkinca tek parca hareket olarak gonderilir (zincirleme yok).
-	private static final float TAP_SLOP = 28f;
+	// Telefon pikseli. Arac sallanirken parmak kayar; kucuk kayma dokunus sayilmali.
+	private static final float TAP_SLOP = 70f;
+	private static final long LONG_PRESS_MS = 600L;
+	private static final long TAP_MS = 60L;
 	private boolean moved;
 
 	@RequiresApi(api = VERSION_CODES.O)
@@ -231,12 +234,15 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		} else if (action == ACTION_UP) {
 			touching = false;
 			long real = e.getEventTime() - e.getDownTime();
-			if (!moved && (real < 350L)) {
-				// Kisa dokunus: parmak titremesi surukleme sanilmasin, tek noktada ve hizli gonder
+			if (!moved) {
+				// Parmak titremesi surukleme sanilmasin: tek noktada gonder. Bastirarak yapilan
+				// dokunus uzun basma olmasin; yalnizca 600 ms ustu uzun basmadir.
 				var tap = new Path();
 				tap.moveTo(startX, startY);
-				target = "dokun " + (int) startX + "," + (int) startY;
-				addStroke(new StrokeDescription(tap, 0L, 10L, false));
+				boolean hold = real >= LONG_PRESS_MS;
+				var tapDur = hold ? Math.min(real, getMaxGestureDuration()) : TAP_MS;
+				target = (hold ? "uzun bas " : "dokun ") + (int) startX + "," + (int) startY;
+				addStroke(new StrokeDescription(tap, 0L, tapDur, false));
 				return dispatch();
 			}
 			var dur = Math.max(40L, Math.min(real, getMaxGestureDuration()));
