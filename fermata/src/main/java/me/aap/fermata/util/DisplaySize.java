@@ -52,6 +52,8 @@ public final class DisplaySize {
 					Display.DEFAULT_DISPLAY, fw, fh);
 			setDensity(iwm, dpi);
 			prefs(ctx).edit().putBoolean(KEY_FORCED, true).apply();
+			// Dik calismak isteyen uygulamalar ekrani dondurmesin
+			ignoreOrientationRequest(ctx, true);
 			Log.i("Display size forced: ", fw, "x", fh, " dpi ", dpi);
 			return true;
 		} catch (Throwable err) {
@@ -90,6 +92,7 @@ public final class DisplaySize {
 	/** Ayna kapaninca: ekrani telefonun kendi ayarlarina dondur. */
 	public static void restore(Context ctx) {
 		if (!prefs(ctx).getBoolean(KEY_FORCED, false)) return;
+		ignoreOrientationRequest(ctx, false);
 		try {
 			Object iwm = iwm();
 			call(iwm, "clearForcedDisplaySize", new Class<?>[]{int.class}, Display.DEFAULT_DISPLAY);
