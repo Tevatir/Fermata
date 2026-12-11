@@ -60,6 +60,11 @@ public final class DisplaySize {
 		}
 	}
 
+	/** Ekran boyutu su an arac ekranina esitlenmis mi? */
+	public static boolean isForced(Context ctx) {
+		return prefs(ctx).getBoolean(KEY_FORCED, false);
+	}
+
 	/** Son "uygulamalarin yon istegini yoksay" denemesinin sonucu (tani kutusunda gosterilir). */
 	public static volatile String orientationResult = "yok";
 

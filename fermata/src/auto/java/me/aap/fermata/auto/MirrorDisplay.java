@@ -454,8 +454,10 @@ public class MirrorDisplay {
 	private static void disableAccelRotation(Context ctx) {
 		var a = EventDispatcher.get().getActivity();
 		var land = FermataApplication.get().isMirroringLandscape();
+		// Boyut arac ekranina esitlenmisse 0 derece zaten dogru yondur; 90 derece ekrani dik yapar
+		boolean forced = DisplaySize.isForced(ctx);
 		if (a != null) {
-			a.setRequestedOrientation(
+			a.setRequestedOrientation(forced ? ActivityInfo.SCREEN_ORIENTATION_NOSENSOR :
 					land ? SCREEN_ORIENTATION_SENSOR_LANDSCAPE : SCREEN_ORIENTATION_SENSOR_PORTRAIT);
 		}
 
@@ -466,7 +468,7 @@ public class MirrorDisplay {
 				if (v != -1) accel = v;
 			}
 			Settings.System.putInt(cr, ACCELEROMETER_ROTATION, 0);
-			Settings.System.putInt(cr, USER_ROTATION, land ? ROTATION_90 : ROTATION_0);
+			Settings.System.putInt(cr, USER_ROTATION, (land && !forced) ? ROTATION_90 : ROTATION_0);
 		} catch (Exception err) {
 			Log.e(err);
 		}
