@@ -138,6 +138,37 @@ public class MirrorDisplay {
 		if (--refCounter == 0) cleanUp();
 	}
 
+	/**
+	 * Arama vb. sonrasi arac ekrani geri gelince: telefon ekranini uyandir ve goruntuyu yeniden bagla.
+	 * Yuzey hic yok edilmemis olsa bile (ayna durmus, ekran sonmus) calisir.
+	 */
+	public void recover(@NonNull SurfaceContainer carSc) {
+		var app = FermataApplication.get();
+		try {
+			// Arama sirasinda ekran sonmus olabilir: uyandir (kilit ekrani ustunde de goruntu gelsin)
+			if (wakeLock != null) {
+				wakeLock.release();
+				wakeLock = null;
+			}
+			if (this.sc == null) {
+				setSurface(carSc);
+				return;
+			}
+			if (!session.isDoneNotFailed()) {
+				createSession();
+				return;
+			}
+			this.sc = carSc;
+			lMetrics = pMetrics = null;
+			session.getOrThrow().setSurface(carSc);
+			started();
+		} catch (Throwable err) {
+			Log.e(err, "Failed to recover mirror");
+			noSession();
+			createSession();
+		}
+	}
+
 	public void setSurface(@NonNull SurfaceContainer sc) {
 		var oldSc = this.sc;
 		if (oldSc == sc) return;
