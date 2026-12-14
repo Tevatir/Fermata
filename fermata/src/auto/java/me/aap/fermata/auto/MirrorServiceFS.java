@@ -9,6 +9,8 @@ import static androidx.core.graphics.drawable.IconCompat.createWithResource;
 import android.content.Intent;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleEventObserver;
 import androidx.car.app.AppManager;
 import androidx.car.app.CarAppService;
 import androidx.car.app.CarContext;
@@ -83,6 +85,17 @@ public class MirrorServiceFS extends CarAppService {
 		MirrorScreen(@NonNull CarContext ctx) {
 			super(ctx);
 			ctx.getCarService(AppManager.class).setSurfaceCallback(this);
+			// Telefon aramasi vb. sonrasi uygulama arac ekranina donunce aynayi yeniden kur
+			getLifecycle().addObserver((LifecycleEventObserver) (src, ev) -> {
+				if ((ev != Lifecycle.Event.ON_START) && (ev != Lifecycle.Event.ON_RESUME)) return;
+				Runnable r = () -> {
+					var c = MirrorServiceFS.sc;
+					if ((c != null) && (md != null)) md.recover(c);
+				};
+				handler.post(r);
+				handler.schedule(r, 1500);
+				handler.schedule(r, 4000);
+			});
 			Log.i("MirrorScreen created. API level: ", ctx.getCarAppApiLevel());
 		}
 
