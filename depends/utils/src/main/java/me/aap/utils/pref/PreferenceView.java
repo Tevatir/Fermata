@@ -125,8 +125,8 @@ public class PreferenceView extends ConstraintLayout {
 		TypedArray ta = ctx.obtainStyledAttributes(res, new int[]{android.R.attr.textSize});
 		boolean hl = (opts != null) && opts.highlight;
 		boolean title = (v == getTitleView());
-		// Butun ayarlar ayni boyutta; vurgulu olanlar sadece renkle ayrilir
-		float k = title ? 1.25f : 1.1f;
+		// Klasik Android ayarlar listesi: normal yazi boyutu, kart yok. Vurgulu olanlar yalniz renkle ayrilir.
+		float k = 1f;
 		v.setTextSize(COMPLEX_UNIT_PX, ta.getDimensionPixelSize(0, 0) * scale * k);
 		ta.recycle();
 		if (!bgSaved) {
@@ -135,23 +135,11 @@ public class PreferenceView extends ConstraintLayout {
 			origMinH = getMinimumHeight();
 			bgSaved = true;
 		}
-		float d = ctx.getResources().getDisplayMetrics().density;
-		if (hl) {
-			v.setTextColor(title ? 0xFFFFB74D : 0xFFFFE0B2);
-			if (title) v.setTypeface(v.getTypeface(), android.graphics.Typeface.BOLD);
-		} else {
-			v.setTextColor(textTint);
-		}
-		// Hepsi ayni yuvarlak koseli, bosluklu kart
-		var card = new android.graphics.drawable.GradientDrawable();
-		card.setColor(hl ? 0x33FF9800 : 0x1AFFFFFF);
-		card.setCornerRadius(16 * d);
-		card.setStroke(Math.max(1, (int) (1.5f * d)), hl ? 0x99FF9800 : 0x33FFFFFF);
-		setBackground(new android.graphics.drawable.InsetDrawable(card, (int) (10 * d), (int) (4 * d),
-				(int) (10 * d), (int) (4 * d)));
-		setPadding(origPad[0] + (int) (14 * d), origPad[1] + (int) (10 * d),
-				origPad[2] + (int) (14 * d), origPad[3] + (int) (10 * d));
-		setMinimumHeight(Math.max(origMinH, (int) (72 * d)));
+		if (hl && title) v.setTextColor(0xFFFFB74D);
+		else v.setTextColor(textTint);
+		if (getBackground() != origBg) setBackground(origBg);
+		setPadding(origPad[0], origPad[1], origPad[2], origPad[3]);
+		setMinimumHeight(origMinH);
 	}
 
 	private void setFooterTextAppearance(Context ctx, float scale) {
