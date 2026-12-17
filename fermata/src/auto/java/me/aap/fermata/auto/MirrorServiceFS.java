@@ -87,6 +87,7 @@ public class MirrorServiceFS extends CarAppService {
 			ctx.getCarService(AppManager.class).setSurfaceCallback(this);
 			// Telefon aramasi vb. sonrasi uygulama arac ekranina donunce aynayi yeniden kur
 			getLifecycle().addObserver((LifecycleEventObserver) (src, ev) -> {
+				MirrorDisplay.ev("yasam " + ev);
 				if ((ev != Lifecycle.Event.ON_START) && (ev != Lifecycle.Event.ON_RESUME)) return;
 				Runnable r = () -> {
 					var c = MirrorServiceFS.sc;
@@ -102,6 +103,7 @@ public class MirrorServiceFS extends CarAppService {
 		@Override
 		public void onSurfaceAvailable(@NonNull SurfaceContainer sc) {
 			if (sc.getSurface() == null) return;
+			MirrorDisplay.ev("yuzey geldi " + sc.getWidth() + "x" + sc.getHeight());
 			MirrorServiceFS.sc = sc;
 			md.src = "Tam Ekran (CarAppService)";
 			md.setSurface(sc);
@@ -111,6 +113,7 @@ public class MirrorServiceFS extends CarAppService {
 
 		@Override
 		public void onSurfaceDestroyed(@NonNull SurfaceContainer sc) {
+			MirrorDisplay.ev("yuzey yok edildi");
 			md.releaseSurface(MirrorServiceFS.sc);
 			MirrorServiceFS.sc = null;
 		}

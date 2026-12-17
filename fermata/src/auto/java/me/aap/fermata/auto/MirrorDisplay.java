@@ -146,6 +146,7 @@ public class MirrorDisplay {
 	 */
 	public void recover(@NonNull SurfaceContainer carSc) {
 		var app = FermataApplication.get();
+		ev("kurtarma: yuzey=" + (this.sc != null) + " oturum=" + session.isDoneNotFailed());
 		try {
 			// Arama sirasinda ekran sonmus olabilir: uyandir (kilit ekrani ustunde de goruntu gelsin)
 			if (wakeLock != null) {
@@ -233,6 +234,7 @@ public class MirrorDisplay {
 
 	public void releaseSurface(@NonNull SurfaceContainer sc) {
 		var oldSc = this.sc;
+		ev("yuzey birakildi (kayitli=" + (oldSc != null) + ")");
 		if (oldSc != sc) return;
 		this.sc = null;
 		lMetrics = pMetrics = null;
@@ -310,6 +312,26 @@ public class MirrorDisplay {
 		dbg(lastMsg);
 	}
 
+	private static final java.util.ArrayDeque<String> events = new java.util.ArrayDeque<>();
+
+	/** Olay kaydi: tani kutusunda son olaylar gorunur (arama sonrasi siyah ekran icin). */
+	static void ev(String s) {
+		synchronized (events) {
+			events.addLast(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(new java.util.Date()) +
+					" " + s);
+			while (events.size() > 8) events.removeFirst();
+		}
+		var r = ref;
+		var m = (r == null) ? null : r.get();
+		if (m != null) m.dbg(m.lastMsg);
+	}
+
+	private static String evText() {
+		synchronized (events) {
+			return "\n" + String.join("\n", events);
+		}
+	}
+
 	void dbg(String msg) {
 		lastMsg = msg;
 		var app = FermataApplication.get();
@@ -322,7 +344,7 @@ public class MirrorDisplay {
 			o.dbgView.setText("kaynak=" + src + "\ntikla=" + nClick + " kaydir=" + nScroll +
 			" dokunus=" + nMotion + " erisilebilirlik=" +
 					(AccessibilityEventDispatcherService.isConnected() ? "bagli" : "YOK") + "\n" + lastMsg +
-					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture + "\n" + AccessibilityEventDispatcherService.stats() + "\n" + scaleInfo());
+					"\nson hareket: " + AccessibilityEventDispatcherService.lastGesture + "\n" + AccessibilityEventDispatcherService.stats() + "\n" + scaleInfo() + evText());
 		});
 	}
 
@@ -583,6 +605,7 @@ public class MirrorDisplay {
 
 	private void started() {
 		if (sc == null) return;
+		ev("ayna basladi");
 		var app = FermataApplication.get();
 		var mode = sc.getWidth() > sc.getHeight() ? 1 : 2;
 
@@ -756,6 +779,7 @@ public class MirrorDisplay {
 	}
 
 	private void createSession() {
+		ev("oturum kuruluyor");
 		if (!session.isDone()) return;
 		var p = new Promise<Session>();
 		session = p;
@@ -954,6 +978,7 @@ public class MirrorDisplay {
 			var md = mdRef.get();
 			if (md == null) return;
 			Log.i("Media projection stopped");
+			ev("projeksiyon DURDU");
 			md.cleanUp();
 		}
 
