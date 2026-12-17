@@ -85,7 +85,9 @@ public class MirrorDisplay {
 	private static final int MODE_FIT_TO_CAR = 3;
 	private static final int OVERLAY_FLAGS =
 			FLAG_NOT_FOCUSABLE | FLAG_KEEP_SCREEN_ON | FLAG_DISMISS_KEYGUARD | FLAG_TURN_SCREEN_ON |
-					FLAG_SHOW_WHEN_LOCKED | FLAG_NOT_TOUCHABLE | FLAG_WATCH_OUTSIDE_TOUCH;
+					FLAG_SHOW_WHEN_LOCKED | FLAG_NOT_TOUCHABLE | FLAG_WATCH_OUTSIDE_TOUCH |
+					android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN |
+					android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;
 	private static WeakReference<MirrorDisplay> ref;
 	private final int[] loc = new int[2];
 	private final Display defaultDisplay;
@@ -376,7 +378,8 @@ public class MirrorDisplay {
 		var o = overlay;
 		if (o == null) return 0;
 		float px = screenX(d), py = screenY(d);
-		return hit(o.backBtn, px, py) ? 1 : hit(o.homeBtn, px, py) ? 2 : hit(o.dragBtn, px, py) ? 3 : 0;
+		return hit(o.backBtn, px, py) ? 1 : hit(o.homeBtn, px, py) ? 2 : hit(o.dragBtn, px, py) ? 3 :
+				hit(o.voiceBtn, px, py) ? 4 : 0;
 	}
 
 	private float screenX(EventDispatcher d) {
@@ -391,6 +394,16 @@ public class MirrorDisplay {
 		if (a == null) return dy;
 		a.getWindow().getDecorView().getLocationOnScreen(loc);
 		return dy + loc[1];
+	}
+
+	/** Mikrofon dugmesi: telefonun mikrofonuyla Turkce komut dinler (VoiceAssistant). */
+	private void startVoice() {
+		var h = FermataApplication.get().getHandler();
+		h.post(() -> {
+			var o = overlay;
+			if (o == null) return;
+			VoiceAssistant.start(o.getContext(), o::voiceStatus);
+		});
 	}
 
 	private static boolean hit(android.view.View v, float x, float y) {
@@ -418,8 +431,13 @@ public class MirrorDisplay {
 				var o = overlay;
 				if ((o != null) && (action == MotionEvent.ACTION_MOVE || action == MotionEvent.ACTION_DOWN)) {
 					float px = screenX(d), py = screenY(d);
-					FermataApplication.get().getHandler().post(() -> o.placeBar(
-							(int) (px - o.dragBtn.getWidth() / 2f), (int) (py - o.bar.getHeight() / 2f)));
+					FermataApplication.get().getHandler().post(() -> {
+						// Ekran koordinatini katman koordinatina cevir
+						var ol = new int[2];
+						o.getLocationOnScreen(ol);
+						o.placeBar((int) (px - ol[0] - o.dragBtn.getWidth() / 2f),
+								(int) (py - ol[1] - o.bar.getHeight() / 2f));
+					});
 				} else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
 					navPressed = 0;
 					if (o != null) FermataApplication.get().getHandler().post(o::saveBar);
@@ -432,6 +450,7 @@ public class MirrorDisplay {
 					navPressed = 0;
 					if (navHit(d) == b) {
 						if (b == 1) d.back();
+						else if (b == 4) startVoice();
 						else d.home();
 					}
 				} else if (action == MotionEvent.ACTION_CANCEL) {
@@ -591,6 +610,9 @@ public class MirrorDisplay {
 								OVERLAY_FLAGS, PixelFormat.TRANSPARENT);
 				// Android 12+: dokunulmaz katman %80'den opak ise altindaki uygulamaya dokunmalar engellenir
 				lp.alpha = 0.8f;
+				// Durum cubugu/kamera centigi altinda kalmasin: katman ekranin en ustunden baslasin
+				if (SDK_INT >= VERSION_CODES.P) lp.layoutInDisplayCutoutMode =
+						WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
 				// Tum uygulamalarin ustundeki katman: telefonu arac ekraninin yonunde tut
 				// (uygulama dik istese bile arac goruntusu dikey/yatay degismesin)
 				lp.screenOrientation = (sc.getWidth() > sc.getHeight()) ?
@@ -1033,6 +1055,8 @@ public class MirrorDisplay {
 		android.widget.TextView backBtn;
 		android.widget.TextView homeBtn;
 		android.widget.TextView dragBtn;
+		android.widget.TextView voiceBtn;
+		android.widget.TextView voiceMsg;
 		android.widget.LinearLayout bar;
 		FrameLayout.LayoutParams barLp;
 
@@ -1057,6 +1081,7 @@ public class MirrorDisplay {
 			bar.addView(dragBtn);
 			backBtn = navButton(context, "\u25C0  Geri", d);
 			homeBtn = navButton(context, "\u2302  Ana ekran", d);
+			voiceBtn = navButton(context, "\uD83C\uDFA4  Sesli komut", d);
 			var lp = new android.widget.LinearLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1064,12 +1089,34 @@ public class MirrorDisplay {
 			bar.addView(backBtn, lp);
 			var lp2 = new android.widget.LinearLayout.LayoutParams(lp);
 			bar.addView(homeBtn, lp2);
+			bar.addView(voiceBtn, new android.widget.LinearLayout.LayoutParams(lp));
+			voiceMsg = new android.widget.TextView(context);
+			voiceMsg.setTextColor(Color.WHITE);
+			voiceMsg.setTextSize(14f);
+			voiceMsg.setTypeface(Typeface.DEFAULT_BOLD);
+			voiceMsg.setBackgroundColor(0xCC000000);
+			voiceMsg.setPadding((int) (14 * d), (int) (8 * d), (int) (14 * d), (int) (8 * d));
+			voiceMsg.setVisibility(android.view.View.GONE);
+			addView(voiceMsg, new FrameLayout.LayoutParams(
+					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+					android.view.Gravity.BOTTOM | android.view.Gravity.CENTER_HORIZONTAL));
 			barLp = new FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
 					android.view.Gravity.TOP | android.view.Gravity.START);
 			barLp.setMargins(-10000, 0, 0, 0); // ilk yerlesimde onSizeChanged ayarlar
 			addView(bar, barLp);
 		}
+
+		/** Sesli komut durumunu ekranin altinda gosterir; birkac saniye sonra gizler. */
+		void voiceStatus(String msg) {
+			voiceMsg.setText(msg);
+			voiceMsg.setVisibility(android.view.View.VISIBLE);
+			voiceMsg.removeCallbacks(hideVoice);
+			voiceMsg.postDelayed(hideVoice, 6000);
+		}
+
+		private final Runnable hideVoice = () -> voiceMsg.setVisibility(android.view.View.GONE);
 
 		/** Kayitli konum (ekran orani) varsa oraya, yoksa sag uste yerlestir. */
 		@Override
