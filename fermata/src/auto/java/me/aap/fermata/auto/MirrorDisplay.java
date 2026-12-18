@@ -172,6 +172,19 @@ public class MirrorDisplay {
 		}
 	}
 
+	/** Uzun kesintiden (arama vb.) sonra: oturumu bastan kurar, goruntu akisi koptuysa yeniden baslar. */
+	public void recoverHard(@NonNull SurfaceContainer carSc) {
+		ev("tam kurtarma");
+		try {
+			noSession();
+			this.sc = carSc;
+			lMetrics = pMetrics = null;
+			createSession();
+		} catch (Throwable err) {
+			Log.e(err, "Failed to hard recover mirror");
+		}
+	}
+
 	public void setSurface(@NonNull SurfaceContainer sc) {
 		var oldSc = this.sc;
 		if (oldSc == sc) return;
@@ -457,8 +470,10 @@ public class MirrorDisplay {
 						// Ekran koordinatini katman koordinatina cevir
 						var ol = new int[2];
 						o.getLocationOnScreen(ol);
-						o.placeBar((int) (px - ol[0] - o.dragBtn.getWidth() / 2f),
-								(int) (py - ol[1] - o.bar.getHeight() / 2f));
+						int ny = (int) (py - ol[1] - o.bar.getHeight() / 2f);
+						// Aracin ust kenarinda dokunma alani kisitli olabilir: ust %22'de cubugu en uste yapistir
+						if (ny < o.getHeight() * 0.22f) ny = 0;
+						o.placeBar((int) (px - ol[0] - o.dragBtn.getWidth() / 2f), ny);
 					});
 				} else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
 					navPressed = 0;

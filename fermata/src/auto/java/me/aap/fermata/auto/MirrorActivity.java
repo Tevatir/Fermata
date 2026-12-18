@@ -42,6 +42,19 @@ import me.aap.utils.concurrent.ReschedulableTask;
 public class MirrorActivity extends CarActivity implements SurfaceHolder.Callback {
 	private MirrorDisplay md;
 	private SurfaceContainer sc;
+	private long pausedAt;
+	private boolean needHard;
+
+	/** Uzun kesinti (arama vb.) sonrasi goruntu akisini bastan kurar. */
+	private void scheduleRecover() {
+		if (!needHard || (md == null)) return;
+		FermataApplication.get().getHandler().postDelayed(() -> {
+			if (!needHard || (md == null) || (sc == null)) return;
+			needHard = false;
+			if (android.os.SystemClock.uptimeMillis() - pausedAt < 5000) return;
+			md.recoverHard(sc);
+		}, 1200);
+	}
 
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
@@ -77,12 +90,17 @@ public class MirrorActivity extends CarActivity implements SurfaceHolder.Callbac
 	@Override
 	public void onResume() {
 		super.onResume();
+		MirrorDisplay.ev("etkinlik resume");
 		if (sc != null) md.setSurface(sc);
+		scheduleRecover();
 	}
 
 	@Override
 	public void onPause() {
 		super.onPause();
+		MirrorDisplay.ev("etkinlik pause");
+		pausedAt = android.os.SystemClock.uptimeMillis();
+		needHard = true;
 		if (MirrorServiceFS.sc != null) md.setSurface(MirrorServiceFS.sc);
 	}
 
@@ -92,7 +110,9 @@ public class MirrorActivity extends CarActivity implements SurfaceHolder.Callbac
 		sc = new SurfaceContainer(h.getSurface(), r.width(), r.height(),
 				getResources().getDisplayMetrics().densityDpi);
 		md.src = "Ayna (CarActivity)";
+		MirrorDisplay.ev("yuzey olustu " + r.width() + "x" + r.height());
 		md.setSurface(sc);
+		scheduleRecover();
 	}
 
 	@Override
@@ -105,6 +125,7 @@ public class MirrorActivity extends CarActivity implements SurfaceHolder.Callbac
 
 	@Override
 	public void surfaceDestroyed(@NonNull SurfaceHolder holder) {
+		MirrorDisplay.ev("yuzey yok edildi");
 		if (sc != null) {
 			if (md != null) md.releaseSurface(sc);
 			sc = null;

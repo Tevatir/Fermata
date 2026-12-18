@@ -43,6 +43,10 @@ final class VoiceAssistant {
 			"^(.+?)\\s+(?:i[cç]in\\s+)?(?:navigasyon\\p{L}*|rota\\p{L}*|yol\\s+tarifi\\p{L}*)(?:\\s+(?:ba[sş]lat|a[cç]|olu[sş]tur|ver))?$");
 	private static final Pattern GO_TO = Pattern.compile("^(.+?)['’]?\\s*(?:y?[ae]|n[ae])\\s+(?:git|gidelim|gidiyoruz)$");
 
+	// "YouTube ac", "YT Music ac", "WhatsApp baslat"
+	private static final Pattern OPEN_APP = Pattern.compile(
+			"^(?:(?:lutfen)\\s+)?(.+?)(?:\\s+(?:uygulamasini|uygulamasi))?\\s+(?:ac|acar misin|baslat|calistir)$");
+
 	private static SpeechRecognizer recognizer;
 
 	private VoiceAssistant() {
@@ -165,6 +169,10 @@ final class VoiceAssistant {
 			}
 		}
 
+		// "navigasyonu ac", "haritayi baslat": hedef yok, sadece haritayi ac
+		if (t.matches("^(?:navigasyon\\p{L}*|harita\\p{L}*)\\s+(?:ac|baslat)$")) {
+			return openApp(ctx, "harita");
+		}
 		var m = NEAREST.matcher(t);
 		if (m.matches()) {
 			var q = m.group(1).trim();
@@ -182,7 +190,53 @@ final class VoiceAssistant {
 		if (m.matches()) return navigate(ctx, m.group(1));
 		m = GO_TO.matcher(t);
 		if (m.matches()) return navigate(ctx, m.group(1));
+		m = OPEN_APP.matcher(t);
+		if (m.matches()) return openApp(ctx, m.group(1).trim());
 		return null;
+	}
+
+	/** Telefondaki uygulamalar arasinda ada en cok benzeyeni acar ("yt music" -> YouTube Music). */
+	@Nullable
+	private static String openApp(Context ctx, String spoken) {
+		var name = alias(spoken);
+		if (name.equals("navigasyon") || name.equals("harita") || name.equals("haritalar") ||
+				name.equals("yol tarifi")) {
+			return start(ctx, new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=")), "Harita aciliyor");
+		}
+		var pm = ctx.getPackageManager();
+		var q = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+		String bestPkg = null;
+		String bestLabel = null;
+		int best = 0;
+		for (var ri : pm.queryIntentActivities(q, 0)) {
+			var label = alias(norm(String.valueOf(ri.loadLabel(pm))));
+			int score = label.equals(name) ? 4 : label.startsWith(name) ? 3 :
+					(name.length() >= 3 && label.contains(name)) ? 2 :
+							(label.length() >= 4 && name.contains(label)) ? 1 : 0;
+			// Ayni puanda daha kisa isim (daha tam eslesme) kazanir
+			if ((score > best) || ((score == best) && (score > 0) && (label.length() < bestLabel.length()))) {
+				best = score;
+				bestPkg = ri.activityInfo.packageName;
+				bestLabel = label;
+			}
+		}
+		if (bestPkg == null) return null;
+		var li = pm.getLaunchIntentForPackage(bestPkg);
+		if (li == null) return null;
+		li.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+		try {
+			ctx.startActivity(li);
+			return bestLabel + " aciliyor";
+		} catch (Exception err) {
+			Log.e(err, "Failed to open ", bestPkg);
+			return "Uygulama acilamadi";
+		}
+	}
+
+	/** Konusma tanimanin farkli yazdigi adlari esitler: "yt" -> "youtube", "muzik" -> "music". */
+	private static String alias(String s) {
+		return s.replaceAll("\\byt\\b", "youtube").replace("you tube", "youtube").replace("muzik", "music")
+				.replaceAll("\\s+", " ").trim();
 	}
 
 	private static String navigate(Context ctx, String dest) {
