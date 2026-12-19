@@ -1,0 +1,109 @@
+--------- beginning of main
+12-19 14:20:11.230  6929  6929 I ta.auto.tevatir: Using CollectorTypeCC GC.
+12-19 14:20:11.233  6929  6929 W ta.auto.tevatir: Unexpected CPU variant for x86: x86_64.
+12-19 14:20:11.233  6929  6929 W ta.auto.tevatir: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 14:20:11.600  6929  6929 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+12-19 14:20:11.974  6929  6929 E ta.auto.tevatir: Not starting debugger since process cannot load the jdwp agent.
+12-19 14:20:12.001  6929  6929 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 14:20:12.001  6929  6929 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 14:20:12.005  6929  6929 D nativeloader: Configuring clns-6 for other apk /data/app/~~Xqyy7UcxJ0kc7PqqXRXFbg==/me.aap.fermata.auto.tevatir-ElX4g5-GiTrS2g5J5HRFhQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Xqyy7UcxJ0kc7PqqXRXFbg==/me.aap.fermata.auto.tevatir-ElX4g5-GiTrS2g5J5HRFhQ==/lib/arm64:/data/app/~~Xqyy7UcxJ0kc7PqqXRXFbg==/me.aap.fermata.auto.tevatir-ElX4g5-GiTrS2g5J5HRFhQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/me.aap.fermata.auto.tevatir
+12-19 14:20:12.021  6929  6929 V GraphicsEnvironment: Currently set values for:
+12-19 14:20:12.021  6929  6929 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-19 14:20:12.021  6929  6929 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-19 14:20:12.021  6929  6929 V GraphicsEnvironment: ANGLE GameManagerService for me.aap.fermata.auto.tevatir: false
+12-19 14:20:12.021  6929  6929 V GraphicsEnvironment: me.aap.fermata.auto.tevatir is not listed in per-application setting
+12-19 14:20:12.021  6929  6929 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.exoplayer
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.mlkit
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.poi
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.web
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.cast
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.felex
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.vlc
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.chat
+12-19 14:20:12.023  6929  6929 I LoadedApk: No resource references to update in package me.aap.fermata.auto.tevatir.tv
+12-19 14:20:12.116  6929  6929 W libc    : Access denied finding property "ro.hardware.chipname"
+12-19 14:20:12.140  6929  6929 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-19 14:20:12.145  6929  6929 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-19 14:20:12.147  6929  6929 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-19 14:20:12.150  6929  6929 D ShizukuProvider: Initialize Sui: false
+12-19 14:20:12.169  6929  7009 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-19 14:20:12.175  6929  6929 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-19 14:20:12.191  6929  6929 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-19 14:20:12.191  6929  6929 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-19 14:20:12.195  6929  7016 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 14:20:12.197  6929  6929 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 14:20:12.197  6929  6929 W OpenGLRenderer: Unknown dataspace 0
+12-19 14:20:12.199  6929  7016 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 14:20:12.235  6929  7016 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 14:20:12.270  6929  7015 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 14:20:12.318  6929  7015 I Gralloc4: mapper 4.x is not supported
+12-19 14:20:12.821  6929  6929 D VLC/JNI/VLCObject: JNI interface loaded.
+12-19 14:20:12.820  6929  6929 W ta.auto.tevatir: type=1400 audit(0.0:31): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=me.aap.fermata.auto.tevatir
+12-19 14:20:12.876  6929  6929 W ta.auto.tevatir: type=1400 audit(0.0:32): avc:  denied  { ioctl } for  path=2F73746F726167652F656D756C617465642F302F416E64726F69642F646174612F6D652E6161702E6665726D6174612E6175746F2E746576617469722F63616368652F6D657461646174612E6462202864656C6574656429 dev="fuse" ino=106545 ioctlcmd=0xf50c scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:fuse:s0 tclass=file permissive=0 app=me.aap.fermata.auto.tevatir
+12-19 14:20:12.901  6929  6929 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+--------- beginning of system
+12-19 14:20:12.908  6929  7121 E ActivityThread: Failed to find provider info for androidx.car.app.connection
+12-19 14:20:12.909  6929  6929 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10192; state: ENABLED
+12-19 14:20:12.935  6929  6929 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10192; state: ENABLED
+12-19 14:20:12.968  6929  6929 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10192; state: ENABLED
+12-19 14:20:12.986  6929  6929 D TrafficStats: tagSocket(121) with statsTag=0xffffffff, statsUid=-1
+12-19 14:20:12.987  6929  6929 D TrafficStats: tagSocket(122) with statsTag=0xffffffff, statsUid=-1
+12-19 14:20:13.066  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-19 14:20:13.066  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-19 14:20:13.066  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-19 14:20:13.076  6929  7140 E Tevatir : [19-12-26 14:20:13][ERROR][NetThread-3][me.aap.fermata.ui.activity.MainActivity.lambda$checkUpdates$8(r8-map-id-c3dca1ac762e04912837ec2a52b5b0e7738fd2f3d773f72ff1105838117469f8:9)] Failed to check updates
+12-19 14:20:13.076  6929  7140 E Tevatir : java.net.ConnectException: Connection refused
+12-19 14:20:13.076  6929  7140 E Tevatir : 	at sun.nio.ch.SocketChannelImpl.checkConnect(Native Method)
+12-19 14:20:13.076  6929  7140 E Tevatir : 	at sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:762)
+12-19 14:20:13.076  6929  7140 E Tevatir : 	at me.aap.utils.net.SelectorHandler.lambda$connect$6(r8-map-id-c3dca1ac762e04912837ec2a52b5b0e7738fd2f3d773f72ff1105838117469f8:15)
+12-19 14:20:13.076  6929  7140 E Tevatir : 	at me.aap.utils.net.SelectorHandler.A(r8-map-id-c3dca1ac762e04912837ec2a52b5b0e7738fd2f3d773f72ff1105838117469f8:1)
+12-19 14:20:13.076  6929  7140 E Tevatir : 	at me.aap.utils.net.d.run(r8-map-id-c3dca1ac762e04912837ec2a52b5b0e7738fd2f3d773f72ff1105838117469f8:24)
+12-19 14:20:13.076  6929  7140 E Tevatir : 	at me.aap.utils.net.SelectorHandler.run(r8-map-id-c3dca1ac762e04912837ec2a52b5b0e7738fd2f3d773f72ff1105838117469f8:24)
+12-19 14:20:13.076  6929  7140 E Tevatir : 	at java.lang.Thread.run(Thread.java:1012)
+12-19 14:20:13.148  6929  7133 D TrafficStats: tagSocket(124) with statsTag=0xffffffff, statsUid=-1
+12-19 14:20:13.249  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-19 14:20:13.250  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-19 14:20:13.250  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-19 14:20:13.352  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-19 14:20:13.352  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-19 14:20:13.352  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inShadowParams
+12-19 14:20:13.495  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-19 14:20:13.495  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-19 14:20:13.495  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name localCoord
+12-19 14:20:13.495  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 3 name texSubset
+12-19 14:20:13.722  6929  6977 I OpenGLRenderer: Davey! duration=758ms; Flags=0, FrameTimelineVsyncId=5494, IntendedVsync=107870608729, Vsync=107953942059, InputEventId=0, HandleInputStart=107958517523, AnimationStart=107958517834, PerformTraversalsStart=107958539133, DrawStart=107967470488, FrameDeadline=107887275395, FrameInterval=107958512043, FrameStartTime=16666666, SyncQueued=107967790435, SyncStart=107967803840, IssueDrawCommandsStart=107967848143, SwapBuffers=108482557703, FrameCompleted=108629398859, DequeueBufferDuration=4899, QueueBufferDuration=12750224, GpuCompleted=108629328709, SwapBuffersCompleted=108629398859, DisplayPresentTime=0, CommandSubmissionCompleted=108482557703, 
+12-19 14:20:13.753  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-19 14:20:13.753  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-19 14:20:13.753  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-19 14:20:13.810  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-19 14:20:13.812  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-19 14:20:13.813  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inTextureCoords
+12-19 14:20:13.899  6929  6977 I OpenGLRenderer: Davey! duration=965ms; Flags=1, FrameTimelineVsyncId=5494, IntendedVsync=107870608729, Vsync=107953942059, InputEventId=0, HandleInputStart=107958517523, AnimationStart=107958517834, PerformTraversalsStart=107958539133, DrawStart=108676620938, FrameDeadline=107887275395, FrameInterval=107958512043, FrameStartTime=16666666, SyncQueued=108677328568, SyncStart=108678186701, IssueDrawCommandsStart=108678272851, SwapBuffers=108764760301, FrameCompleted=108837440578, DequeueBufferDuration=3357, QueueBufferDuration=165249, GpuCompleted=108837440578, SwapBuffersCompleted=108826154981, DisplayPresentTime=0, CommandSubmissionCompleted=108764760301, 
+12-19 14:20:13.920  6929  6929 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+12-19 14:20:13.936  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-19 14:20:13.937  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-19 14:20:13.937  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name localCoord
+12-19 14:20:14.047  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-19 14:20:14.047  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-19 14:20:14.047  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-19 14:20:14.193  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name resolveLevel_and_idx
+12-19 14:20:14.193  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name p01
+12-19 14:20:14.193  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name p23
+12-19 14:20:14.193  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 3 name fanPointAttrib
+12-19 14:20:14.438  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-19 14:20:14.439  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-19 14:20:14.589  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name fillBounds
+12-19 14:20:14.589  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-19 14:20:14.589  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name locations
+12-19 14:20:14.694  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-19 14:20:14.694  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-19 14:20:14.694  6929  7104 E VLC-std : s_glBindAttribLocation: bind attrib 2 name localCoord
+12-19 14:20:14.794  6929  7015 D EGL_emulation: app_time_stats: avg=1127.58ms min=1113.47ms max=1141.69ms count=2
+12-19 14:20:14.796  6929  6929 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+12-19 14:20:14.823  6929  6977 I OpenGLRenderer: Davey! duration=1783ms; Flags=0, FrameTimelineVsyncId=5531, IntendedVsync=107970608725, Vsync=108853942023, InputEventId=0, HandleInputStart=108869094735, AnimationStart=108869095026, PerformTraversalsStart=108869162762, DrawStart=108873283606, FrameDeadline=108653942031, FrameInterval=108868714636, FrameStartTime=16666666, SyncQueued=108873970809, SyncStart=108874239390, IssueDrawCommandsStart=108874625401, SwapBuffers=109645305733, FrameCompleted=109754193560, DequeueBufferDuration=3347, QueueBufferDuration=169366, GpuCompleted=109754193560, SwapBuffersCompleted=109743019170, DisplayPresentTime=72057628414509145, CommandSubmissionCompleted=109645305733, 
+12-19 14:20:14.856  6929  6977 I OpenGLRenderer: Davey! duration=934ms; Flags=0, FrameTimelineVsyncId=5531, IntendedVsync=107970608725, Vsync=108853942023, InputEventId=0, HandleInputStart=108869094735, AnimationStart=108869095026, PerformTraversalsStart=108869162762, DrawStart=108874469740, FrameDeadline=108870608689, FrameInterval=108868714636, FrameStartTime=16666666, SyncQueued=108874582511, SyncStart=109744314298, IssueDrawCommandsStart=109745210251, SwapBuffers=109749324362, FrameCompleted=109775157942, DequeueBufferDuration=3476, QueueBufferDuration=6544819, GpuCompleted=109771878559, SwapBuffersCompleted=109775157942, DisplayPresentTime=0, CommandSubmissionCompleted=109749324362, 
+12-19 14:20:14.876  6929  6977 I OpenGLRenderer: Davey! duration=887ms; Flags=0, FrameTimelineVsyncId=5727, IntendedVsync=108887275355, Vsync=109737275321, InputEventId=0, HandleInputStart=109745545297, AnimationStart=109745545697, PerformTraversalsStart=109745550205, DrawStart=109745580933, FrameDeadline=109787275319, FrameInterval=109745126895, FrameStartTime=16666666, SyncQueued=109746029109, SyncStart=109775925455, IssueDrawCommandsStart=109776183846, SwapBuffers=109786549930, FrameCompleted=109804964577, DequeueBufferDuration=4038, QueueBufferDuration=323614, GpuCompleted=109804964577, SwapBuffersCompleted=109799269626, DisplayPresentTime=0, CommandSubmissionCompleted=109786549930, 
+12-19 14:20:14.941  6929  6986 I OpenGLRenderer: Davey! duration=982ms; Flags=0, FrameTimelineVsyncId=5727, IntendedVsync=108887275355, Vsync=109737275321, InputEventId=0, HandleInputStart=109745545297, AnimationStart=109745545697, PerformTraversalsStart=109745550205, DrawStart=109799308008, FrameDeadline=109803941985, FrameInterval=109745126895, FrameStartTime=16666666, SyncQueued=109799318728, SyncStart=109805303351, IssueDrawCommandsStart=109805399230, SwapBuffers=109825274837, FrameCompleted=109875984819, DequeueBufferDuration=2596, QueueBufferDuration=135593, GpuCompleted=109875984819, SwapBuffersCompleted=109853489890, DisplayPresentTime=0, CommandSubmissionCompleted=109825274837, 
+12-19 14:20:15.825  6929  7015 D EGL_emulation: app_time_stats: avg=72.46ms min=20.52ms max=138.82ms count=14
+12-19 14:20:18.195  6929  7370 D ProfileInstaller: Installing profile for me.aap.fermata.auto.tevatir
