@@ -53,7 +53,7 @@ public class MirrorActivity extends CarActivity implements SurfaceHolder.Callbac
 			needHard = false;
 			if (android.os.SystemClock.uptimeMillis() - pausedAt < 5000) return;
 			md.recoverHard(sc);
-		}, 1200);
+		}, 300);
 	}
 
 	@Override
