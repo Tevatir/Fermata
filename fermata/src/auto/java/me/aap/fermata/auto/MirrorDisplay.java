@@ -1208,6 +1208,15 @@ public class MirrorDisplay {
 			if (w == 0) return;
 			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
 			placeBar((w - bar.getMeasuredWidth()) / 2, 0);
+			// Katman ekranin ustunden kaymissa (durum cubugu/cutout payi) farki telafi et
+			post(() -> {
+				int[] loc = new int[2];
+				getLocationOnScreen(loc);
+				if (loc[1] > 0) {
+					barLp.topMargin = -loc[1];
+					bar.setLayoutParams(barLp);
+				}
+			});
 		}
 
 		void placeBar(int x, int y) {
