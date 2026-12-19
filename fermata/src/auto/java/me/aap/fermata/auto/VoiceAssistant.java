@@ -173,6 +173,10 @@ final class VoiceAssistant {
 		if (t.matches("^(?:navigasyon\\p{L}*|harita\\p{L}*)\\s+(?:ac|baslat)$")) {
 			return openApp(ctx, "harita");
 		}
+		if (t.matches("^(?:ekran\\s+(?:goruntusu|resmi|fotografi)\\s+(?:al|cek)|ekrani\\s+kaydet|screenshot(?:\\s+al)?)$")) {
+			return AccessibilityEventDispatcherService.dispatchScreenshot() ?
+					"Ekran goruntusu alindi (Galeri)" : "Ekran goruntusu icin erisilebilirlik hizmeti acik olmali";
+		}
 		var m = NEAREST.matcher(t);
 		if (m.matches()) {
 			var q = m.group(1).trim();

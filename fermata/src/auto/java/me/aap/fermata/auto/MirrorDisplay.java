@@ -389,6 +389,8 @@ public class MirrorDisplay {
 	}
 
 	private int navPressed;
+	private float dragDownX, dragDownY;
+	private boolean dragMoved;
 
 	private String scaleInfo() {
 		var c = sc;
@@ -414,7 +416,7 @@ public class MirrorDisplay {
 		if (o == null) return 0;
 		float px = screenX(d), py = screenY(d);
 		return hit(o.backBtn, px, py) ? 1 : hit(o.homeBtn, px, py) ? 2 : hit(o.dragBtn, px, py) ? 3 :
-				hit(o.voiceBtn, px, py) ? 4 : 0;
+				hit(o.voiceBtn, px, py) ? 4 : hit(o.fermataBtn, px, py) ? 5 : 0;
 	}
 
 	private float screenX(EventDispatcher d) {
@@ -429,6 +431,23 @@ public class MirrorDisplay {
 		if (a == null) return dy;
 		a.getWindow().getDecorView().getLocationOnScreen(loc);
 		return dy + loc[1];
+	}
+
+	/** Fermata'yi (radyo, TV listeleri, medya) acar. */
+	private void openFermata() {
+		FermataApplication.get().getHandler().post(() -> {
+			var o = overlay;
+			if (o == null) return;
+			try {
+				var i = new android.content.Intent(o.getContext(),
+						me.aap.fermata.ui.activity.MainActivity.class);
+				i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK |
+						android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
+				o.getContext().startActivity(i);
+			} catch (Exception err) {
+				Log.e(err, "Failed to open Fermata");
+			}
+		});
 	}
 
 	/** Mikrofon dugmesi: telefonun mikrofonuyla Turkce komut dinler (VoiceAssistant). */
@@ -460,24 +479,35 @@ public class MirrorDisplay {
 		if (cnt == 1) {
 			d = translate(e.getX(), e.getY());
 			if (d == null) return false;
-			if (action == MotionEvent.ACTION_DOWN) navPressed = navHit(d);
+			if (action == MotionEvent.ACTION_DOWN) {
+				navPressed = navHit(d);
+				if (navPressed == 3) {
+					dragDownX = screenX(d);
+					dragDownY = screenY(d);
+					dragMoved = false;
+				}
+			}
 			if (navPressed == 3) {
 				// Surukleme tutamagi: Geri/Ana ekran cubugunu parmakla tasi
 				var o = overlay;
-				if ((o != null) && (action == MotionEvent.ACTION_MOVE || action == MotionEvent.ACTION_DOWN)) {
-					float px = screenX(d), py = screenY(d);
+				float mx = screenX(d), my = screenY(d);
+				if (!dragMoved && (action == MotionEvent.ACTION_MOVE) &&
+						(Math.hypot(mx - dragDownX, my - dragDownY) > 40)) dragMoved = true;
+				if ((o != null) && dragMoved && (action == MotionEvent.ACTION_MOVE)) {
+					float px = mx, py = my;
 					FermataApplication.get().getHandler().post(() -> {
 						// Ekran koordinatini katman koordinatina cevir
 						var ol = new int[2];
 						o.getLocationOnScreen(ol);
-						int ny = (int) (py - ol[1] - o.bar.getHeight() / 2f);
-						// Aracin ust kenarinda dokunma alani kisitli olabilir: ust %22'de cubugu en uste yapistir
-						if (ny < o.getHeight() * 0.22f) ny = 0;
-						o.placeBar((int) (px - ol[0] - o.dragBtn.getWidth() / 2f), ny);
+						o.placeBar((int) (px - ol[0] - o.dragBtn.getWidth() / 2f),
+								(int) (py - ol[1] - o.bar.getHeight() / 2f));
 					});
 				} else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
 					navPressed = 0;
-					if (o != null) FermataApplication.get().getHandler().post(o::saveBar);
+					// Tek dokunus: cubuk en ust ortaya gelir. Surukleme: oldugu yerde kalir.
+					if ((o != null) && !dragMoved && (action == MotionEvent.ACTION_UP)) {
+						FermataApplication.get().getHandler().post(o::topCenter);
+					}
 				}
 				return true;
 			}
@@ -488,6 +518,7 @@ public class MirrorDisplay {
 					if (navHit(d) == b) {
 						if (b == 1) d.back();
 						else if (b == 4) startVoice();
+						else if (b == 5) openFermata();
 						else d.home();
 					}
 				} else if (action == MotionEvent.ACTION_CANCEL) {
@@ -1096,6 +1127,7 @@ public class MirrorDisplay {
 		android.widget.TextView homeBtn;
 		android.widget.TextView dragBtn;
 		android.widget.TextView voiceBtn;
+		android.widget.TextView fermataBtn;
 		android.widget.TextView voiceMsg;
 		android.widget.LinearLayout bar;
 		FrameLayout.LayoutParams barLp;
@@ -1121,6 +1153,7 @@ public class MirrorDisplay {
 			bar.addView(dragBtn);
 			backBtn = navButton(context, "\u25C0  Geri", d);
 			homeBtn = navButton(context, "\u2302  Ana ekran", d);
+			fermataBtn = navButton(context, "Fermata", d);
 			voiceBtn = navButton(context, "\uD83C\uDFA4  Sesli komut", d);
 			var lp = new android.widget.LinearLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -1129,6 +1162,7 @@ public class MirrorDisplay {
 			bar.addView(backBtn, lp);
 			var lp2 = new android.widget.LinearLayout.LayoutParams(lp);
 			bar.addView(homeBtn, lp2);
+			bar.addView(fermataBtn, new android.widget.LinearLayout.LayoutParams(lp));
 			bar.addView(voiceBtn, new android.widget.LinearLayout.LayoutParams(lp));
 			voiceMsg = new android.widget.TextView(context);
 			voiceMsg.setTextColor(Color.WHITE);
@@ -1165,16 +1199,15 @@ public class MirrorDisplay {
 			if ((w == 0) || (h == 0)) return;
 			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
 			float d = getResources().getDisplayMetrics().density;
-			float fx = -1, fy = -1;
-			try {
-				var p = getContext().getSharedPreferences("mirror_nav", Context.MODE_PRIVATE);
-				fx = p.getFloat("fx", -1f);
-				fy = p.getFloat("fy", -1f);
-			} catch (Exception ignore) {
-			}
-			int x = (fx >= 0) ? (int) (fx * w) : w - bar.getMeasuredWidth() - (int) (8 * d);
-			int y = (fy >= 0) ? (int) (fy * h) : (int) (8 * d);
-			placeBar(x, y);
+			// Her acilista en ust ortada baslar; gerekirse asagi/yana surukle, tek dokunusla geri gelir
+			topCenter();
+		}
+
+		void topCenter() {
+			int w = getWidth();
+			if (w == 0) return;
+			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
+			placeBar((w - bar.getMeasuredWidth()) / 2, 0);
 		}
 
 		void placeBar(int x, int y) {

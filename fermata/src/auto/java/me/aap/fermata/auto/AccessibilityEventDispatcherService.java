@@ -104,6 +104,11 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		return (ds != null) && ds.performGlobalAction(GLOBAL_ACTION_BACK);
 	}
 
+	static boolean dispatchScreenshot() {
+		var ds = instance;
+		return (ds != null) && ds.performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT);
+	}
+
 	static boolean dispatchHome() {
 		var ds = instance;
 		return (ds != null) && ds.performGlobalAction(GLOBAL_ACTION_HOME);
