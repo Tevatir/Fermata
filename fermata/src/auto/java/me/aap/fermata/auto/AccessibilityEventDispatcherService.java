@@ -50,6 +50,8 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 				((age < 0) ? "-" : age + "sn once");
 	}
 	private static String target = "";
+	private static String lastPkg = "";
+	private static int cancelStreak;
 	private final Path touch = new Path();
 	private boolean touching;
 	private float startX, startY;
@@ -57,6 +59,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		@Override
 		public void onCompleted(GestureDescription g) {
 			gDone++;
+			cancelStreak = 0;
 			lastDoneAt = android.os.SystemClock.uptimeMillis();
 			report("tamamlandi");
 		}
@@ -64,6 +67,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 		@Override
 		public void onCancelled(GestureDescription g) {
 			gCancel++;
+			if (++cancelStreak == 3) MirrorDisplay.ev("dokunma 3 kez ust uste IPTAL");
 			report("IPTAL edildi");
 		}
 	};
@@ -353,6 +357,15 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 			return;
 		}
 		if (type != TYPE_WINDOW_STATE_CHANGED) return;
+		if (event.getDisplayId() == DEFAULT_DISPLAY) {
+			var pkg = String.valueOf(event.getPackageName());
+			var cls = String.valueOf(event.getClassName());
+			cls = cls.substring(cls.lastIndexOf('.') + 1);
+			if (!pkg.equals(lastPkg)) {
+				lastPkg = pkg;
+				MirrorDisplay.ev("on plan: " + pkg.substring(pkg.lastIndexOf('.', pkg.lastIndexOf('.') - 1) + 1) + "/" + cls);
+			}
+		}
 		if (clickOnButton == null) return;
 		Log.i("Event received: ", event);
 		var root = getRootInActiveWindow();
