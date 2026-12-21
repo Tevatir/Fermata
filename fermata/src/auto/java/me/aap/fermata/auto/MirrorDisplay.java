@@ -1208,24 +1208,15 @@ public class MirrorDisplay {
 			if (w == 0) return;
 			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
 			placeBar((w - bar.getMeasuredWidth()) / 2, 0);
-			// Katman ekranin ustunden kaymissa farki telafi et; birkac kez dene (yerlesim gecikebilir)
-			for (long t : new long[]{300, 1000}) postDelayed(this::snapBarTop, t);
+			// Eksi ust bosluk verme: katmanin disina tasan cubuk kirpilir ve gorunmez olur
+			postDelayed(this::logBar, 1000);
 		}
 
-		private void snapBarTop() {
+		private void logBar() {
 			if (bar.getWidth() == 0) return;
 			int[] l = new int[2];
 			bar.getLocationOnScreen(l);
-			var rs = new Point();
-			((WindowManager) getContext().getSystemService(WINDOW_SERVICE)).getDefaultDisplay()
-					.getRealSize(rs);
 			ev("cubuk y=" + l[1] + " x=" + l[0] + " kat=" + getWidth() + "x" + getHeight());
-			int top = barLp.topMargin - l[1];
-			// Cubuk ekran disina tasmasin: mantiksiz sonucta eski (0) konuma don
-			if ((l[1] != 0) && (Math.abs(top) < rs.y / 2)) {
-				barLp.topMargin = top;
-				bar.setLayoutParams(barLp);
-			}
 		}
 
 		void placeBar(int x, int y) {
