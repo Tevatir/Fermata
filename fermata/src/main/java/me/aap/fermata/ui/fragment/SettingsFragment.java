@@ -753,6 +753,14 @@ public class SettingsFragment extends MainActivityFragment
 			}
 		}
 
+		// Telefonda alt cubuk ve menu gizli, cikis buradan
+		if (BuildConfig.AUTO && !a.isCarActivityNotMirror()) {
+			set.addButton(o -> {
+				o.title = R.string.exit;
+				o.onClick = a::finish;
+			});
+		}
+
 		return new PreferenceViewAdapter(set) {
 			@Override
 			public void setPreferenceSet(PreferenceSet set) {
