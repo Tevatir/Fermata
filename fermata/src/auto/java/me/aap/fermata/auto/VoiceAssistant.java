@@ -47,6 +47,56 @@ final class VoiceAssistant {
 	private static final Pattern OPEN_APP = Pattern.compile(
 			"^(?:(?:lutfen)\\s+)?(.+?)(?:\\s+(?:uygulamasini|uygulamasi))?\\s+(?:ac|acar misin|baslat|calistir)$");
 
+	// "Gmail kapat", "VLC yi kapat"
+	private static final Pattern CLOSE_APP = Pattern.compile(
+			"^(?:(?:lutfen)\\s+)?(.+?)\\s+(?:kapat|kapa|kapatir misin|kapatin)$");
+
+	/** Adi sesle soylenen uygulamalar: {paket, gorunen ad, taninabilecek soylenisler (bosluksuz)}. */
+	private static final String[][] APPS = {
+			{"com.google.android.gm", "Gmail", "gmail|cimeyil|gmeyil"},
+			{"com.whatsapp", "WhatsApp", "whatsapp|watsap|vatsap|whatsap"},
+			{"ru.yandex.yandexnavi", "Yandex", "yandex|yandeks|yandex(?:navi|navigasyon)"},
+			{"com.google.android.youtube", "YouTube", "youtube|yutub|yutup"},
+			{"com.fusionmedia.investing", "Investing", "investing|investin"},
+			{"", "Bundle", "bundle|bandil|bandl"},
+			{"com.google.android.apps.messaging", "Mesajlar", "(?:google)?mesajlar|googlemesaj"},
+			{"com.shazam.android", "Shazam", "shazam|sazam|sezam"},
+			{"org.videolan.vlc", "VLC", "vlc|vielsi|velece"},
+			{"com.anthropic.claude", "Claude", "claude|klod|klaud|cloud"},
+	};
+
+	/** "vlc yi", "yandexi", "youtube'u" gibi ekli soylenisi listedeki uygulamayla esler. */
+	@Nullable
+	private static String[] knownApp(String spoken) {
+		var n = spoken.replaceAll("[\\s'’]", "").replaceFirst("^yt$", "youtube");
+		for (var a : APPS) {
+			if (n.matches("(?:" + a[2] + ")(?:y?[iu]|ni|nu)?")) return a;
+		}
+		return null;
+	}
+
+	private static String openKnown(Context ctx, String[] app) {
+		var li = app[0].isEmpty() ? null : ctx.getPackageManager().getLaunchIntentForPackage(app[0]);
+		if (li != null) {
+			li.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+			try {
+				ctx.startActivity(li);
+				return app[1] + " aciliyor";
+			} catch (Exception err) {
+				Log.e(err, "Failed to open ", app[0]);
+			}
+		}
+		var res = openApp(ctx, app[1].toLowerCase(Locale.US));
+		return (res != null) ? res : app[1] + " telefonda bulunamadi";
+	}
+
+	/** Android baska bir uygulamayi zorla kapattirmaz: ana ekrana doner, medya ise once duraklatir. */
+	private static String closeApp(Context ctx, String[] app) {
+		if (app[1].equals("YouTube") || app[1].equals("VLC")) mediaKey(ctx, KeyEvent.KEYCODE_MEDIA_PAUSE);
+		return EventDispatcher.get().home() ? app[1] + " kapatildi" :
+				"Kapatmak icin erisilebilirlik hizmeti acik olmali";
+	}
+
 	private static SpeechRecognizer recognizer;
 
 	private VoiceAssistant() {
@@ -173,6 +223,18 @@ final class VoiceAssistant {
 		if (t.matches("^(?:telefon\\p{L}*\\s+)?ana\\s*(?:ekran|sayfa)\\p{L}*(?:\\s+geri)?(?:\\s+(?:don\\p{L}*|git|gec|gel|ac))?$")) {
 			return EventDispatcher.get().home() ? "Ana ekran" :
 					"Ana ekran icin erisilebilirlik hizmeti acik olmali";
+		}
+
+		// Listedeki uygulamalar (navigasyon kaliplarindan once bakilmali)
+		var am = OPEN_APP.matcher(t);
+		if (am.matches()) {
+			var app = knownApp(am.group(1));
+			if (app != null) return openKnown(ctx, app);
+		}
+		am = CLOSE_APP.matcher(t);
+		if (am.matches()) {
+			var app = knownApp(am.group(1));
+			if (app != null) return closeApp(ctx, app);
 		}
 
 		// "navigasyonu ac", "haritayi baslat": hedef yok, sadece haritayi ac
