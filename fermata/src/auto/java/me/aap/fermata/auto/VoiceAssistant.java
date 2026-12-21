@@ -169,6 +169,12 @@ final class VoiceAssistant {
 			}
 		}
 
+		// "telefonun ana ekranina don", "ana ekrana don" (navigasyon kaliplarindan once bakilmali)
+		if (t.matches("^(?:telefon\\p{L}*\\s+)?ana\\s*(?:ekran|sayfa)\\p{L}*(?:\\s+geri)?(?:\\s+(?:don\\p{L}*|git|gec|gel|ac))?$")) {
+			return EventDispatcher.get().home() ? "Ana ekran" :
+					"Ana ekran icin erisilebilirlik hizmeti acik olmali";
+		}
+
 		// "navigasyonu ac", "haritayi baslat": hedef yok, sadece haritayi ac
 		if (t.matches("^(?:navigasyon\\p{L}*|harita\\p{L}*)\\s+(?:ac|baslat)$")) {
 			return openApp(ctx, "harita");

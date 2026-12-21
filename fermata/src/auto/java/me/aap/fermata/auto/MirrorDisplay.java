@@ -433,6 +433,14 @@ public class MirrorDisplay {
 		return dy + loc[1];
 	}
 
+	/** Dugmeler son dokunustan 3 sn sonra gizlenir, sadece uc cizgi kalir. */
+	private void scheduleCollapse() {
+		FermataApplication.get().getHandler().post(() -> {
+			var o = overlay;
+			if (o != null) o.scheduleCollapse();
+		});
+	}
+
 	/** Fermata'yi (radyo, TV listeleri, medya) acar. */
 	private void openFermata() {
 		FermataApplication.get().getHandler().post(() -> {
@@ -461,7 +469,9 @@ public class MirrorDisplay {
 	}
 
 	private static boolean hit(android.view.View v, float x, float y) {
-		if ((v == null) || (v.getWidth() == 0)) return false;
+		// Gizlenen dugme eski olcusunu korur: gorunurlugu de kontrol et
+		if ((v == null) || (v.getVisibility() != android.view.View.VISIBLE) || (v.getWidth() == 0))
+			return false;
 		var l = new int[2];
 		v.getLocationOnScreen(l);
 		// Parmak payi: dugmenin etrafinda 12 px
@@ -481,6 +491,7 @@ public class MirrorDisplay {
 			if (d == null) return false;
 			if (action == MotionEvent.ACTION_DOWN) {
 				navPressed = navHit(d);
+				if (navPressed != 0) scheduleCollapse();
 				if (navPressed == 3) {
 					dragDownX = screenX(d);
 					dragDownY = screenY(d);
@@ -504,16 +515,19 @@ public class MirrorDisplay {
 					});
 				} else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
 					navPressed = 0;
-					// Tek dokunus: cubuk en ust ortaya gelir. Surukleme: oldugu yerde kalir.
+					// Tek dokunus: kucukse dugmeleri acar, aciksa cubugu en ust ortaya getirir.
+					// Surukleme: cubuk oldugu yerde kalir.
 					if ((o != null) && !dragMoved && (action == MotionEvent.ACTION_UP)) {
-						FermataApplication.get().getHandler().post(o::topCenter);
+						FermataApplication.get().getHandler().post(o::menuTap);
 					}
+					scheduleCollapse();
 				}
 				return true;
 			}
 			if (navPressed != 0) {
 				if (action == MotionEvent.ACTION_UP) {
 					int b = navPressed;
+					scheduleCollapse();
 					navPressed = 0;
 					if (navHit(d) == b) {
 						if (b == 1) d.back();
@@ -682,6 +696,12 @@ public class MirrorDisplay {
 				// Durum cubugu/kamera centigi altinda kalmasin: katman ekranin en ustunden baslasin
 				if (SDK_INT >= VERSION_CODES.P) lp.layoutInDisplayCutoutMode =
 						WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+				// Android 11+: sistem katmani durum cubugu payi kadar asagidan baslatmasin
+				if (SDK_INT >= VERSION_CODES.R) {
+					lp.setFitInsetsTypes(0);
+					lp.layoutInDisplayCutoutMode =
+							WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+				}
 				// Tum uygulamalarin ustundeki katman: telefonu arac ekraninin yonunde tut
 				// (uygulama dik istese bile arac goruntusu dikey/yatay degismesin)
 				lp.screenOrientation = (sc.getWidth() > sc.getHeight()) ?
@@ -1200,14 +1220,44 @@ public class MirrorDisplay {
 			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
 			float d = getResources().getDisplayMetrics().density;
 			// Her acilista en ust ortada baslar; gerekirse asagi/yana surukle, tek dokunusla geri gelir
+			setCollapsed(false);
 			topCenter();
+			scheduleCollapse();
+		}
+
+		private final Runnable collapse = () -> setCollapsed(true);
+		private boolean collapsed;
+		private boolean centered = true;
+		private int barX;
+
+		void scheduleCollapse() {
+			removeCallbacks(collapse);
+			postDelayed(collapse, 3000);
+		}
+
+		void menuTap() {
+			if (collapsed) setCollapsed(false);
+			else topCenter();
+		}
+
+		private void setCollapsed(boolean c) {
+			collapsed = c;
+			int v = c ? android.view.View.GONE : android.view.View.VISIBLE;
+			backBtn.setVisibility(v);
+			homeBtn.setVisibility(v);
+			fermataBtn.setVisibility(v);
+			voiceBtn.setVisibility(v);
+			if (getWidth() == 0) return;
+			if (centered) topCenter();
+			else position(barX, barLp.topMargin);
 		}
 
 		void topCenter() {
+			centered = true;
 			int w = getWidth();
 			if (w == 0) return;
 			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
-			placeBar((w - bar.getMeasuredWidth()) / 2, 0);
+			position((w - bar.getMeasuredWidth()) / 2, 0);
 			// Eksi ust bosluk verme: katmanin disina tasan cubuk kirpilir ve gorunmez olur
 			postDelayed(this::logBar, 1000);
 		}
@@ -1219,10 +1269,17 @@ public class MirrorDisplay {
 			ev("cubuk y=" + l[1] + " x=" + l[0] + " kat=" + getWidth() + "x" + getHeight());
 		}
 
+		/** Surukleme: cubuk artik ortaya sabit degil. */
 		void placeBar(int x, int y) {
+			centered = false;
+			barX = x;
+			position(x, y);
+		}
+
+		private void position(int x, int y) {
 			int w = getWidth(), h = getHeight();
-			int bw = Math.max(bar.getWidth(), bar.getMeasuredWidth());
-			int bh = Math.max(bar.getHeight(), bar.getMeasuredHeight());
+			bar.measure(android.view.View.MeasureSpec.UNSPECIFIED, android.view.View.MeasureSpec.UNSPECIFIED);
+			int bw = bar.getMeasuredWidth(), bh = bar.getMeasuredHeight();
 			barLp.leftMargin = Math.max(0, Math.min(x, Math.max(0, w - bw)));
 			barLp.topMargin = Math.max(0, Math.min(y, Math.max(0, h - bh)));
 			bar.setLayoutParams(barLp);
