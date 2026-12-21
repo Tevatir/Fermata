@@ -333,6 +333,12 @@ public class MainActivityDelegate extends ActivityDelegate
 			return;
 		}
 
+		if (isPhoneUi()) {
+			showFragment(R.id.settings_fragment);
+			checkUpdates();
+			return;
+		}
+
 		String showAddon = getPrefs().getShowAddonOnStartPref();
 		if (showAddon != null) {
 			FermataAddon addon = AddonManager.get().getAddon(showAddon);
@@ -356,6 +362,11 @@ public class MainActivityDelegate extends ActivityDelegate
 			showFragment(R.id.folders_fragment);
 			setContentLoading(f);
 		}
+	}
+
+	/** Telefondaki ekran (Android Auto'nun kendi ekrani degil). */
+	private boolean isPhoneUi() {
+		return AUTO && !getAppActivity().isCarActivity();
 	}
 
 	private void checkUpdates() {
@@ -593,7 +604,7 @@ public class MainActivityDelegate extends ActivityDelegate
 			int visibility = barsHidden ? GONE : VISIBLE;
 			ToolBarView tb = getToolBar();
 			if (tb.getMediator() != ToolBarView.Mediator.Invisible.instance) tb.setVisibility(visibility);
-			getNavBar().setVisibility(visibility);
+			getNavBar().setVisibility(isPhoneUi() ? GONE : visibility);
 		});
 	}
 
@@ -709,6 +720,12 @@ public class MainActivityDelegate extends ActivityDelegate
 	public ActivityFragment showFragment(int id, Object input) {
 		BodyLayout b = getBody();
 		if (b.isVideoMode()) b.setMode(BodyLayout.Mode.BOTH);
+		// Telefonda medya sayfalari (klasor, favori, calma listesi) yok, yerine ayarlar acilir
+		if (isPhoneUi() && ((id == R.id.folders_fragment) || (id == R.id.favorites_fragment) ||
+				(id == R.id.playlists_fragment))) {
+			id = R.id.settings_fragment;
+			input = null;
+		}
 		return super.showFragment(id, input);
 	}
 
@@ -1001,6 +1018,7 @@ public class MainActivityDelegate extends ActivityDelegate
 		floatingButton = a.findViewById(R.id.floating_button);
 		floatingButton.setScale(getPrefs().getTextIconSizePref(this));
 		controlPanel.bind(getMediaServiceBinder());
+		if (isPhoneUi()) navBar.setVisibility(GONE);
 
 		if (VERSION.SDK_INT >= VERSION_CODES.VANILLA_ICE_CREAM && !a.isCarActivity()) {
 			ViewCompat.setOnApplyWindowInsetsListener(toolBar, (v, insets) -> {
