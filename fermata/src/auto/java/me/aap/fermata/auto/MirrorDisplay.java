@@ -1305,7 +1305,7 @@ public class MirrorDisplay {
 			t.setGravity(android.view.Gravity.CENTER);
 			t.setPadding((int) (9 * d), (int) (4 * d), (int) (9 * d), (int) (4 * d));
 			var bg = new android.graphics.drawable.GradientDrawable();
-			bg.setColor(0xEE1565C0);
+			bg.setColor(0xEE000000);
 			bg.setCornerRadius(14 * d);
 			bg.setStroke((int) (2 * d), Color.WHITE);
 			t.setBackground(bg);

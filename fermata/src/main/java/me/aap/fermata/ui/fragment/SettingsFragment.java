@@ -356,6 +356,10 @@ public class SettingsFragment extends MainActivityFragment
 			});
 		}
 
+		// Telefonda yalniz gereken ayarlar gosterilir; digerleri varsayilan/kayitli degeriyle calisir
+		boolean phone = BuildConfig.AUTO && !a.isCarActivityNotMirror();
+
+		if (!phone) {
 		sub1 = set.subSet(o -> o.title = R.string.interface_prefs);
 
 		if (BuildConfig.AUTO && a.isCarActivityNotMirror()) {
@@ -449,28 +453,7 @@ public class SettingsFragment extends MainActivityFragment
 				o.subtitle = R.string.resume_previous_app_on_leave_sub;
 			});
 		}
-		sub1.addButton(o -> {
-			o.title = R.string.notification_access;
-			o.subtitle = R.string.notification_access_sub;
-			o.onClick = () -> {
-				Context ctx = FermataApplication.get();
-				Intent i;
-
-				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-					i = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
-							Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
-							new ComponentName(ctx, MediaSessionListener.class).flattenToString());
-				} else {
-					i = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
-				}
-
-				try {
-					ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-				} catch (Exception ex) {
-					Log.e(ex, "Failed to open notification access settings");
-				}
-			};
-		});
+		addNotificationAccess(sub1);
 
 		sub1 = set.subSet(o -> o.title = R.string.playback_control);
 
@@ -556,6 +539,8 @@ public class SettingsFragment extends MainActivityFragment
 			});
 		}
 
+		}
+
 		if (!a.isCarActivityNotMirror()) {
 			sub1 = set.subSet(o -> o.title = R.string.voice_control);
 			sub1.addBooleanPref(o -> {
@@ -563,14 +548,14 @@ public class SettingsFragment extends MainActivityFragment
 				o.pref = VOICE_CONTROl_ENABLED;
 				o.store = a.getPrefs();
 			});
-			sub1.addBooleanPref(o -> {
+			if (!phone) sub1.addBooleanPref(o -> {
 				o.title = R.string.voice_control_fb;
 				o.subtitle = R.string.voice_control_sub_long;
 				o.pref = VOICE_CONTROl_FB;
 				o.store = a.getPrefs();
 				o.visibility = PrefCondition.create(a.getPrefs(), VOICE_CONTROl_ENABLED);
 			});
-			sub1.addStringPref(o -> {
+			if (!phone) sub1.addStringPref(o -> {
 				o.title = R.string.voice_control_subst;
 				o.subtitle = R.string.voice_control_subst_sub;
 				o.hint = R.string.voice_control_subst_hint;
@@ -589,6 +574,7 @@ public class SettingsFragment extends MainActivityFragment
 			});
 		}
 
+		if (!phone) {
 		PrefCondition<BooleanSupplier> exoCond =
 				PrefCondition.create(mediaPrefs, MediaLibPrefs.EXO_ENABLED);
 		PrefCondition<BooleanSupplier> vlcCond =
@@ -725,9 +711,11 @@ public class SettingsFragment extends MainActivityFragment
 		addSubtitlePrefs(a.getContext(), sub1, mediaPrefs, isCar);
 
 		addAddons(set);
+		}
 
 		sub1 = set.subSet(o -> o.title = R.string.other);
-		if (!a.isCarActivityNotMirror()) {
+		if (phone) addNotificationAccess(sub1);
+		if (!phone && !a.isCarActivityNotMirror()) {
 			sub1.addButton(o -> {
 				o.title = R.string.export_prefs;
 				o.subtitle = R.string.export_prefs_sub;
@@ -768,6 +756,31 @@ public class SettingsFragment extends MainActivityFragment
 				a.fireBroadcastEvent(FRAGMENT_CONTENT_CHANGED);
 			}
 		};
+	}
+
+	private static void addNotificationAccess(PreferenceSet set) {
+		set.addButton(o -> {
+			o.title = R.string.notification_access;
+			o.subtitle = R.string.notification_access_sub;
+			o.onClick = () -> {
+				Context ctx = FermataApplication.get();
+				Intent i;
+
+				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+					i = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
+							Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+							new ComponentName(ctx, MediaSessionListener.class).flattenToString());
+				} else {
+					i = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
+				}
+
+				try {
+					ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+				} catch (Exception ex) {
+					Log.e(ex, "Failed to open notification access settings");
+				}
+			};
+		});
 	}
 
 	private void addAAInterface(MainActivityDelegate a, PreferenceSet ps) {

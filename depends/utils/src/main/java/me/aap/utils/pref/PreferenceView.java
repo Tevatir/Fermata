@@ -123,9 +123,7 @@ public class PreferenceView extends ConstraintLayout {
 	private void setTextAppearance(Context ctx, TextView v, @StyleRes int res, float scale) {
 		v.setTextAppearance(res);
 		TypedArray ta = ctx.obtainStyledAttributes(res, new int[]{android.R.attr.textSize});
-		boolean hl = (opts != null) && opts.highlight;
-		boolean title = (v == getTitleView());
-		// Klasik Android ayarlar listesi: normal yazi boyutu, kart yok. Vurgulu olanlar yalniz renkle ayrilir.
+		// Klasik Android ayarlar listesi: normal yazi boyutu, kart yok. Butun basliklar ayni renk.
 		float k = 1f;
 		v.setTextSize(COMPLEX_UNIT_PX, ta.getDimensionPixelSize(0, 0) * scale * k);
 		ta.recycle();
@@ -135,8 +133,7 @@ public class PreferenceView extends ConstraintLayout {
 			origMinH = getMinimumHeight();
 			bgSaved = true;
 		}
-		if (hl && title) v.setTextColor(0xFFFFB74D);
-		else v.setTextColor(textTint);
+		v.setTextColor(textTint);
 		if (getBackground() != origBg) setBackground(origBg);
 		setPadding(origPad[0], origPad[1], origPad[2], origPad[3]);
 		setMinimumHeight(origMinH);

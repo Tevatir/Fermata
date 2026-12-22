@@ -491,6 +491,7 @@ public class MainActivityDelegate extends ActivityDelegate
 			case MainActivityPrefs.THEME_CLASSIC -> R.style.AppTheme_Classic;
 			default -> R.style.AppTheme_Dark;
 		};
+		if (AUTO) theme = R.style.AppTheme_Black;
 		ctx.setTheme(theme);
 		if ((VERSION.SDK_INT >= VERSION_CODES.S) && (ctx instanceof Activity a)) {
 			a.getSplashScreen().setSplashScreenTheme(theme);
@@ -1018,7 +1019,10 @@ public class MainActivityDelegate extends ActivityDelegate
 		floatingButton = a.findViewById(R.id.floating_button);
 		floatingButton.setScale(getPrefs().getTextIconSizePref(this));
 		controlPanel.bind(getMediaServiceBinder());
-		if (isPhoneUi()) navBar.setVisibility(GONE);
+		if (isPhoneUi()) {
+			navBar.setVisibility(GONE);
+			floatingButton.setVisibility(GONE);
+		}
 
 		if (VERSION.SDK_INT >= VERSION_CODES.VANILLA_ICE_CREAM && !a.isCarActivity()) {
 			ViewCompat.setOnApplyWindowInsetsListener(toolBar, (v, insets) -> {
