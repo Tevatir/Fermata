@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <automotiveApp xmlns:tools="http://schemas.android.com/tools">
-    <uses name="media" />
+    <!-- media kaldirildi: bos "Tevatir Radyo" tusu Android Auto'da gorunmesin (VLC kullaniliyor) -->
 <!--    <uses name="template" />-->
     <uses
         name="service"
