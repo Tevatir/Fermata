@@ -20,6 +20,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
+import me.aap.fermata.ui.activity.MainActivityPrefs;
 import me.aap.utils.log.Log;
 
 /**
@@ -217,6 +218,15 @@ final class VoiceAssistant {
 			}
 			default -> {
 			}
+		}
+
+		// "taniyi ac", "tani kutusunu kapat": ayardaki tani kutusunu acar/kapatir (uygulama acma
+		// kaliplarindan once bakilmali)
+		boolean dm = t.matches("^tani(?:\\s*yi)?(?:\\s+(?:kutusu(?:nu)?|tusu(?:nu)?))?\\s+(?:ac|goster|kapat|kapa|gizle)$");
+		if (dm) {
+			boolean on = t.endsWith(" ac") || t.endsWith(" goster");
+			MainActivityPrefs.get().applyBooleanPref(MainActivityPrefs.MIRROR_DEBUG, on);
+			return on ? "Tani kutusu acildi" : "Tani kutusu kapatildi";
 		}
 
 		// "telefonun ana ekranina don", "ana ekrana don" (navigasyon kaliplarindan once bakilmali)
