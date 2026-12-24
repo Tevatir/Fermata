@@ -23,6 +23,8 @@ sleep 45
 $UI dismiss
 
 echo "== Kurulum: $APK ($PKG)"
+ls -l "$APK"
+unzip -l "$APK" | awk '$1>1000000 {print $1, $4}'
 adb install -r -g "$APK" || { echo "KURULUM BASARISIZ"; exit 0; }
 adb logcat -c
 
@@ -32,10 +34,9 @@ sleep 12
 $UI shot 01-acilis
 
 echo "== Izin sihirbazi: her adimin goruntusunu al, 'Simdi degil' ile gec"
-for i in 1 2 3 4 5 6; do
-  $UI wait "Adım" "Step" || break
-  $UI shot "02-izin-adim-$i"
+for i in $(seq 1 12); do
   $UI tap "Şimdi değil" "Not now" || break
+  sleep 2
 done
 sleep 2
 $UI shot 03-ana-ekran
