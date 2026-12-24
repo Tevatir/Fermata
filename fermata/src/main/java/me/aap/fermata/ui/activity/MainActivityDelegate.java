@@ -370,10 +370,7 @@ public class MainActivityDelegate extends ActivityDelegate
 	}
 
 	private void checkUpdates() {
-		if (!AUTO) return;
-		if (getAppActivity() instanceof MainActivity a) a.uninstallControl().thenRun(() -> {
-			if (getPrefs().getCheckUpdatesPref()) a.checkUpdates();
-		});
+		// Orijinal Fermata'nin guncelleme kontrolu kapali: guncellemeleri yalniz Updater yapar
 	}
 
 	@Override
