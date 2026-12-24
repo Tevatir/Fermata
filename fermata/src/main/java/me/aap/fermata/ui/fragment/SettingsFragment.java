@@ -728,7 +728,7 @@ public class SettingsFragment extends MainActivityFragment
 			});
 		}
 		if (BuildConfig.AUTO) {
-			sub1.addBooleanPref(o -> {
+			if (!phone) sub1.addBooleanPref(o -> {
 				o.store = a.getPrefs();
 				o.pref = MainActivityPrefs.CHECK_UPDATES;
 				o.title = R.string.check_updates;
