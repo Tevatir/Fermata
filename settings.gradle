@@ -32,6 +32,8 @@ project(':utils').projectDir = file('depends/utils')
 file('modules').eachDir {
     def name = ':' + it.name
     if ((':gdrive' == name) && !gradle.ext.enableGoogleServices) return
+    // Altyazi uretme ve ceviri motorlari pakete alinmaz (yaklasik 100 MB)
+    if (name in [':whisper', ':opusmt', ':mlkit']) return
     gradle.ext.modules.add(name)
     include name
     project(name).projectDir = it
