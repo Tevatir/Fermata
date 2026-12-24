@@ -40,31 +40,14 @@ done
 sleep 2
 $UI shot 03-ana-ekran
 
-echo "== TV bolumu"
-# Alt menudeki 4. simge (TV); metin bulunamazsa koordinatla dokun
-$UI tap "TV" "Televizyon" || adb shell input tap 756 2280
-sleep 10
-$UI shot 04-tv-kaynaklar
-
-echo "== Turk TV Kanallari"
-if $UI tap "Türk TV"; then
-  sleep 8
-  $UI shot 05-tv-gruplar
-  $UI tap "News" "Haber" && sleep 5 && $UI shot 06-tv-haber
-  $UI tap "TRT Haber" "CNN" "NTV" && sleep 15 && $UI shot 07-tv-oynatma
-  adb shell input keyevent KEYCODE_BACK; sleep 2
-  adb shell input keyevent KEYCODE_BACK; sleep 2
-  adb shell input keyevent KEYCODE_BACK; sleep 2
-fi
-
-echo "== Turk Radyolari"
-$UI tap "TV" "Televizyon" || adb shell input tap 756 2280; sleep 5
-if $UI tap "Türk Radyo"; then
-  sleep 8
-  $UI shot 08-radyo-gruplar
-  $UI tap "En Çok" && sleep 5 && $UI shot 09-radyo-populer
-  $UI tap "Kral" "Power" "FM" && sleep 10 && $UI shot 10-radyo-oynatma
-fi
+echo "== Ayar menuleri"
+for m in "Araç ekranı" "Sesli kontrol" "Diğer"; do
+  if $UI tap "$m"; then
+    sleep 4
+    $UI shot "04-menu-$(echo "$m" | cut -c1-3)"
+    adb shell input keyevent KEYCODE_BACK; sleep 3
+  fi
+done
 
 echo "== Uygulama hala calisiyor mu?"
 if adb shell pidof "$PKG" >/dev/null; then echo "UYGULAMA CALISIYOR"; else echo "UYGULAMA KAPANMIS"; fi

@@ -39,7 +39,7 @@ jobs:
         run: |
           id="${{ github.event.workflow_run.id }}"
           if [ -z "$id" ]; then
-            id=$(gh run list -R "$GITHUB_REPOSITORY" -w "Build APK" -b master -s success -L 1 --json databaseId -q '.[0].databaseId')
+            id=$(gh run list -R "$GITHUB_REPOSITORY" -w "Build APK" -b "$GITHUB_REF_NAME" -s success -L 1 --json databaseId -q '.[0].databaseId')
           fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
