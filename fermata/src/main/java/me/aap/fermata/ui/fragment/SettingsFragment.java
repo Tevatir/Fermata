@@ -390,6 +390,9 @@ public class SettingsFragment extends MainActivityFragment
 			o.cmp = String::compareTo;
 			o.stringValues = CollectionUtils.mapToArray(MainActivityPrefs.Lang.getValues(),
 					v -> v.locale.getDisplayName(), String[]::new);
+			// Yalniz Turkce ve Ingilizce (kayitli sira numaralari degismesin diye filtre)
+			o.valuesFilter = i -> (i == MainActivityPrefs.Lang.EN.ordinal())
+					|| (i == MainActivityPrefs.Lang.TR.ordinal());
 		});
 
 		sub1 = set.subSet(o -> o.title = R.string.key_bindings);
@@ -570,6 +573,7 @@ public class SettingsFragment extends MainActivityFragment
 				o.pref = VOICE_CONTROL_LANG;
 				o.store = a.getPrefs();
 				o.formatSubtitle = true;
+				o.locales = () -> new Locale[]{new Locale("tr", "TR"), Locale.US};
 				o.visibility = PrefCondition.create(a.getPrefs(), VOICE_CONTROl_ENABLED);
 			});
 		}

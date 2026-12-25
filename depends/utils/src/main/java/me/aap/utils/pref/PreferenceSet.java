@@ -196,6 +196,8 @@ public class PreferenceSet implements Supplier<PreferenceView.Opts> {
 				}
 			}
 
+			if (currentIdx == -1) currentIdx = 0;
+
 			String[] values = mapToArray(Arrays.asList(locales), Locale::getDisplayName, String[]::new);
 			PreferenceStore.Pref<IntSupplier> pref = PreferenceStore.Pref.i("L", currentIdx);
 			BasicPreferenceStore ps = new BasicPreferenceStore();
