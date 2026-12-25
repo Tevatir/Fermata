@@ -294,6 +294,19 @@ public class MirrorDisplay {
 					session.isDoneNotFailed() + " yuzey=" + (sc != null));
 			return;
 		}
+		// Tam Ekran yolunda dokunma buraya gelir: mavi cubuk dugmeleri burada da calissin
+		int b = navHit(d);
+		if (b != 0) {
+			scheduleCollapse();
+			if (b == 1) d.back();
+			else if (b == 2) d.home();
+			else if (b == 4) startVoice();
+			else FermataApplication.get().getHandler().post(() -> {
+				var o = overlay;
+				if (o != null) o.menuTap();
+			});
+			return;
+		}
 		if ((d.getActivity() == null) && ShellTouch.prepare(FermataApplication.get())) {
 			ShellTouch.touch("d", dx, dy, this::dbg);
 			ShellTouch.touch("u", dx, dy, this::dbg);
