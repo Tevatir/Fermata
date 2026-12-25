@@ -25,6 +25,21 @@ $UI dismiss
 echo "== Kurulum: $APK ($PKG)"
 ls -l "$APK"
 unzip -l "$APK" | awk '$1>1000000 {print $1, $4}'
+echo "== Yukseltme testi: once yayindaki surum"
+if curl -fsSL -o /tmp/eski.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/son/tevatir.apk" \
+    && adb install -r -g /tmp/eski.apk; then
+  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+  sleep 12
+  for i in $(seq 1 12); do
+    $UI tap "Şimdi değil" "Not now" || break
+    sleep 2
+  done
+  $UI shot 00-eski-surum
+  adb shell am force-stop "$PKG"
+  echo "Eski surum kuruldu, ustune yenisi kuruluyor"
+else
+  echo "ESKI SURUM KURULAMADI"
+fi
 adb install -r -g "$APK" || { echo "KURULUM BASARISIZ"; exit 0; }
 adb logcat -c
 

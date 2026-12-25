@@ -196,7 +196,7 @@ public class MediaEngineManager implements PreferenceStore.Listener {
 	}
 
 	private void setExoPlayer(boolean install) {
-		if (lib.getPrefs().getExoEnabledPref()) {
+		if (lib.getPrefs().getExoEnabledPref() && isProviderAvailable(EXO_PROV_CLASS)) {
 			try {
 				exoPlayer = (MediaEngineProvider) Class.forName(EXO_PROV_CLASS).newInstance();
 				exoPlayer.init(lib.getContext());
@@ -215,7 +215,7 @@ public class MediaEngineManager implements PreferenceStore.Listener {
 	}
 
 	private void setVlcPlayer(boolean install) {
-		if (lib.getPrefs().getVlcEnabledPref()) {
+		if (lib.getPrefs().getVlcEnabledPref() && isProviderAvailable(VLC_PROV_CLASS)) {
 			try {
 				vlcPlayer = (MediaEngineProvider) Class.forName(VLC_PROV_CLASS).newInstance();
 				vlcPlayer.init(lib.getContext());
