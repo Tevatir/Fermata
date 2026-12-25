@@ -416,7 +416,7 @@ public class MirrorDisplay {
 		if (o == null) return 0;
 		float px = screenX(d), py = screenY(d);
 		return hit(o.backBtn, px, py) ? 1 : hit(o.homeBtn, px, py) ? 2 : hit(o.dragBtn, px, py) ? 3 :
-				hit(o.voiceBtn, px, py) ? 4 : hit(o.fermataBtn, px, py) ? 5 : 0;
+				hit(o.voiceBtn, px, py) ? 4 : 0;
 	}
 
 	private float screenX(EventDispatcher d) {
@@ -438,23 +438,6 @@ public class MirrorDisplay {
 		FermataApplication.get().getHandler().post(() -> {
 			var o = overlay;
 			if (o != null) o.scheduleCollapse();
-		});
-	}
-
-	/** Fermata'yi (radyo, TV listeleri, medya) acar. */
-	private void openFermata() {
-		FermataApplication.get().getHandler().post(() -> {
-			var o = overlay;
-			if (o == null) return;
-			try {
-				var i = new android.content.Intent(o.getContext(),
-						me.aap.fermata.ui.activity.MainActivity.class);
-				i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK |
-						android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
-				o.getContext().startActivity(i);
-			} catch (Exception err) {
-				Log.e(err, "Failed to open Fermata");
-			}
 		});
 	}
 
@@ -532,7 +515,6 @@ public class MirrorDisplay {
 					if (navHit(d) == b) {
 						if (b == 1) d.back();
 						else if (b == 4) startVoice();
-						else if (b == 5) openFermata();
 						else d.home();
 					}
 				} else if (action == MotionEvent.ACTION_CANCEL) {
@@ -1147,7 +1129,6 @@ public class MirrorDisplay {
 		android.widget.TextView homeBtn;
 		android.widget.TextView dragBtn;
 		android.widget.TextView voiceBtn;
-		android.widget.TextView fermataBtn;
 		android.widget.TextView voiceMsg;
 		android.widget.LinearLayout bar;
 		FrameLayout.LayoutParams barLp;
@@ -1173,7 +1154,6 @@ public class MirrorDisplay {
 			bar.addView(dragBtn);
 			backBtn = navButton(context, "\u25C0  Geri", d);
 			homeBtn = navButton(context, "\u2302  Ana ekran", d);
-			fermataBtn = navButton(context, "Fermata", d);
 			voiceBtn = navButton(context, "\uD83C\uDFA4  Sesli komut", d);
 			var lp = new android.widget.LinearLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -1182,7 +1162,6 @@ public class MirrorDisplay {
 			bar.addView(backBtn, lp);
 			var lp2 = new android.widget.LinearLayout.LayoutParams(lp);
 			bar.addView(homeBtn, lp2);
-			bar.addView(fermataBtn, new android.widget.LinearLayout.LayoutParams(lp));
 			bar.addView(voiceBtn, new android.widget.LinearLayout.LayoutParams(lp));
 			voiceMsg = new android.widget.TextView(context);
 			voiceMsg.setTextColor(Color.WHITE);
@@ -1245,7 +1224,6 @@ public class MirrorDisplay {
 			int v = c ? android.view.View.GONE : android.view.View.VISIBLE;
 			backBtn.setVisibility(v);
 			homeBtn.setVisibility(v);
-			fermataBtn.setVisibility(v);
 			voiceBtn.setVisibility(v);
 			if (getWidth() == 0) return;
 			if (centered) topCenter();
