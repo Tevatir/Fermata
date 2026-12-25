@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <automotiveApp xmlns:tools="http://schemas.android.com/tools">
     <!-- media kaldirildi: bos "Tevatir Radyo" tusu Android Auto'da gorunmesin (VLC kullaniliyor) -->
-<!--    <uses name="template" />-->
+<!-- template: "Tevatir Tam Ekran" (navigasyon turu) gorunsun; Android Auto acilista son navigasyon uygulamasini baslatir -->
+    <uses name="template" />
     <uses
         name="service"
         tools:ignore="InvalidUsesTagAttribute" />
