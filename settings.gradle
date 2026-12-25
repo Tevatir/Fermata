@@ -32,8 +32,10 @@ project(':utils').projectDir = file('depends/utils')
 file('modules').eachDir {
     def name = ':' + it.name
     if ((':gdrive' == name) && !gradle.ext.enableGoogleServices) return
-    // Altyazi/ceviri motorlari ve gomulu VLC pakete alinmaz
-    if (name in [':whisper', ':opusmt', ':mlkit', ':vlc']) return
+    // Ayna uygulamasina gerekmeyen moduller pakete alinmaz: altyazi/ceviri, gomulu VLC,
+    // YouTube/web, yayin (cast), sohbet, kelime calisma, poi, ag klasorleri
+    if (name in [':whisper', ':opusmt', ':mlkit', ':vlc', ':web', ':cast', ':chat', ':felex',
+                 ':poi', ':sftp', ':smb']) return
     gradle.ext.modules.add(name)
     include name
     project(name).projectDir = it
