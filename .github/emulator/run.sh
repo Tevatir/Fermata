@@ -65,6 +65,12 @@ for m in "Araç ekranı" "Sesli kontrol" "Diğer"; do
   fi
 done
 
+echo "== Hata kaydi penceresi"
+if $UI tap "Araç ekranı"; then
+  sleep 3
+  if $UI tap "Hata kaydı"; then sleep 3; $UI shot 05-hata-kaydi; adb shell input keyevent KEYCODE_BACK; sleep 2; fi
+fi
+
 echo "== Uygulama hala calisiyor mu?"
 if adb shell pidof "$PKG" >/dev/null; then echo "UYGULAMA CALISIYOR"; else echo "UYGULAMA KAPANMIS"; fi
 

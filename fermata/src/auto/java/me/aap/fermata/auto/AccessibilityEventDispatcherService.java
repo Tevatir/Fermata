@@ -335,6 +335,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	public void onCreate() {
 		super.onCreate();
 		instance = this;
+		me.aap.fermata.util.EventLog.add("erisilebilirlik hizmeti baglandi", false);
 		if (VERSION.SDK_INT < VERSION_CODES.TIRAMISU) return;
 		windowIds.clear();
 		windowIds.addAll(listWindows());
@@ -344,6 +345,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	public void onDestroy() {
 		super.onDestroy();
 		instance = null;
+		me.aap.fermata.util.EventLog.add("erisilebilirlik hizmeti KAPANDI", true);
 	}
 
 	@Override

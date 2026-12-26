@@ -293,6 +293,47 @@ public class SettingsFragment extends MainActivityFragment
 				false);
 	}
 
+	/** Hata kaydi penceresi: hatalar kirmizi, gun basliklari kalin. */
+	private static void showEventLog(Context ctx) {
+		var text = new android.text.SpannableStringBuilder();
+		for (var line : me.aap.fermata.util.EventLog.read()) {
+			int start = text.length();
+			text.append(line).append('\n');
+			boolean day = line.startsWith("== ");
+			boolean error = (line.length() > 10) && line.startsWith(" E ", 8);
+			if (!day && !error) continue;
+			if (error) {
+				text.setSpan(new android.text.style.ForegroundColorSpan(0xFFFF5252), start, text.length(),
+						android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+			}
+			text.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), start,
+					text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+		}
+		if (text.length() == 0) text.append(ctx.getString(R.string.event_log_empty));
+		var view = new android.widget.TextView(ctx);
+		view.setText(text);
+		view.setTextSize(12f);
+		view.setTextColor(0xFFFFFFFF);
+		view.setTextIsSelectable(true);
+		view.setPadding(32, 24, 32, 24);
+		var scroll = new android.widget.ScrollView(ctx);
+		scroll.addView(view);
+		new android.app.AlertDialog.Builder(ctx, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+				.setTitle(R.string.event_log)
+				.setView(scroll)
+				.setPositiveButton(android.R.string.ok, null)
+				.setNeutralButton(R.string.event_log_share, (d, w) -> {
+					var send = new Intent(Intent.ACTION_SEND).setType("text/plain");
+					var s = text.toString();
+					// Paylasim boyutu sinirli: en yeni kisim en ustte
+					send.putExtra(Intent.EXTRA_TEXT, (s.length() > 60000) ? s.substring(0, 60000) : s);
+					ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.event_log_share)));
+				})
+				.setNegativeButton(R.string.event_log_clear,
+						(d, w) -> me.aap.fermata.util.EventLog.clear())
+				.show();
+	}
+
 	private PreferenceViewAdapter createAdapter(MainActivityDelegate a) {
 		MediaLibPrefs mediaPrefs = a.getMediaServiceBinder().getLib().getPrefs();
 		int[] timeUnits =
@@ -353,6 +394,12 @@ public class SettingsFragment extends MainActivityFragment
 				o.title = R.string.mirror_debug;
 				o.subtitle = R.string.mirror_debug_sub;
 				o.highlight = true;
+			});
+			if (!a.getAppActivity().isCarActivity()) aynaSet.addButton(o -> {
+				o.title = R.string.event_log;
+				o.subtitle = R.string.event_log_sub;
+				o.highlight = true;
+				o.onClick = () -> showEventLog(a.getContext());
 			});
 		}
 

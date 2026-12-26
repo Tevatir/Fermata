@@ -425,4 +425,9 @@
     <string name="mirror_density_4">Largest (200%)</string>
     <string name="mirror_fast_touch">Fast touch service (experimental)</string>
     <string name="mirror_fast_touch_sub">Needs wireless debugging. When off, touch works through the accessibility service.</string>
+    <string name="event_log">Error log</string>
+    <string name="event_log_sub">Events and errors of the last 4 days (errors in red)</string>
+    <string name="event_log_empty">No records yet</string>
+    <string name="event_log_share">Share</string>
+    <string name="event_log_clear">Clear</string>
 </resources>

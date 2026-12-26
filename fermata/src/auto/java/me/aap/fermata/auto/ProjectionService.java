@@ -49,6 +49,7 @@ public class ProjectionService extends Service {
 					else ctx.startService(intent);
 				} catch (Exception startErr) {
 					Log.e(startErr, "Failed to start ProjectionService");
+					me.aap.fermata.util.EventLog.error("yakalama hizmeti baslatilamadi", startErr);
 					promise = null;
 					p.completeExceptionally(startErr);
 				}
@@ -97,6 +98,7 @@ public class ProjectionService extends Service {
 			}
 		} catch (Exception err) {
 			Log.e(err, "Failed to start foreground ProjectionService");
+			me.aap.fermata.util.EventLog.error("yakalama hizmeti one alinamadi", err);
 			var p = promise;
 			promise = null;
 			if (p != null) p.completeExceptionally(err);

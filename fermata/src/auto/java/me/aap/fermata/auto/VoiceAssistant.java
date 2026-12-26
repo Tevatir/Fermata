@@ -85,6 +85,7 @@ final class VoiceAssistant {
 				return app[1] + " aciliyor";
 			} catch (Exception err) {
 				Log.e(err, "Failed to open ", app[0]);
+				me.aap.fermata.util.EventLog.error("uygulama acilamadi", err);
 			}
 		}
 		var res = openApp(ctx, app[1].toLowerCase(Locale.US));
@@ -141,6 +142,7 @@ final class VoiceAssistant {
 			@Override
 			public void onError(int error) {
 				Log.w("Speech error ", error);
+				me.aap.fermata.util.EventLog.add("sesli komut: ses hatasi " + error, true);
 				status.accept(error == SpeechRecognizer.ERROR_NO_MATCH ||
 						error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "Duyamadim, tekrar dene" :
 						"Ses hatasi (" + error + ")");
@@ -311,6 +313,7 @@ final class VoiceAssistant {
 			return bestLabel + " aciliyor";
 		} catch (Exception err) {
 			Log.e(err, "Failed to open ", bestPkg);
+			me.aap.fermata.util.EventLog.error("uygulama acilamadi", err);
 			return "Uygulama acilamadi";
 		}
 	}
@@ -351,6 +354,7 @@ final class VoiceAssistant {
 				ctx.startActivity(i);
 			} catch (Exception err2) {
 				Log.e(err2, "Failed to start ", i);
+				me.aap.fermata.util.EventLog.error("harita acilamadi", err2);
 				return "Harita uygulamasi acilamadi";
 			}
 		}

@@ -167,6 +167,7 @@ public class MirrorDisplay {
 			started();
 		} catch (Throwable err) {
 			Log.e(err, "Failed to recover mirror");
+			me.aap.fermata.util.EventLog.error("ayna kurtarilamadi", err);
 			noSession();
 			createSession();
 		}
@@ -182,6 +183,7 @@ public class MirrorDisplay {
 			createSession();
 		} catch (Throwable err) {
 			Log.e(err, "Failed to hard recover mirror");
+			me.aap.fermata.util.EventLog.error("ayna tam kurtarilamadi", err);
 		}
 	}
 
@@ -239,6 +241,7 @@ public class MirrorDisplay {
 					if (session.isDoneNotFailed()) session.getOrThrow().setSurface(c);
 				} catch (Throwable err) {
 					Log.e(err, "Failed to apply mirror scale");
+					me.aap.fermata.util.EventLog.error("ekran olcusu uygulanamadi", err);
 				}
 			});
 		};
@@ -342,6 +345,9 @@ public class MirrorDisplay {
 
 	/** Olay kaydi: tani kutusunda son olaylar gorunur (arama sonrasi siyah ekran icin). */
 	static void ev(String s) {
+		if (!s.startsWith("cubuk ")) {
+			me.aap.fermata.util.EventLog.add(s, s.contains("DURDU") || s.contains("IPTAL"));
+		}
 		synchronized (events) {
 			events.addLast(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(new java.util.Date()) +
 					" " + s);
@@ -707,6 +713,7 @@ public class MirrorDisplay {
 				dbg(lastMsg);
 			} catch (Exception err) {
 				Log.e(err, "Failed to add overlay");
+				me.aap.fermata.util.EventLog.error("mavi cubuk katmani eklenemedi", err);
 			}
 		}
 
@@ -866,19 +873,23 @@ public class MirrorDisplay {
 			if (err != null) {
 				if (isCancellation(err)) {
 					drawMsg(R.string.screen_capture_rejected);
+					me.aap.fermata.util.EventLog.error("ekran yakalama izni reddedildi", null);
 					cleanUp();
 					return;
 				}
 				Log.e(err, "Failed to create media projection");
+				me.aap.fermata.util.EventLog.error("ekran yakalama baslatilamadi", err);
 				retryCreateSession(p);
 			} else if (mp == null) {
 				Log.e("Failed to create media projection");
+				me.aap.fermata.util.EventLog.error("ekran yakalama bos dondu", null);
 				retryCreateSession(p);
 			} else {
 				try {
 					p.complete(new Session(mp, this));
 				} catch (Exception ex) {
 					Log.e(ex, "Failed to create media projection");
+					me.aap.fermata.util.EventLog.error("sanal ekran kurulamadi", ex);
 					retryCreateSession(p);
 				}
 			}
@@ -1091,6 +1102,7 @@ public class MirrorDisplay {
 						land ? big : small, land ? small : big, mode);
 			} catch (Exception ex) {
 				Log.e(ex, "MirrorRenderer failed, using normal mode");
+				me.aap.fermata.util.EventLog.error("goruntu olcekleyici hatasi", ex);
 				rendererError = ex.toString();
 				return null;
 			}

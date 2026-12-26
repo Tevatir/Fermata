@@ -419,4 +419,9 @@
     <string name="mirror_density_4">En büyük (%200)</string>
     <string name="mirror_fast_touch">Hızlı dokunma servisi (deneysel)</string>
     <string name="mirror_fast_touch_sub">Kablosuz hata ayıklama gerektirir. Kapalıyken dokunma erişilebilirlik servisiyle çalışır.</string>
+    <string name="event_log">Hata kaydı</string>
+    <string name="event_log_sub">Son 4 günün olayları ve hataları (hatalar kırmızı)</string>
+    <string name="event_log_empty">Henüz kayıt yok</string>
+    <string name="event_log_share">Paylaş</string>
+    <string name="event_log_clear">Temizle</string>
 </resources>
