@@ -1,0 +1,193 @@
+--------- beginning of main
+12-26 16:16:27.991  4253  4707 E HwDetectorWithState: a: 3
+12-26 16:16:28.057  7838  7838 E ta.auto.tevatir: Not starting debugger since process cannot load the jdwp agent.
+12-26 16:16:28.118  3300  3317 E BpfHandler: Unsupported protocol: 1
+--------- beginning of system
+12-26 16:16:28.737  7838  7915 E ActivityThread: Failed to find provider info for androidx.car.app.connection
+12-26 16:16:29.329  6953  7098 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
+12-26 16:16:29.493  3359  5254 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-26 16:16:29.589  3646  7932 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-26 16:16:29.592  3646  7932 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-26 16:16:30.649  3646  7932 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-26 16:16:30.651  3646  7932 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-26 16:16:31.147  6953  7804 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-26 16:16:31.870  3359  3391 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-26 16:16:31.876  3359  3391 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-26 16:16:31.930  3646  7932 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-26 16:16:31.933  3646  7932 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-26 16:16:32.738  6953  7024 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-26 16:16:35.377  4329  4902 E SingleDataFileGroupPop: Failed to add file group 
+12-26 16:16:35.391  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.391  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.391  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.391  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.391  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.391  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.391  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.392  4329  4902 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@3e74537} with executor MoreExecutors.directExecutor()
+12-26 16:16:35.392  4329  4902 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 16:16:35.392  4329  4902 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 16:16:35.392  4329  4902 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-26 16:16:35.392  4329  4902 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 16:16:35.392  4329  4902 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-26 16:16:35.392  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.392  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.392  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.392  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.405  4329  4902 E SingleDataFileGroupPop: Failed to add file group 
+12-26 16:16:35.406  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.407  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.407  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.407  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.408  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.408  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.408  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.408  4329  4902 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@560fdd3} with executor MoreExecutors.directExecutor()
+12-26 16:16:35.408  4329  4902 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 16:16:35.408  4329  4902 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 16:16:35.408  4329  4902 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-26 16:16:35.408  4329  4902 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 16:16:35.408  4329  4902 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-26 16:16:35.408  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.408  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.408  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:35.408  4329  4902 E PhFileGroupPop: Failed to add file group 
+12-26 16:16:41.177  4329  4329 E A       : onError
+12-26 16:16:41.177  4329  4329 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-26 16:16:41.177  4329  4329 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-26 16:16:41.177  4329  4329 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-26 16:16:41.177  4329  4329 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 16:16:41.177  4329  4329 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 16:16:41.177  4329  4329 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-26 16:16:41.177  4329  4329 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-26 16:16:41.177  4329  4329 E A       : 	... 15 more
+12-26 16:16:41.177  4329  4329 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-26 16:16:41.177  4329  4329 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-26 16:16:41.177  4329  4329 E A       : 	... 12 more
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: Exception in upload method
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.b(PG:1)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.o.read(PG:2)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at org.chromium.net.impl.r.run(PG:5)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.al.run(Unknown Source:2)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.k.run(PG:2)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 16:16:41.178  4329  4708 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 16:16:42.630  3359  3391 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-26 16:16:42.630  3359  3391 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-26 16:16:53.873  4329  4329 E A       : Task 255 failed or timed out. Client 19040941648251707 disconnecting from SearchService!
+12-26 16:16:53.873  4329  4329 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-26 16:16:53.873  4329  4329 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-26 16:16:53.873  4329  4329 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-26 16:16:53.873  4329  4329 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-26 16:16:53.873  4329  4329 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-26 16:16:53.873  4329  4329 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-26 16:16:53.873  4329  4329 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-26 16:16:53.873  4329  4329 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 16:16:53.873  4329  4329 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 16:16:53.873  4329  4329 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 16:16:53.873  4329  4329 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-26 16:16:53.873  4329  4329 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 16:16:53.873  4329  4329 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 16:16:53.873  4329  4329 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 16:16:53.873  4329  4329 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: PERIODIC background task MDD_CELLULAR_CHARGING_TASK was cancelled.
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 16:16:53.879  4329  4902 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 16:16:54.072  4329  4329 E A       : Task 255 failed or timed out. Client 19040941648251743 disconnecting from SearchService!
+12-26 16:16:54.072  4329  4329 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-26 16:16:54.072  4329  4329 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-26 16:16:54.072  4329  4329 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-26 16:16:54.072  4329  4329 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-26 16:16:54.072  4329  4329 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-26 16:16:54.072  4329  4329 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-26 16:16:54.072  4329  4329 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-26 16:16:54.072  4329  4329 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 16:16:54.072  4329  4329 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 16:16:54.072  4329  4329 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 16:16:54.072  4329  4329 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-26 16:16:54.072  4329  4329 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 16:16:54.072  4329  4329 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 16:16:54.072  4329  4329 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 16:16:54.072  4329  4329 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: PERIODIC background task MDD_WIFI_CHARGING_TASK was cancelled.
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 16:16:54.075  4329  4902 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 16:16:54.822  4329  8107 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798301712460
+12-26 16:16:54.831  4329  4897 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798301712461
+12-26 16:17:29.879  6953  7098 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **

@@ -1,0 +1,80 @@
+== Dil: Turkce
+Dil: tr-TR
+== Emulatorun sakinlesmesini bekle
+== Kurulum: apk/APK-2.0.2-a1c8d88-tevatir-master/fermata-2.0.2-a1c8d88-auto-release-universal.apk (me.aap.fermata.auto.tevatir)
+-rw-r--r-- 1 runner runner 9006706 Dec 26 16:12 apk/APK-2.0.2-a1c8d88-tevatir-master/fermata-2.0.2-a1c8d88-auto-release-universal.apk
+Archive: 
+Length Name
+8542860 classes.dex
+3188608 classes2.dex
+2103592 lib/arm64-v8a/libconscrypt_jni.so
+16702958 
+== Yukseltme testi: once yayindaki surum
+Performing Streamed Install
+Success
+  bash arg: -p
+  bash arg: me.aap.fermata.auto.tevatir
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, me.aap.fermata.auto.tevatir, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "me.aap.fermata.auto.tevatir"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="me.aap.fermata.auto.tevatir"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=20ms (0ms mobile, 0ms wifi, 20ms not connected)
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+NOT FOUND: ['Şimdi değil', 'Not now']
+shot 00-eski-surum
+Eski surum kuruldu, ustune yenisi kuruluyor
+Performing Streamed Install
+Success
+== Uygulamayi ac
+  bash arg: -p
+  bash arg: me.aap.fermata.auto.tevatir
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, me.aap.fermata.auto.tevatir, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "me.aap.fermata.auto.tevatir"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="me.aap.fermata.auto.tevatir"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=52ms (0ms mobile, 0ms wifi, 52ms not connected)
+shot 01-acilis
+== Izin sihirbazi: her adimin goruntusunu al, 'Simdi degil' ile gec
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+tap 'ŞİMDİ DEĞİL'
+NOT FOUND: ['Şimdi değil', 'Not now']
+shot 03-ana-ekran
+== Ayar menuleri
+tap 'Araç ekranı (Ayna)'
+shot 04-menu-Ara
+tap 'Sesli kontrol'
+shot 04-menu-Ses
+tap 'Diğer'
+shot 04-menu-Diğ
+== Hata kaydi penceresi
+tap 'Araç ekranı (Ayna)'
+tap 'Hata kaydı'
+shot 05-hata-kaydi
+== Uygulama hala calisiyor mu?
+UYGULAMA CALISIYOR
+== Bitti

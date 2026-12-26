@@ -1,0 +1,97 @@
+--------- beginning of main
+12-26 16:16:27.611  7838  7838 I ta.auto.tevatir: Using CollectorTypeCC GC.
+12-26 16:16:27.612  7838  7838 W ta.auto.tevatir: Unexpected CPU variant for x86: x86_64.
+12-26 16:16:27.612  7838  7838 W ta.auto.tevatir: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 16:16:27.741  7838  7838 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+12-26 16:16:28.057  7838  7838 E ta.auto.tevatir: Not starting debugger since process cannot load the jdwp agent.
+12-26 16:16:28.146  7838  7838 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-26 16:16:28.146  7838  7838 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-26 16:16:28.179  7838  7838 I ta.auto.tevatir: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~_hnBuqrjBoUS9DIvsxgDsw==/me.aap.fermata.auto.tevatir-ykOVwQILBcpEvitTn_9hfA==/base.apk (canonical path /data/app/~~_hnBuqrjBoUS9DIvsxgDsw==/me.aap.fermata.auto.tevatir-ykOVwQILBcpEvitTn_9hfA==/base.apk) in OatFile /data/app/~~HiDzXeobDyVQ8d1PpGRgpg==/me.aap.fermata.auto.tevatir-E9QHE3sGgMe2d_HM1RVsag==/oat/x86_64/base.odex
+12-26 16:16:28.180  7838  7838 D nativeloader: Configuring clns-6 for other apk /data/app/~~HiDzXeobDyVQ8d1PpGRgpg==/me.aap.fermata.auto.tevatir-E9QHE3sGgMe2d_HM1RVsag==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HiDzXeobDyVQ8d1PpGRgpg==/me.aap.fermata.auto.tevatir-E9QHE3sGgMe2d_HM1RVsag==/lib/arm64:/data/app/~~HiDzXeobDyVQ8d1PpGRgpg==/me.aap.fermata.auto.tevatir-E9QHE3sGgMe2d_HM1RVsag==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/me.aap.fermata.auto.tevatir
+12-26 16:16:28.213  7838  7838 V GraphicsEnvironment: Currently set values for:
+12-26 16:16:28.213  7838  7838 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-26 16:16:28.213  7838  7838 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-26 16:16:28.214  7838  7838 V GraphicsEnvironment: ANGLE GameManagerService for me.aap.fermata.auto.tevatir: false
+12-26 16:16:28.214  7838  7838 V GraphicsEnvironment: me.aap.fermata.auto.tevatir is not listed in per-application setting
+12-26 16:16:28.214  7838  7838 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-26 16:16:28.231  7838  7838 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-26 16:16:28.234  7838  7838 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-26 16:16:28.234  7838  7838 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-26 16:16:28.243  7838  7838 D ShizukuProvider: Initialize Sui: false
+12-26 16:16:28.267  7838  7882 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-26 16:16:28.276  7838  7894 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 16:16:28.280  7838  7894 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 16:16:28.282  7838  7894 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 16:16:28.305  7838  7838 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-26 16:16:28.334  7838  7838 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-26 16:16:28.334  7838  7838 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-26 16:16:28.337  7838  7838 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-26 16:16:28.338  7838  7838 W OpenGLRenderer: Unknown dataspace 0
+12-26 16:16:28.352  7838  7892 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 16:16:28.415  7838  7892 I Gralloc4: mapper 4.x is not supported
+12-26 16:16:28.688  7838  7838 W ta.auto.tevatir: type=1400 audit(0.0:40): avc:  denied  { ioctl } for  path="/storage/emulated/0/Android/data/me.aap.fermata.auto.tevatir/cache/metadata.db" dev="fuse" ino=106545 ioctlcmd=0xf50c scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:fuse:s0 tclass=file permissive=0 app=me.aap.fermata.auto.tevatir
+--------- beginning of system
+12-26 16:16:28.737  7838  7915 E ActivityThread: Failed to find provider info for androidx.car.app.connection
+12-26 16:16:28.751  7838  7838 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10192; state: ENABLED
+12-26 16:16:28.808  7838  7838 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10192; state: ENABLED
+12-26 16:16:28.892  7838  7838 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10192; state: ENABLED
+12-26 16:16:28.902  7838  7838 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-26 16:16:29.011  7838  7919 D TrafficStats: tagSocket(104) with statsTag=0xffffffff, statsUid=-1
+12-26 16:16:29.028  7838  7869 I TextToSpeech: Connected to TTS engine
+12-26 16:16:29.043  7838  7928 I TextToSpeech: Setting up the connection to TTS engine...
+12-26 16:16:29.356  7838  7919 I Tevatir : [26-12-26 16:16:29][INFO][UpdateCheck][me.aap.fermata.ui.activity.Updater.lambda$check$1(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:77)] Update check: installed=2.0.2-a1c8d88 latest=2.0.2-a1c8d88
+12-26 16:16:29.556  7838  7869 I OpenGLRenderer: Davey! duration=766ms; Flags=0, FrameTimelineVsyncId=45602, IntendedVsync=168265565849, Vsync=168432232509, InputEventId=0, HandleInputStart=168442842646, AnimationStart=168442842937, PerformTraversalsStart=168442866490, DrawStart=168538299930, FrameDeadline=168282232515, FrameInterval=168436345539, FrameStartTime=16666666, SyncQueued=168541897555, SyncStart=168541914246, IssueDrawCommandsStart=168541970862, SwapBuffers=168815115595, FrameCompleted=169032448671, DequeueBufferDuration=2265, QueueBufferDuration=163214, GpuCompleted=169032448671, SwapBuffersCompleted=169015722013, DisplayPresentTime=0, CommandSubmissionCompleted=168815115595, 
+12-26 16:16:29.747  7838  7838 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-26 16:16:29.768  7838  7869 I OpenGLRenderer: Davey! duration=999ms; Flags=1, FrameTimelineVsyncId=45602, IntendedVsync=168265565849, Vsync=168432232509, InputEventId=0, HandleInputStart=168442842646, AnimationStart=168442842937, PerformTraversalsStart=168442866490, DrawStart=169030026350, FrameDeadline=168282232515, FrameInterval=168436345539, FrameStartTime=16666666, SyncQueued=169030685830, SyncStart=169031057567, IssueDrawCommandsStart=169031095989, SwapBuffers=169178225660, FrameCompleted=169265700064, DequeueBufferDuration=3446, QueueBufferDuration=223176, GpuCompleted=169265700064, SwapBuffersCompleted=169249598831, DisplayPresentTime=0, CommandSubmissionCompleted=169178225660, 
+12-26 16:16:30.026  7838  7869 I OpenGLRenderer: Davey! duration=869ms; Flags=0, FrameTimelineVsyncId=45744, IntendedVsync=168548899171, Vsync=169248899143, InputEventId=0, HandleInputStart=169257535405, AnimationStart=169257535685, PerformTraversalsStart=169257595407, DrawStart=169259279109, FrameDeadline=169065565817, FrameInterval=169257149845, FrameStartTime=16666666, SyncQueued=169260055428, SyncStart=169260726330, IssueDrawCommandsStart=169261027112, SwapBuffers=169279170487, FrameCompleted=169419154580, DequeueBufferDuration=3917, QueueBufferDuration=65080936, GpuCompleted=169419154580, SwapBuffersCompleted=169419042371, DisplayPresentTime=0, CommandSubmissionCompleted=169279170487, 
+12-26 16:16:30.063  7838  7869 I TextToSpeech: Disconnected from TTS engine
+12-26 16:16:30.087  7838  7869 I OpenGLRenderer: Davey! duration=848ms; Flags=0, FrameTimelineVsyncId=45744, IntendedVsync=168548899171, Vsync=169248899143, InputEventId=0, HandleInputStart=169257535405, AnimationStart=169257535685, PerformTraversalsStart=169257595407, DrawStart=169260874617, FrameDeadline=169298899141, FrameInterval=169257149845, FrameStartTime=16666666, SyncQueued=169260990724, SyncStart=169421582232, IssueDrawCommandsStart=169421891419, SwapBuffers=169427562674, FrameCompleted=169557841763, DequeueBufferDuration=2905, QueueBufferDuration=224308, GpuCompleted=169557780268, SwapBuffersCompleted=169557841763, DisplayPresentTime=0, CommandSubmissionCompleted=169427562674, 
+12-26 16:16:31.373  7838  7892 D EGL_emulation: app_time_stats: avg=543.82ms min=161.72ms max=1126.40ms count=5
+12-26 16:16:33.391  7838  7978 D ProfileInstaller: Installing profile for me.aap.fermata.auto.tevatir
+12-26 16:16:44.273  7838  7892 D EGL_emulation: app_time_stats: avg=1034.92ms min=7.09ms max=13327.43ms count=14
+12-26 16:16:44.273  7838  7838 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@38aa82
+12-26 16:16:45.947  7838  7892 D EGL_emulation: app_time_stats: avg=388.95ms min=41.58ms max=1379.17ms count=4
+12-26 16:16:50.236  7838  7892 D EGL_emulation: app_time_stats: avg=425.43ms min=18.10ms max=3903.85ms count=10
+12-26 16:16:50.240  7838  7838 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a438d9b
+12-26 16:16:51.915  7838  7892 D EGL_emulation: app_time_stats: avg=382.91ms min=16.21ms max=1356.36ms count=4
+12-26 16:16:56.339  7838  7892 D EGL_emulation: app_time_stats: avg=436.28ms min=20.39ms max=3986.89ms count=10
+12-26 16:16:56.343  7838  7838 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@15b0f62
+12-26 16:16:58.011  7838  7892 D EGL_emulation: app_time_stats: avg=382.33ms min=30.89ms max=1353.42ms count=4
+12-26 16:17:02.450  7838  7892 D EGL_emulation: app_time_stats: avg=400.08ms min=10.39ms max=4053.65ms count=11
+12-26 16:17:02.458  7838  7838 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2358c1a
+12-26 16:17:04.112  7838  7892 D EGL_emulation: app_time_stats: avg=370.53ms min=9.57ms max=1392.51ms count=4
+12-26 16:17:08.550  7838  7892 D EGL_emulation: app_time_stats: avg=438.00ms min=9.25ms max=4097.11ms count=10
+12-26 16:17:08.568  7838  7838 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@94423d2
+12-26 16:17:10.210  7838  7892 D EGL_emulation: app_time_stats: avg=375.24ms min=14.00ms max=1334.65ms count=4
+12-26 16:17:14.632  7838  7892 D EGL_emulation: app_time_stats: avg=438.34ms min=7.20ms max=4068.80ms count=10
+12-26 16:17:14.651  7838  7838 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ce199df
+12-26 16:17:14.759  7838  7892 D EGL_emulation: app_time_stats: avg=4328.85ms min=20.19ms max=42928.88ms count=10
+12-26 16:17:27.144  7838  7892 D EGL_emulation: app_time_stats: avg=6187.14ms min=50.99ms max=12323.29ms count=2
+12-26 16:17:27.182  7838  7838 D AutofillManager: notifyViewEnteredForFillDialog:1073741824
+12-26 16:17:27.195  7838  7838 D AutofillManager: notifyViewEnteredForFillDialog:1073741825
+12-26 16:17:35.471  7838  7838 I Tevatir : [26-12-26 16:17:35][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:16)] Activity: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=234976000000, downTime=234976000000, deviceId=-1, source=0x0, displayId=-1 }
+12-26 16:17:35.472  7838  7838 I Tevatir : [26-12-26 16:17:35][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:217)] BACK key click
+12-26 16:17:35.472  7838  7838 I Tevatir : [26-12-26 16:17:35][INFO][main][me.aap.fermata.action.KeyEventHandler.performAction(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:10)] Performing action BACK_OR_EXIT
+12-26 16:17:35.484  7838  7838 I Tevatir : [26-12-26 16:17:35][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:16)] Activity: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=234976000000, downTime=234976000000, deviceId=-1, source=0x0, displayId=-1 }
+12-26 16:17:35.494  7838  7892 D EGL_emulation: app_time_stats: avg=2779.46ms min=28.77ms max=8239.02ms count=3
+12-26 16:17:40.610  7838  7838 D AutofillManager: notifyViewEnteredForFillDialog:1073741826
+12-26 16:17:40.611  7838  7892 D EGL_emulation: app_time_stats: avg=5116.40ms min=5116.40ms max=5116.40ms count=1
+12-26 16:17:48.965  7838  7838 I Tevatir : [26-12-26 16:17:48][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:16)] Activity: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=248473000000, downTime=248473000000, deviceId=-1, source=0x0, displayId=-1 }
+12-26 16:17:48.965  7838  7838 I Tevatir : [26-12-26 16:17:48][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:217)] BACK key click
+12-26 16:17:48.965  7838  7838 I Tevatir : [26-12-26 16:17:48][INFO][main][me.aap.fermata.action.KeyEventHandler.performAction(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:10)] Performing action BACK_OR_EXIT
+12-26 16:17:48.966  7838  7838 I Tevatir : [26-12-26 16:17:48][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:16)] Activity: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=248473000000, downTime=248473000000, deviceId=-1, source=0x0, displayId=-1 }
+12-26 16:17:48.995  7838  7892 D EGL_emulation: app_time_stats: avg=2791.88ms min=21.83ms max=8312.41ms count=3
+12-26 16:17:54.072  7838  7892 D EGL_emulation: app_time_stats: avg=2531.04ms min=17.51ms max=5044.56ms count=2
+12-26 16:18:02.401  7838  7838 I Tevatir : [26-12-26 16:18:02][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:16)] Activity: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=261909000000, downTime=261909000000, deviceId=-1, source=0x0, displayId=-1 }
+12-26 16:18:02.402  7838  7838 I Tevatir : [26-12-26 16:18:02][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:217)] BACK key click
+12-26 16:18:02.402  7838  7838 I Tevatir : [26-12-26 16:18:02][INFO][main][me.aap.fermata.action.KeyEventHandler.performAction(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:10)] Performing action BACK_OR_EXIT
+12-26 16:18:02.402  7838  7838 I Tevatir : [26-12-26 16:18:02][INFO][main][me.aap.fermata.action.KeyEventHandler.handleKeyEvent(r8-map-id-a6deb363c6f85d7ae5ce6b31d27617d885512f7bce569fb9e3dde311030ed6ec:16)] Activity: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=261909000000, downTime=261909000000, deviceId=-1, source=0x0, displayId=-1 }
+12-26 16:18:02.426  7838  7892 D EGL_emulation: app_time_stats: avg=2781.02ms min=12.93ms max=8282.44ms count=3
+12-26 16:18:07.489  7838  7892 D EGL_emulation: app_time_stats: avg=2527.00ms min=16.72ms max=5037.28ms count=2
+12-26 16:18:07.503  7838  7838 D AutofillManager: notifyViewEnteredForFillDialog:1073741827
+12-26 16:18:07.505  7838  7838 D AutofillManager: notifyViewEnteredForFillDialog:1073741828
+12-26 16:18:14.561  7838  7892 D EGL_emulation: app_time_stats: avg=2348.40ms min=31.16ms max=6967.19ms count=3
+12-26 16:18:16.178  7838  7892 D EGL_emulation: app_time_stats: avg=374.91ms min=20.05ms max=1311.51ms count=4
+12-26 16:18:21.892  7838  7838 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c6773d9
+12-26 16:18:21.898  7838  7838 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-26 16:18:21.963  7838  7892 D EGL_emulation: app_time_stats: avg=1847.00ms min=22.13ms max=7230.91ms count=4
