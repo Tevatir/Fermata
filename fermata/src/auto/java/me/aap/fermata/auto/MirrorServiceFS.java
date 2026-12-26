@@ -1,12 +1,14 @@
 package me.aap.fermata.auto;
 
 import static android.os.SystemClock.uptimeMillis;
+import static android.view.MotionEvent.ACTION_CANCEL;
 import static android.view.MotionEvent.ACTION_DOWN;
 import static android.view.MotionEvent.ACTION_MOVE;
 import static android.view.MotionEvent.ACTION_UP;
 import static androidx.core.graphics.drawable.IconCompat.createWithResource;
 
 import android.content.Intent;
+import android.view.MotionEvent;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.Lifecycle;
@@ -138,25 +140,37 @@ public class MirrorServiceFS extends CarAppService {
 			if (scrollUp == null) {
 				scrollX = scrollStartX;
 				scrollY = scrollStartY;
-				if (!md.motionEvent(time, time, ACTION_DOWN, scrollX, scrollY)) return;
 				scrollDownTime = time;
+				if (!send(md, ACTION_DOWN)) return;
 				scheduleScrollUp(150);
 			}
+			// Tevatir Ayna ile ayni yol: parmak durunca tek parca hareket gonderilir (zincirleme yok)
 			scrollX -= distanceX;
 			scrollY -= distanceY;
-			md.motionEvent(scrollDownTime, time, ACTION_MOVE, scrollX, scrollY);
+			send(md, ACTION_MOVE);
+		}
+
+		private boolean send(MirrorDisplay md, int action) {
+			var e = MotionEvent.obtain(scrollDownTime, uptimeMillis(), action, scrollX, scrollY, 0);
+			try {
+				return md.motionEvent(e);
+			} finally {
+				e.recycle();
+			}
 		}
 
 		private void scheduleScrollUp(long delay) {
 			scrollUp = handler.schedule(() -> {
 				if (scrollUp == null) return;
 				var time = uptimeMillis();
-				var end = scrollMoveTime + delay;
+				var end = scrollMoveTime + 150;
 				if (end > time) {
 					scheduleScrollUp(end - time);
 				} else {
 					scrollUp = null;
-					md().motionEvent(scrollDownTime, time, ACTION_UP, scrollX, scrollY);
+					// Cok kisa kaydirma ekranin ortasina yanlislikla dokunus olmasin
+					boolean tiny = Math.hypot(scrollX - scrollStartX, scrollY - scrollStartY) < 80;
+					send(md(), tiny ? ACTION_CANCEL : ACTION_UP);
 				}
 			}, delay);
 		}
