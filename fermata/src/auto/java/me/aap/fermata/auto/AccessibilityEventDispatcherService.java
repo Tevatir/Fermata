@@ -53,6 +53,7 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	private static String lastPkg = "";
 	private static int cancelStreak;
 	private final Path touch = new Path();
+	private AdSkipper adSkipper;
 	private boolean touching;
 	private float startX, startY;
 	private static final GestureResultCallback CB = new GestureResultCallback() {
@@ -345,11 +346,14 @@ public class AccessibilityEventDispatcherService extends AccessibilityService {
 	public void onDestroy() {
 		super.onDestroy();
 		instance = null;
+		if (adSkipper != null) adSkipper.stop();
 		me.aap.fermata.util.EventLog.add("erisilebilirlik hizmeti KAPANDI", true);
 	}
 
 	@Override
 	public void onAccessibilityEvent(AccessibilityEvent event) {
+		if (adSkipper == null) adSkipper = new AdSkipper(this);
+		adSkipper.onEvent(event.getPackageName());
 		var type = event.getEventType();
 		if ((VERSION.SDK_INT >= VERSION_CODES.TIRAMISU) && (type == TYPE_WINDOWS_CHANGED)) {
 			if (event.getDisplayId() != DEFAULT_DISPLAY) return;

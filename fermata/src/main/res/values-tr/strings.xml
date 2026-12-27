@@ -424,4 +424,6 @@
     <string name="event_log_empty">Henüz kayıt yok</string>
     <string name="event_log_share">Paylaş</string>
     <string name="event_log_clear">Temizle</string>
+    <string name="mirror_skip_ads">YouTube reklamlarını geç</string>
+    <string name="mirror_skip_ads_sub">Ayna açıkken YouTube / YT Music reklamında sesi keser ve Reklamı geç’e basar</string>
 </resources>

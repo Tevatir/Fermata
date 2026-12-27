@@ -56,6 +56,7 @@ public interface MainActivityPrefs
 	/** Ayna olcusu: 0 Normal, 1 Ger (tam doldur), 2 Yakinlastir (tam doldur, kenarlar kirpilir) */
 	Pref<IntSupplier> MIRROR_SCALE = Pref.i("MIRROR_SCALE", 0);
 	Pref<BooleanSupplier> MIRROR_DEBUG = Pref.b("MIRROR_DEBUG", true);
+	Pref<BooleanSupplier> MIRROR_SKIP_ADS = Pref.b("MIRROR_SKIP_ADS", true);
 	Pref<IntSupplier> MIRROR_DENSITY = Pref.i("MIRROR_DENSITY", 0);
 	Pref<BooleanSupplier> MIRROR_FAST_TOUCH = Pref.b("MIRROR_FAST_TOUCH", false);
 	Pref<LongSupplier> CHECK_UPDATES_STAMP = Pref.l("CHECK_UPDATES_STAMP", 0);
