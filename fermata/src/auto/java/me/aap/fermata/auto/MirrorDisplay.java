@@ -735,7 +735,7 @@ public class MirrorDisplay {
 
 	/** Telefon ekranini arac ekraninin olcusune getir, boylece goruntu tum ekrani kaplar. */
 	private void fitToCar(FermataApplication app) {
-		if (mirrorMode() != MODE_FIT_TO_CAR) return;
+		if ((mirrorMode() != MODE_FIT_TO_CAR) || phoneInUse) return;
 		var sc = this.sc;
 		if (sc == null) return;
 		int step = app.getPreferenceStore().getIntPref(MainActivityPrefs.MIRROR_DENSITY);
@@ -756,6 +756,47 @@ public class MirrorDisplay {
 			// Boyut degisimi biraz surer; dokunma olceklerini sonra yeniden hesapla
 			app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 1000);
 			app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 3000);
+		}
+	}
+
+	/** Telefon elde kullaniliyor: ekran gecici olarak telefonun kendi boyutunda. */
+	private boolean phoneInUse;
+
+	/**
+	 * "Arac ekranina uydur" modunda boyut zorlanmisken telefona dokunmalar ise yaramiyor:
+	 * telefona elle dokununca boyutu geri ver.
+	 */
+	private void phoneTouched() {
+		var app = FermataApplication.get();
+		if (phoneInUse || (mirrorMode() != MODE_FIT_TO_CAR) || !DisplaySize.isForced(app)) return;
+		ev("telefon kullaniliyor: normal boyut");
+		phoneInUse = true;
+		DisplaySize.restore(app);
+		sizeChanged(app);
+	}
+
+	/** Telefona bir sure dokunulmadi: arac boyutuna geri don. */
+	private void phoneIdle() {
+		if (!phoneInUse) return;
+		ev("telefon bosta: arac boyutu");
+		phoneInUse = false;
+		var app = FermataApplication.get();
+		fitToCar(app);
+		sizeChanged(app);
+	}
+
+	/** Ekran boyutu degisti: dokunma olceklerini ve goruntu akisini yenile. */
+	private void sizeChanged(FermataApplication app) {
+		lMetrics = pMetrics = null;
+		app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 1000);
+		app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 3000);
+		var c = sc;
+		if ((c == null) || !session.isDoneNotFailed()) return;
+		try {
+			session.getOrThrow().setSurface(c);
+		} catch (Throwable err) {
+			Log.e(err, "Failed to apply display size");
+			me.aap.fermata.util.EventLog.error("ekran olcusu uygulanamadi", err);
 		}
 	}
 
@@ -780,7 +821,7 @@ public class MirrorDisplay {
 			public void onDisplayChanged(int id) {
 				if (id != android.view.Display.DEFAULT_DISPLAY) return;
 				var c = sc;
-				if (c == null) return;
+				if ((c == null) || phoneInUse) return;
 				var size = new Point();
 				var wm = (WindowManager) app.getSystemService(WINDOW_SERVICE);
 				wm.getDefaultDisplay().getRealSize(size);
@@ -811,6 +852,7 @@ public class MirrorDisplay {
 			rotationListener = null;
 		}
 		DisplaySize.ignoreOrientationRequest(app0, false);
+		phoneInUse = false;
 		noSession();
 		sc = null;
 		lMetrics = pMetrics = null;
@@ -1144,6 +1186,7 @@ public class MirrorDisplay {
 			@Override
 			protected void perform() {
 				var ctx = getContext();
+				phoneIdle();
 				dimScreen(ctx);
 				disableAccelRotation(ctx);
 			}
@@ -1330,6 +1373,7 @@ public class MirrorDisplay {
 			var ctx = getContext();
 			restoreBrightness(ctx);
 			restoreAccelRotation(ctx);
+			phoneTouched();
 			return false;
 		}
 	}
