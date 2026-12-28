@@ -776,6 +776,11 @@ public class MirrorDisplay {
 				" ekran=" + size.x + "x" + size.y);
 	}
 
+	/** Telefon arac boyutundan cikarildiysa 5 sn bosta geri donulur; yoksa 30 sn sonra karartilir. */
+	private long idleDelay() {
+		return phoneInUse ? 5000 : 30000;
+	}
+
 	/** Telefon elde kullaniliyor: ekran gecici olarak telefonun kendi boyutunda. */
 	private boolean phoneInUse;
 
@@ -1383,15 +1388,15 @@ public class MirrorDisplay {
 			// Arac ekranindan gelen dokunmanin telefondaki yansimasi: ekran aydinlanmasin, ama
 			// karartma ve yon sabitleme gorevi yine yenilensin
 			if (uptimeMillis() - lastCarInput < 1500) {
-				dimAndRotate.schedule(30000);
+				dimAndRotate.schedule(idleDelay());
 				return false;
 			}
 			Log.d("Temporary restoring brightness and rotation due to event ", event);
-			dimAndRotate.schedule(30000);
 			var ctx = getContext();
 			restoreBrightness(ctx);
 			restoreAccelRotation(ctx);
 			phoneTouched();
+			dimAndRotate.schedule(idleDelay());
 			return false;
 		}
 	}
