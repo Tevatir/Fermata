@@ -32,6 +32,7 @@ final class AdSkipper {
 	private final Runnable check = this::check;
 	private boolean scheduled;
 	private boolean muted;
+	private int volume;
 	private int misses;
 	private int clicks;
 	private long lastClick;
@@ -152,17 +153,24 @@ final class AdSkipper {
 		var am = (AudioManager) service.getSystemService(Context.AUDIO_SERVICE);
 		// Kullanici zaten sessize aldiysa sonradan acma
 		if ((am == null) || am.isStreamMute(AudioManager.STREAM_MUSIC)) return;
+		// Android Auto'da "sessize al" arac sesini etkilemeyebiliyor: ses seviyesini de sifirla
+		volume = am.getStreamVolume(AudioManager.STREAM_MUSIC);
 		am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0);
+		am.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0);
 		muted = true;
 		misses = 0;
-		EventLog.add("reklam: ses kapatildi", false);
+		EventLog.add("reklam: ses kapatildi (seviye " + volume + " -> " +
+				am.getStreamVolume(AudioManager.STREAM_MUSIC) + ", sabit=" + am.isVolumeFixed() + ")", false);
 	}
 
 	private void unmute() {
 		if (!muted) return;
 		muted = false;
 		var am = (AudioManager) service.getSystemService(Context.AUDIO_SERVICE);
-		if (am != null) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0);
+		if (am != null) {
+			am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0);
+			if (volume > 0) am.setStreamVolume(AudioManager.STREAM_MUSIC, volume, 0);
+		}
 		EventLog.add("reklam: ses acildi", false);
 	}
 }
