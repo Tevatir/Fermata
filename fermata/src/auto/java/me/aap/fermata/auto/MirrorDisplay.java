@@ -742,6 +742,7 @@ public class MirrorDisplay {
 		float[] mult = {1f, 1.25f, 1.5f, 1.75f, 2f};
 		int dpi = Math.round(sc.getDpi() * mult[Math.max(0, Math.min(step, mult.length - 1))]);
 		if (DisplaySize.apply(app, sc.getWidth(), sc.getHeight(), dpi)) {
+			ev("arac boyutuna uyduruldu " + sc.getWidth() + "x" + sc.getHeight());
 			// Boyut zaten arac ekrani seklinde: dondurme olmasin
 			try {
 				var cr = app.getContentResolver();
@@ -757,6 +758,22 @@ public class MirrorDisplay {
 			app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 1000);
 			app.getHandler().postDelayed(() -> lMetrics = pMetrics = null, 3000);
 		}
+	}
+
+	private long lastTouchLog;
+
+	/** Tani: telefona gelen her dokunma ve o andaki durum (saniyede en fazla bir satir). */
+	private void logPhoneTouch(MotionEvent event) {
+		long now = uptimeMillis();
+		if (now - lastTouchLog < 1000) return;
+		lastTouchLog = now;
+		var size = new Point();
+		defaultDisplay.getRealSize(size);
+		long car = now - lastCarInput;
+		ev("telefon dokunmasi: tur=" + event.getToolType(0) + " arac=" +
+				((car < 60000) ? car + "ms" : "yok") + " mod=" + mirrorMode() + " zorlu=" +
+				DisplaySize.isForced(FermataApplication.get()) + " kullanimda=" + phoneInUse +
+				" ekran=" + size.x + "x" + size.y);
 	}
 
 	/** Telefon elde kullaniliyor: ekran gecici olarak telefonun kendi boyutunda. */
@@ -1361,6 +1378,7 @@ public class MirrorDisplay {
 		@SuppressLint("ClickableViewAccessibility")
 		@Override
 		public boolean onTouchEvent(MotionEvent event) {
+			logPhoneTouch(event);
 			if (event.getToolType(0) != MotionEvent.TOOL_TYPE_FINGER) return false;
 			// Arac ekranindan gelen dokunmanin telefondaki yansimasi: ekran aydinlanmasin, ama
 			// karartma ve yon sabitleme gorevi yine yenilensin
